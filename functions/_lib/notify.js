@@ -1,7 +1,7 @@
 // Sale alerts for the Layout Tool. Nothing here may break checkout: every
 // network step is wrapped, time boxed, and reports false instead of throwing.
 
-export const SALE_PRODUCT = 'Layout project editing, 30 days';
+export const SALE_PRODUCT = 'Layout Tool (30-day editing)';
 export const KIT_TAG_NAME = 'layout-tool-purchaser';
 
 const TIMEOUT_MS = 4000;
@@ -32,14 +32,11 @@ export function formatMoney(amountCents, currency) {
   return (code === 'USD' ? '$' : code + ' ') + amount;
 }
 
-export function formatMountainTime(ms) {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Denver',
-    weekday: 'short', month: 'short', day: 'numeric',
-    hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
-  }).formatToParts(new Date(ms));
-  const get = type => (parts.find(p => p.type === type) || {}).value || '';
-  return `${get('hour')}:${get('minute')} ${get('dayPeriod')} ${get('timeZoneName')}, ${get('weekday')} ${get('month')} ${get('day')}`;
+export function formatPhone(raw) {
+  const digits = String(raw || '').replace(/\D/g, '');
+  const local = digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
+  if (local.length === 10) return `(${local.slice(0, 3)}) ${local.slice(3, 6)}-${local.slice(6)}`;
+  return plain(raw, 32);
 }
 
 export function saleFromSession(session, projectId, nowMs = Date.now()) {
@@ -47,6 +44,7 @@ export function saleFromSession(session, projectId, nowMs = Date.now()) {
   return {
     name: plain(details.name, 80) || 'Unknown name',
     email: plain(details.email || (session && session.customer_email), 120),
+    phone: plain(details.phone, 32),
     amountCents: session && session.amount_total,
     currency: session && session.currency,
     projectId: projectId || '',
@@ -55,11 +53,11 @@ export function saleFromSession(session, projectId, nowMs = Date.now()) {
 }
 
 export function saleMessage(sale) {
-  const email = sale.email ? ` (${slackEscape(sale.email)})` : '';
-  const head = `🟢 New Layout Tool sale: ${slackEscape(sale.name)}${email}, ${formatMoney(sale.amountCents, sale.currency)}, ${SALE_PRODUCT}`;
-  const tail = [formatMountainTime(sale.whenMs)];
-  if (sale.projectId) tail.push('project ' + slackEscape(sale.projectId));
-  return head + '\n' + tail.join(' · ');
+  const head = `*${slackEscape(sale.name)}* bought *${SALE_PRODUCT}* for *${formatMoney(sale.amountCents, sale.currency)}*`;
+  const bits = [];
+  if (sale.email) bits.push(slackEscape(sale.email));
+  if (sale.phone) bits.push(slackEscape(formatPhone(sale.phone)));
+  return bits.length ? head + '\n' + bits.join(' · ') : head;
 }
 
 async function timedFetch(fetchImpl, url, init) {
