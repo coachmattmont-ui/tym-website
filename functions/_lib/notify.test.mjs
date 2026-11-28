@@ -3,7 +3,7 @@ import test from 'node:test';
 import { signStripePayload } from './billing.js';
 import { handleWebhook } from '../api/stripe-webhook.js';
 import { handleConfirm } from '../api/checkout/confirm.js';
-import { KIT_TAG_NAME, addBuyerToKit, formatMoney, formatMountainTime, postSaleToSlack, saleFromSession, saleMessage } from './notify.js';
+import { KIT_TAG_NAME, addBuyerToKit, formatMoney, formatPhone, postSaleToSlack, saleFromSession, saleMessage } from './notify.js';
 
 const USER = '11111111-1111-4111-8111-111111111111';
 const PROJECT = '22222222-2222-4222-8222-222222222222';
@@ -72,17 +72,41 @@ async function signedWebhook(env, fetchImpl) {
   }), env, fetchImpl);
 }
 
-test('money and Mountain time read the way the Slack alert needs', () => {
+test('money reads the way the Slack alert needs', () => {
   assert.equal(formatMoney(2900, 'usd'), '$29.00');
   assert.equal(formatMoney(1500, 'eur'), 'EUR 15.00');
-  // 2026-11-28 10:04:43 MST
-  assert.equal(formatMountainTime(1795885483 * 1000), '10:04 AM MST, Sat Nov 28');
-  assert.equal(formatMountainTime(Date.UTC(2026, 6, 4, 18, 30)), '12:30 PM MDT, Sat Jul 4');
 });
 
-test('sale message names the buyer, price, product, time, and project', () => {
+test('US phone numbers format for the contact line', () => {
+  assert.equal(formatPhone('+15555555555'), '(555) 555-5555');
+  assert.equal(formatPhone('5555555555'), '(555) 555-5555');
+  assert.equal(formatPhone('+44 20 7946 0958'), '+44 20 7946 0958');
+});
+
+test('sale message names the buyer, item, and price', () => {
   const sale = saleFromSession(session(), PROJECT, 1795885483 * 1000);
-  assert.equal(saleMessage(sale), `🟢 New Layout Tool sale: Ashraf Halim (ash@example.com), $29.00, Layout project editing, 30 days\n10:04 AM MST, Sat Nov 28 · project ${PROJECT}`);
+  assert.equal(saleMessage(sale), '*Ashraf Halim* bought *Layout Tool (30-day editing)* for *$29.00*\nash@example.com');
+  assert.equal(saleMessage(sale).includes(PROJECT), false);
+  assert.equal(/10:04|MST|project /.test(saleMessage(sale)), false);
+});
+
+test('email and phone share a second line when present', () => {
+  const both = saleFromSession(session({
+    customer_details: { name: 'Ashraf Halim', email: 'ash@example.com', phone: '+15555555555' }
+  }), PROJECT);
+  assert.equal(saleMessage(both), '*Ashraf Halim* bought *Layout Tool (30-day editing)* for *$29.00*\nash@example.com · (555) 555-5555');
+
+  const phoneOnly = saleFromSession(session({
+    customer_email: '',
+    customer_details: { name: 'Ashraf Halim', phone: '5555555555' }
+  }), PROJECT);
+  assert.equal(saleMessage(phoneOnly), '*Ashraf Halim* bought *Layout Tool (30-day editing)* for *$29.00*\n(555) 555-5555');
+
+  const neither = saleFromSession(session({
+    customer_email: '',
+    customer_details: { name: 'Ashraf Halim' }
+  }), PROJECT);
+  assert.equal(saleMessage(neither), '*Ashraf Halim* bought *Layout Tool (30-day editing)* for *$29.00*');
 });
 
 test('a buyer name cannot ping the channel or build a link', () => {
@@ -120,7 +144,7 @@ test('first grant alerts once; webhook replay and confirm backup stay quiet', as
   const first = await signedWebhook(ENV, fetchImpl);
   assert.equal(first.status, 200);
   assert.equal(calls.slack.length, 1);
-  assert.match(calls.slack[0].text, /Ashraf Halim/);
+  assert.equal(calls.slack[0].text, '*Ashraf Halim* bought *Layout Tool (30-day editing)* for *$29.00*\nash@example.com');
   assert.equal(calls.kit.length, 3);
 
   const replay = await signedWebhook(ENV, fetchImpl);
