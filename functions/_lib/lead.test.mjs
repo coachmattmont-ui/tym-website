@@ -60,11 +60,11 @@ test('lead forwarding uses the webhook and scheduling URL and drops dealer cost'
   const fallback = await missing.json();
   assert.equal(forwarded, null);
   const params = new URL(fallback.schedulingUrl).searchParams;
-  assert.equal(new URL(fallback.schedulingUrl).pathname, '/smartdesigns/quick-call-project-review');
+  assert.equal(new URL(fallback.schedulingUrl).pathname, '/smartdesigns/dealer-designs');
   assert.equal(params.get('name'), 'Ada');
   assert.equal(params.get('email'), 'ada@example.com');
   assert.equal(params.get('a1'), 'Layout quote: Kitchen plan. Total $200. Control: Josh.ai.');
-  assert.equal(fallback.schedulingUrl.includes('dealer'), false);
+  assert.equal(params.get('a1').includes('dealer'), false);
   const res = await handleLead(new Request('https://tymhomes.com/api/lead', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.8' },

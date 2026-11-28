@@ -14,7 +14,7 @@ function httpsUrl(raw) {
   }
 }
 
-export const DEFAULT_SCHEDULING_URL = 'https://calendly.com/smartdesigns/quick-call-project-review';
+export const DEFAULT_SCHEDULING_URL = 'https://calendly.com/smartdesigns/dealer-designs';
 
 export function leadDestinations(env) {
   const src = env || {};
