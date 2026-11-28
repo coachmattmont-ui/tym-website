@@ -31,6 +31,8 @@ Set these on the Cloudflare Pages project (Production and Preview). Mark the thr
 | `YT_TEST_ACCESS_CODE` | `POST /api/test-access` only | Optional encrypted secret. If unset, access codes are disabled. Never put this value in the page, a commit, or a pull request. |
 | `YT_LEAD_WEBHOOK_URL` | `POST /api/lead` | Optional https URL. A quote call request is forwarded here. If unset, the form says scheduling is not connected. |
 | `YT_SCHEDULING_URL` | `POST /api/lead` response | Optional https URL. Overrides the default booking page, `https://calendly.com/smartdesigns/dealer-designs`. The page opens in a new tab with the name, email, and a short quote total. |
+| `YT_SALES_WEBHOOK_URL` | Stripe webhook, confirm, checkout reuse | Optional encrypted Slack incoming webhook URL (#tym_layout). On the first grant of a paid session it posts the buyer name, email, amount, product, time in Mountain time, and project id. Replays and the confirm backup do not post twice. A Slack failure never fails checkout. |
+| `KIT_API_KEY` | Same three paths | Optional encrypted Kit API key (v4). On the first grant it adds the buyer to Kit and tags them `layout-tool-purchaser` (the tag is created if missing). It does not enroll anyone in a sequence or form. If unset, the Kit step is skipped. Name and email are sent to Slack and Kit only. They are still not stored in Supabase. |
 
 `/api/config` is public. It returns the Supabase URL, the anon key, whether payments are configured, the price in cents, and `editDays` (30). It does not return the service role key, the Stripe secret, or the webhook secret.
 

@@ -1,7 +1,7 @@
 import { json } from '../_lib/http.js';
 import { cleanProjectName, editWindowOpen, isUuid, paymentsConfigured, resolvePriceCents } from '../_lib/billing.js';
 import { cleanSeed } from '../_lib/grant.js';
-import { applyCheckoutSession } from '../_lib/grant.js';
+import { applyCheckoutSessionAndNotify } from '../_lib/sale.js';
 import { cleanHpVariant } from '../_lib/events.js';
 import { createCheckoutSession, retrieveCheckoutSession } from '../_lib/stripe.js';
 import { dbFromEnv, getUser } from '../_lib/supabase.js';
@@ -15,7 +15,7 @@ async function reuseOrExpire(db, env, open, fetchImpl) {
     return { url: open.checkout_url || session.url, projectId: open.reserved_project_id, reused: true };
   }
   if (session && session.payment_status === 'paid') {
-    const applied = await applyCheckoutSession(session, db);
+    const applied = await applyCheckoutSessionAndNotify(session, db, env, fetchImpl);
     await db.markCheckout(open.id, 'complete');
     if (applied.ok) return { alreadyOpen: true, projectId: applied.projectId, editUntil: applied.editUntil };
   }
