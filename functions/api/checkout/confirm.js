@@ -1,6 +1,6 @@
 import { json } from '../../_lib/http.js';
 import { paymentsConfigured } from '../../_lib/billing.js';
-import { applyCheckoutSession } from '../../_lib/grant.js';
+import { applyCheckoutSessionAndNotify } from '../../_lib/sale.js';
 import { retrieveCheckoutSession } from '../../_lib/stripe.js';
 import { dbFromEnv, getUser } from '../../_lib/supabase.js';
 
@@ -22,7 +22,7 @@ export async function handleConfirm(request, env, fetchImpl = fetch) {
   if ((session.metadata && session.metadata.user_id) !== user.id) {
     return json(403, { error: 'forbidden', message: 'That payment belongs to another account.' });
   }
-  const result = await applyCheckoutSession(session, dbFromEnv(env, fetchImpl));
+  const result = await applyCheckoutSessionAndNotify(session, dbFromEnv(env, fetchImpl), env, fetchImpl);
   if (!result.ok) {
     const status = result.status && result.status >= 400 ? result.status : 409;
     const message = result.reason === 'unpaid'
