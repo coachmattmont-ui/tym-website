@@ -189,6 +189,7 @@
   }
 
   input[type="email"],
+  input[type="tel"],
   input[type="text"] {
     width: 100%;
     background: var(--bg);
@@ -201,6 +202,7 @@
     transition: border-color 0.15s ease;
   }
   input[type="email"]:focus,
+  input[type="tel"]:focus,
   input[type="text"]:focus {
     outline: none;
     border-color: var(--accent);
@@ -335,16 +337,20 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <label class="question-label">What's your budget for theater equipment?</label>
         <div class="radio-group">
           <label class="radio-card">
-            <input type="radio" name="q2" value="under25" required>
-            <span>Under $25,000</span>
+            <input type="radio" name="q2" value="under-10k" required>
+            <span>Under $10k</span>
           </label>
           <label class="radio-card">
-            <input type="radio" name="q2" value="25k">
-            <span>$25,000 – $50,000</span>
+            <input type="radio" name="q2" value="10-25k">
+            <span>$10–25k</span>
           </label>
           <label class="radio-card">
-            <input type="radio" name="q2" value="50k">
-            <span>$50,000+</span>
+            <input type="radio" name="q2" value="25-50k">
+            <span>$25–50k</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="q2" value="50k-plus">
+            <span>$50k+</span>
           </label>
         </div>
       </div>
@@ -370,6 +376,11 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <div class="question">
         <label class="question-label" for="email">Your best email</label>
         <input type="email" name="email_address" id="email" placeholder="you@example.com" required autocomplete="email">
+      </div>
+
+      <div class="question">
+        <label class="question-label" for="phone">Phone</label>
+        <input type="tel" name="phone" id="phone" placeholder="Your phone number" required autocomplete="tel" inputmode="tel">
       </div>
 
       <button type="submit" class="btn" id="submit-btn">Continue</button>
@@ -430,16 +441,64 @@ const KIT_FORM_WARMUP    = '9802227';
 const CALENDLY_URL       = 'https://calendly.com/smartdesigns/dealer-designs';
 const NOT_A_FIT_URL      = '/not-a-fit/';
 
-// Human-readable labels for the answer values (used in custom fields sent to Kit)
-const BUDGET_LABELS = {
-  'under25': 'Under $25k',
-  '25k':     '$25k–$50k',
-  '50k':     '$50k+'
-};
+// Stable values posted to Kit custom field `budget` (key already on the account).
+// Radio labels are display-only. Qualified budgets are $25k and up.
+//   under-10k  → Under $10k
+//   10-25k     → $10–25k
+//   25-50k     → $25–50k   (qualified, with ready + planning/ready)
+//   50k-plus   → $50k+     (qualified, with ready + planning/ready)
+const QUALIFIED_BUDGETS = { '25-50k': true, '50k-plus': true };
 const STAGE_LABELS = {
   'researching': 'Just researching',
   'planning':    'Actively planning',
   'ready':       'Ready to buy'
+};
+
+function isPlausiblePhone(value) {
+  const raw = String(value || '').trim();
+  if (!raw || /[a-z]/i.test(raw)) return false;
+  const digits = raw.replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15;
+}
+
+function isQualified(ready, budget, stage) {
+  return ready === 'yes' &&
+    !!QUALIFIED_BUDGETS[budget] &&
+    (stage === 'planning' || stage === 'ready');
+}
+
+function buildSubmission(answers) {
+  const qualified = isQualified(answers.ready, answers.budget, answers.stage);
+  const stageLabel = STAGE_LABELS[answers.stage] || answers.stage;
+  const body = new URLSearchParams({
+    'email_address':      answers.email,
+    'fields[first_name]': answers.firstName,
+    'fields[phone]':      answers.phone,
+    'fields[budget]':     answers.budget,
+    'fields[stage]':      stageLabel,
+    'fields[source]':     qualified ? 'Theater Qualified' : 'Theater Warm-Up'
+  }).toString();
+  const redirectUrl = qualified
+    ? CALENDLY_URL +
+      '?name=' + encodeURIComponent(answers.firstName) +
+      '&email=' + encodeURIComponent(answers.email) +
+      '&utm_source=qualifier'
+    : NOT_A_FIT_URL +
+      '?name=' + encodeURIComponent(answers.firstName) +
+      '&email=' + encodeURIComponent(answers.email) +
+      '&budget=' + encodeURIComponent(answers.budget);
+  return {
+    qualified: qualified,
+    kitFormId: qualified ? KIT_FORM_QUALIFIED : KIT_FORM_WARMUP,
+    body: body,
+    redirectUrl: redirectUrl
+  };
+}
+
+window.TymTheaterQualify = {
+  isQualified: isQualified,
+  isPlausiblePhone: isPlausiblePhone,
+  buildSubmission: buildSubmission
 };
 
 document.getElementById('qualify-form').addEventListener('submit', async function(e) {
@@ -451,66 +510,50 @@ document.getElementById('qualify-form').addEventListener('submit', async functio
   const q2         = this.querySelector('input[name="q2"]:checked');
   const q3         = this.querySelector('input[name="q3"]:checked');
   const email      = this.querySelector('input[name="email_address"]').value.trim();
+  const phoneInput = this.querySelector('input[name="phone"]');
+  const phone      = phoneInput.value.trim();
 
-  if (!firstName || !q1 || !q2 || !q3 || !email) {
+  if (!firstName || !q1 || !q2 || !q3 || !email || !phone) {
     alert('Please fill out all fields.');
+    return;
+  }
+  if (!isPlausiblePhone(phone)) {
+    alert('Enter a phone number with at least 10 digits.');
+    phoneInput.focus();
     return;
   }
 
   btn.disabled    = true;
   btn.textContent = 'One moment…';
 
-  const qualified =
-    q1.value === 'yes' &&
-    (q2.value === '25k' || q2.value === '50k') &&
-    (q3.value === 'planning' || q3.value === 'ready');
+  const submission = buildSubmission({
+    firstName: firstName,
+    ready: q1.value,
+    budget: q2.value,
+    stage: q3.value,
+    email: email,
+    phone: phone
+  });
 
   // Meta Pixel — fire Lead when a prospect qualifies (before Calendly redirect)
-  if (qualified && typeof fbq === 'function') {
+  if (submission.qualified && typeof fbq === 'function') {
     fbq('track', 'Lead', { content_name: 'Theater Qualifier' });
   }
 
-  const budgetLabel = BUDGET_LABELS[q2.value] || q2.value;
-  const stageLabel  = STAGE_LABELS[q3.value]  || q3.value;
-
-  // Build POST body for Kit — includes first name + custom fields for budget/stage
-  const body = new URLSearchParams({
-    'email_address':      email,
-    'fields[first_name]': firstName,
-    'fields[budget]':     budgetLabel,
-    'fields[stage]':      stageLabel,
-    'fields[source]':     qualified ? 'Theater Qualified' : 'Theater Warm-Up'
-  }).toString();
-
-  const kitFormId = qualified ? KIT_FORM_QUALIFIED : KIT_FORM_WARMUP;
-
   // Fire-and-forget to the right Kit form (no-cors mode; submission works even though we can't read response)
   try {
-    await fetch('https://app.kit.com/forms/' + kitFormId + '/subscriptions', {
+    await fetch('https://app.kit.com/forms/' + submission.kitFormId + '/subscriptions', {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body
+      body: submission.body
     });
   } catch (err) {
     // Even if Kit fails, continue with the redirect
     console.error('Kit submission error:', err);
   }
 
-  if (qualified) {
-    // Pre-fill Calendly with name + email so the booking form is one field shorter
-    const calendlyURL = CALENDLY_URL +
-      '?name=' + encodeURIComponent(firstName) +
-      '&email=' + encodeURIComponent(email) +
-      '&utm_source=qualifier';
-    window.location.href = calendlyURL;
-  } else {
-    // Pass name + email through so the quote form on /not-a-fit is pre-filled
-    window.location.href = NOT_A_FIT_URL +
-      '?name=' + encodeURIComponent(firstName) +
-      '&email=' + encodeURIComponent(email) +
-      '&budget=' + encodeURIComponent(budgetLabel);
-  }
+  window.location.href = submission.redirectUrl;
 });
 </script>
 
