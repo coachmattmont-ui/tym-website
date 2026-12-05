@@ -1,5 +1,10 @@
 # Tym — Cloudflare Pages redirects (old WordPress URLs -> new site)
 # Format: /old-path  /new-path  301   (301 = permanent, passes SEO value)
+# Destinations below have no query string, so Cloudflare keeps the incoming one.
+
+# --- Instant quote moved from /qualify/ (emails, ads, and posts still use the old URL) ---
+/qualify                                                    /quote-tool/  301
+/qualify/                                                   /quote-tool/  301
 
 # --- Old blog / how-to / article posts -> Free Guides page ---
 /how-to-prewire-a-smart-home/                               /guides/  301
@@ -39,6 +44,10 @@
 /home-security-systems/                                     /  301
 /smart-home-automation/media-distribution/                 /  301
 /divi_bars/tym-u/                                           /  301
+
+# Splat stays with the other dynamic rules, after every static redirect.
+# Covers /qualify/index.html and any extra path under the old URL.
+/qualify/*                                                  /quote-tool/  301
 
 # --- Optional safety net: uncomment to send ANY unmatched old URL to the guides page ---
 # /*   /guides/   301
