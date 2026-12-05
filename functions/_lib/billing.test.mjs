@@ -330,7 +330,8 @@ test('layout page does not import the qualify engine and reprices from the curre
   const html = fs.readFileSync(new URL('../../layout-beta/index.html', import.meta.url), 'utf8');
   assert.equal(/<script[^>]+src=[^>]*YTEngine/i.test(html), false);
   assert.match(html, /id="buyScreen"/);
-  assert.match(html, /Payments not configured/);
+  assert.equal(/payments not configured/i.test(html), false);
+  assert.equal(/not configured yet/i.test(html), false);
   assert.match(html, /Unlock editing/);
   assert.match(html, /function repriceLoadedDevices/);
   assert.equal(html.includes('You can still design here'), false);

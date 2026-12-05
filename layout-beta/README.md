@@ -14,7 +14,7 @@ After 30 days the project stays in the account and can be viewed, but edits are 
 
 A later dealer subscription can grant access by inserting `entitlements.kind = 'subscription'` and setting `projects.edit_until`. That billing is not built here.
 
-If the environment variables below are missing, the page shows the purchase screen and **Payments not configured**. The plan stays locked.
+If the environment variables below are missing, the page shows the purchase screen and the plan stays locked.
 
 ## Environment variables
 

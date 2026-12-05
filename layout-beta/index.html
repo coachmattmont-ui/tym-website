@@ -409,7 +409,6 @@ body.locked #guideRestart{display:none !important}
 .call-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .call-actions button{appearance:none;border:1px solid #103747;background:#103747;color:#fff;font-weight:700;padding:10px 14px;border-radius:0;cursor:pointer}
 .call-actions button.ghost{background:#f5f5f7;color:#1d1d1f}
-#buyConfigNote{color:#7D6232}
 #acctModal{position:fixed;inset:0;z-index:41;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:24px}
 #acctModal.on{display:flex}
 #acctModal .acct-card{background:#fff;border-radius:16px;width:min(460px,100%);max-height:min(80vh,640px);overflow:auto;padding:18px 18px 14px;box-shadow:0 24px 60px rgba(0,0,0,.25);color:#1d1d1f}
@@ -460,7 +459,6 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
           </div>
           <button type="button" id="buyGo">Start My Layout · $29</button>
           <button type="button" id="buySend" hidden>Email me a link</button>
-          <p id="buyConfigNote" hidden>Payments not configured. The Layout Tool stays locked until payments are connected.</p>
           <p class="buy-code"><button type="button" class="buy-link" id="buyCodeLink">Have an access code?</button></p>
           <div id="buyCodeBox" hidden>
             <input id="buyCode" type="password" autocomplete="off" placeholder="Access code" aria-label="Access code">
@@ -3877,7 +3875,7 @@ function scheduleCloudPush(){
 }
 function paymentsNotConfigured(){
   if(cloudState){
-    showModal('<b>Payments not configured</b><br><br>Payments are not configured yet, so editing cannot be unlocked right now.', [['OK']]);
+    showModal('<b>Payment could not start</b><br><br>Try again in a moment.', [['OK']]);
     return;
   }
   showBuyLanding();
@@ -3933,7 +3931,7 @@ async function sendCheckout(attempt){
     return sendCheckout(attempt+1);
   }
   if(!res.ok || !body.url){
-    const msg=body&&body.error==='payments_not_configured'?'Payments are not configured yet.':((body&&body.message)||'Try again in a moment.');
+    const msg=(body&&body.message)||'Try again in a moment.';
     showModal('<b>Payment could not start</b><br><br>'+esc(msg), [['OK']]);
     return;
   }
@@ -4474,9 +4472,7 @@ function showBuyLanding(){
   document.querySelectorAll('[data-edit-days]').forEach(el=>{ el.textContent=String(days); });
   const inline=document.getElementById('buyPriceInline');
   if(inline) inline.textContent=layoutPriceLabel();
-  const note=document.getElementById('buyConfigNote');
   const ready=!!(payConfig.paymentsConfigured && payConfig.authConfigured && sb);
-  if(note) note.hidden=ready;
   const send=document.getElementById('buySend');
   const go=document.getElementById('buyGo');
   if(send) send.disabled=!payConfig.authConfigured || !sb;
