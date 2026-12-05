@@ -6,6 +6,11 @@
 /qualify                                                    /quote-tool/  301
 /qualify/                                                   /quote-tool/  301
 
+# --- Theater form moved from /qualify-theater/ ---
+# Exact paths stay above the splats. /qualify/* does not match /qualify-theater.
+/qualify-theater                                            /theater-quote/  301
+/qualify-theater/                                           /theater-quote/  301
+
 # --- Old blog / how-to / article posts -> Free Guides page ---
 /how-to-prewire-a-smart-home/                               /guides/  301
 /how-to-prewire-surround-sound/                             /guides/  301
@@ -45,9 +50,10 @@
 /smart-home-automation/media-distribution/                 /  301
 /divi_bars/tym-u/                                           /  301
 
-# Splat stays with the other dynamic rules, after every static redirect.
-# Covers /qualify/index.html and any extra path under the old URL.
+# Splats stay with the other dynamic rules, after every static redirect.
+# Each one covers /index.html and any extra path under the old URL.
 /qualify/*                                                  /quote-tool/  301
+/qualify-theater/*                                          /theater-quote/  301
 
 # --- Optional safety net: uncomment to send ANY unmatched old URL to the guides page ---
 # /*   /guides/   301
