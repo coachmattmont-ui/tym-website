@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const page = fs.readFileSync(new URL('../../qualify-theater/index.html', import.meta.url), 'utf8');
+const page = fs.readFileSync(new URL('../../theater-quote/index.html', import.meta.url), 'utf8');
 const script = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map((match) => match[1])
   .find((source) => source.includes('KIT_FORM_QUALIFIED'));
@@ -47,7 +47,11 @@ test('budget options and phone field are on the qualifier', () => {
     assert.match(page, new RegExp('>' + label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '<'));
   }
   assert.doesNotMatch(page, /Under \$25,000/);
-  assert.match(page, /type="tel" name="phone"/);
+  assert.match(page, /type="tel" name="phone"[^>]*inputmode="tel"/);
+  assert.match(page, /input\[type="email"\],\s*input\[type="tel"\],\s*input\[type="text"\]\s*\{[^}]*font-size:\s*16px/);
+  assert.match(page, /<title>Design My Theater — Quick Quote \| Tym<\/title>/);
+  assert.equal(page.includes('/qualify-theater'), false);
+  assert.equal(page.includes('href="/qualify/"'), false);
   assert.match(page, /calendly\.com\/smartdesigns\/dealer-designs/);
   assert.doesNotMatch(page, /quick-call-project-review/);
 });
