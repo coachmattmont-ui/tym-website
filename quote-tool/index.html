@@ -1628,15 +1628,13 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     const rangeTxt = E.formatRange(res.range);
     const bulletIcons = { music: '🎵', viewing: '🎬', lighting: '💡', shades: '🪟', security: '🔒', network: '📶', tvs: '📺', control: '🎙️' };
     const bullets = res.headlines.map((t, i) => '<li><span class="ic">' + (bulletIcons[res.headlineKeys[i]] || '✔️') + '</span><span>' + esc(t) + '</span></li>').join('');
-    const custom = band !== 'entry';
     let top = '<div class="range-card"><div class="lbl">Estimated project investment</div><div class="rng">' + esc(rangeTxt) + '</div>' +
       '<div class="sub">' + (band === 'stark' ? 'Equipment, design, installation and programming' : 'Equipment + typical installation & setup') + '</div></div>';
     let body = '<div class="card"><h2>What this covers</h2><p class="hint">Based on your answers.</p><ul class="bullets">' + bullets + '</ul></div>';
     let cta = '', gate = '';
     const dsBand = designBand();
     if (dsBand) cta = designCard('screen2', true);
-    else if (custom) { cta = layoutOfferCard('Put this on your own floor plan'); gate = gateHTML(band); }
-    else gate = gateHTML(band);
+    else { cta = layoutOfferCard('Put this on your own floor plan'); gate = gateHTML(band); }
     $app.innerHTML = hero(2, 'Your estimate', 'Instant range for the whole project.') + '<div class="sheet fade">' + top + body +
       (res.callUs && band === 'entry' ? '<div class="notice">Heads up: at this size we design a more advanced whole-home audio system. It is priced in, and we will confirm the details in your design.</div>' : '') +
       cta + gate +
