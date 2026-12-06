@@ -225,3 +225,17 @@ test('old theater-form URLs redirect permanently to /theater-quote/ without a de
   assert.match(page, /us\.i\.posthog\.com/);
   assert.equal(page.includes('/qualify-theater'), false);
 });
+
+test('quote tool Design Service A/B events are accepted and the arm stays in the path', async () => {
+  for (const [name, arm] of [['ds_card_view', 'call'], ['ds_cta_click', 'offer']]) {
+    let posted = null;
+    const res = await handleEvent(new Request('https://tymhomes.com/api/event', {
+      method: 'POST',
+      body: JSON.stringify({ name, variant: 'a', path: '/quote-tool/?ds=' + arm })
+    }), { SUPABASE_URL: 'https://example.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'k' }, {
+      fetch: async (url, options) => { posted = JSON.parse(options.body); return new Response(null, { status: 201 }); }
+    });
+    assert.equal(res.status, 200);
+    assert.deepEqual(posted, { name, variant: 'a', path: '/quote-tool/?ds=' + arm });
+  }
+});

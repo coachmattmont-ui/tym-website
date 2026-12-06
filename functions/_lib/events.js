@@ -11,7 +11,9 @@ const NAMES = new Set([
   'guide_completed',
   'guide_dismissed',
   'guide_restart',
-  'pdf_download'
+  'pdf_download',
+  'ds_card_view',
+  'ds_cta_click'
 ]);
 
 const takeEventAttempt = createAttemptLimiter({ limit: 40, windowMs: 15 * 60 * 1000 });

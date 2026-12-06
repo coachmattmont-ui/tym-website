@@ -1437,7 +1437,9 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF5dmZ3eWt4cHZtbW12YWtobGNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5NjQ4ODUsImV4cCI6MjEwNjU0MDg4NX0.mWo2Giajm75HWxDUCg7PJC5cEg454YdgZTj6GSV80DU';
   const LEAD_WEBHOOK_URL = '';
   const CALL_BOOKING_URL = 'https://calendly.com/smartdesigns/dealer-designs';
-  const AB_LARGE_CTA = 'call_primary';
+  const DS_MIN = 100000;
+  const DESIGN_SERVICE_URL = '/design-service/#pricing', DESIGN_SERVICE_PAGE = '/design-service/';
+  const DS_KEY = 'tym_ds_ab';
   const TEST_SKIP_CALENDLY = false;
   const BOOKED_ADVANCE_MS = 1400;
   const BRAND = 'YourTech';
@@ -1447,7 +1449,20 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   const CATALOG = JSON.parse(document.getElementById('yt-catalog').textContent);
   const params = new URLSearchParams(location.search);
   const MATT = false;
-  const abLarge = () => { const o = params.get('cta'); return (o === 'email_primary' || o === 'call_primary') ? o : (AB_LARGE_CTA === 'email_primary' ? 'email_primary' : 'call_primary'); };
+  let dsArmMem = null;
+  function dsArm() {
+    const o = params.get('ds');
+    if (o === 'call' || o === 'offer') return o;
+    if (dsArmMem) return dsArmMem;
+    let a = null;
+    try { a = localStorage.getItem(DS_KEY); } catch (e) {}
+    if (a !== 'call' && a !== 'offer') { const m = document.cookie.match(/(?:^|; )tym_ds_ab=(call|offer)(?:;|$)/); a = m ? m[1] : null; }
+    if (a !== 'call' && a !== 'offer') a = Math.random() < 0.5 ? 'call' : 'offer';
+    dsArmMem = a;
+    try { localStorage.setItem(DS_KEY, a); } catch (e) {}
+    try { document.cookie = DS_KEY + '=' + a + '; Max-Age=15552000; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+    return a;
+  }
   const $app = document.getElementById('app');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -1618,17 +1633,14 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       '<div class="sub">' + (band === 'stark' ? 'Equipment, design, installation and programming' : 'Equipment + typical installation & setup') + '</div></div>';
     let body = '<div class="card"><h2>What this covers</h2><p class="hint">Based on your answers.</p><ul class="bullets">' + bullets + '</ul></div>';
     let cta = '', gate = '';
-    const callBtn = '<a class="btn green js-call" id="callBtn" style="display:block;text-align:center;text-decoration:none" href="' + esc(CALL_BOOKING_URL) + '" target="_blank" rel="noopener">Book a free 15-minute call</a>';
-    const chatCard = (quiet) => '<div class="callout" id="chatCard"><h2>Let\'s Chat</h2><p>Your tech for a home this size is a little more custom. Book a free 15 minute call, we can tighten the design, answer your questions and give you a specific price.</p>' + callBtn +
-      (quiet ? '<div class="quiet-wrap"><button type="button" class="quiet" id="showGate">No thanks, I just want the full breakdown</button></div>' : '') + '</div>';
-    if (custom) {
-      if (abLarge() === 'email_primary') { gate = gateHTML(band); cta = chatCard(false); }
-      else cta = chatCard(true);
-    } else gate = gateHTML(band);
+    const dsBand = designBand();
+    if (dsBand) cta = designCard('screen2', true);
+    else if (custom) { cta = layoutOfferCard('Put this on your own floor plan'); gate = gateHTML(band); }
+    else gate = gateHTML(band);
     $app.innerHTML = hero(2, 'Your estimate', 'Instant range for the whole project.') + '<div class="sheet fade">' + top + body +
-      (res.callUs && band === 'entry' ? '<div class="notice">Heads up: at this size we design a more advanced whole-home audio system. It is priced in, and we will confirm details on a call.</div>' : '') +
-      (abLarge() === 'email_primary' && custom ? gate + cta : cta + gate) +
-      '<p class="disc">This is an estimate only, based on the answers you gave, and is not a quote. Your final proposal comes after a call with a TYM designer. Prices exclude tax, shipping, electrical work, seating and finishes.</p>' +
+      (res.callUs && band === 'entry' ? '<div class="notice">Heads up: at this size we design a more advanced whole-home audio system. It is priced in, and we will confirm the details in your design.</div>' : '') +
+      cta + gate +
+      '<p class="disc">This is an estimate based on your answers, not a quote. Prices exclude tax, shipping, electrical work, seating and finishes.</p>' +
       '<button class="linkbtn" id="edit">\u2190 Edit my answers</button>' +
       '</div>' + mattBadge();
     $('#edit').onclick = () => go(1);
@@ -1636,6 +1648,8 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     const sk = $('#skipGate'); if (sk) sk.onclick = () => proceedAfterLead();
     bindGate(res);
     bindCall(res, 'screen2');
+    bindDesign(res, 'screen2');
+    fillLayoutOffer();
     const sg = $('#showGate');
     if (sg) sg.onclick = () => {
       sg.parentNode.remove();
@@ -1651,7 +1665,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     btn = 'Get Instant Access to Full Breakdown & Quote';
     tag = 'Save up to ' + E.CONFIG.DISCOUNT_PCT + '% direct';
     title = 'Unlock your full breakdown + save when you buy direct from TYM';
-    sub = band === 'stark' ? 'Unlocks instantly. We will also reach out to schedule your free 15-minute call. No spam, ever.' : 'Unlocks instantly on screen. No spam, ever.';
+    sub = 'Unlocks instantly on screen. No spam, ever.';
     return '<div class="card gate" id="gate">' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '<h2>' + title + '</h2>' +
       '<div class="field"><input type="text" id="lname" placeholder="First name" autocomplete="given-name" value="' + esc(l.name || '') + '"></div>' +
       '<div class="field"><input type="email" id="lemail" placeholder="Email address" autocomplete="email" value="' + esc(l.email || '') + '"></div>' +
@@ -1670,17 +1684,17 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   function leadPayload(route, res, extra) {
     const path = effPath();
     const lead = Object.assign({
-      event: route === 'call_cta_clicked' ? 'call_click' : (route === 'call_booked' ? 'call_booked' : (route === 'finetune_done' ? 'finetune_done' : 'lead_submit')),
+      event: (route === 'ds_call_clicked' || route === 'call_cta_clicked') ? 'call_click' : (route === 'ds_offer_clicked' ? 'ds_offer_click' : (route === 'call_booked' ? 'call_booked' : (route === 'finetune_done' ? 'finetune_done' : 'lead_submit'))),
       route: route, band: res.band, path: path, sqft: state.inputs.sqft,
       projectRange: E.formatRange(res.range), range: res.range, rangeText: E.formatRange(res.range),
       tags: ['band:' + res.band, 'path:' + path, 'route:' + route],
-      abLargeCta: abLarge(),
       ts: new Date().toISOString(),
       inputs: { sqft: state.inputs.sqft, bedrooms: state.inputs.bedrooms, rooms: state.inputs.rooms, others: state.inputs.others, mainRoom: state.inputs.mainRoom, priority: state.inputs.priority, roomOverrides: state.inputs.roomOverrides },
       roomsCustomized: res.meta.customizedRooms,
       roomsReviewed: reviewedCount(res),
       source: 'yourtech-v1'
     }, extra || {});
+    if (designBand()) { const arm = dsArm(); lead.abDesign = arm; lead.tags.push('ds:' + arm); }
     if (route === 'finetune_done') {
       const stdRes = calc(null, null, { roomOverrides: {} });
       lead.estimate = res.totals.estimate;
@@ -1750,6 +1764,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       theater: theater,
       lighting: LIGHTING_SHORT[L.system] || '',
       sqft: String(lead.sqft || ''), control_path: lead.path || '', band: lead.band || '',
+      ds_variant: designBand() ? dsArm() : '',
       lead_step: lead.route || '', source: 'yourtech', package: kitPackage(res), quote_details: kitDetails(res) };
   }
   function kitRequest(lead, res) {
@@ -1786,7 +1801,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       ev.preventDefault();
       const sk = null;
       if (sk === '1' || (sk !== '0' && TEST_SKIP_CALENDLY)) {
-        storeAndPost(leadPayload('call_cta_clicked', res, { where: where, testSkip: true }), false, res);
+        storeAndPost(leadPayload('ds_call_clicked', res, { where: where, testSkip: true }), false, res);
         state.testSkipped = true;
         if (!state.lead) state.lead = { name: '', email: '' };
         if (res.band === 'stark') state.thanks = true;
@@ -1795,7 +1810,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       }
       const known = state.lead && state.lead.email ? { name: state.lead.name, email: state.lead.email } : (state.callContact || {});
       if (known.email) {
-        storeAndPost(leadPayload('call_cta_clicked', res, Object.assign({ where: where }, known)), false, res);
+        storeAndPost(leadPayload('ds_call_clicked', res, Object.assign({ where: where }, known)), false, res);
         openScheduler(res, where, known);
       } else openCallStep(res, where);
     }));
@@ -1817,7 +1832,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       if (!name) { $('#cerr').textContent = 'Please add your first name.'; $('#cname').focus(); return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('#cerr').textContent = 'Please enter a valid email address.'; $('#cemail').focus(); return; }
       state.callContact = { name: name, email: email };
-      storeAndPost(leadPayload('call_cta_clicked', res, { where: where, name: name, email: email }), false, res);
+      storeAndPost(leadPayload('ds_call_clicked', res, { where: where, name: name, email: email }), false, res);
       openScheduler(res, where, state.callContact);
     };
     setTimeout(() => { const n = $('#cname'); if (n) n.focus(); }, 50);
@@ -1919,12 +1934,20 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     h += stark
       ? '<p class="ft-labor">Includes equipment, installation &amp; programming. The range tightens as we finalize your design.</p>'
       : '<p class="ft-labor">+ installation &amp; setup (est.) <b>' + money(L.installA + L.progA) + ' \u2013 ' + money(L.installB + L.progB) + '</b>, shown separately</p>';
+    const dsBand = designBand();
     const nudge = state.booked
       ? 'Your call is booked. We will tighten the details together, so nothing here is final.'
       : touched === 0
-        ? 'Everything below is pre-set to our standard setup for your rooms, so you can skip this page. Tap a room to add or remove lighting, shades, speakers, TV, surround or voice control.' + (stark ? ' The estimate updates as you tap, and your choices go straight to your designer for the call.' : '')
-        : 'You have looked at ' + touched + ' of ' + total + ' rooms. A free 15-minute call can take this to 100%.';
-    h += '<div class="card ft-intro"><p>' + esc(nudge) + '</p>' + (state.booked ? '' : '<a class="quietlink js-call" href="' + esc(CALL_BOOKING_URL) + '" target="_blank" rel="noopener">Book a free 15-minute call</a>') + '</div>';
+        ? 'Everything below is set to our standard setup for your rooms. Tap a room to change it, or skip ahead.' + (stark ? ' The estimate updates as you tap, and your choices go to your designer.' : '')
+        : dsBand ? 'You have looked at ' + touched + ' of ' + total + ' rooms. Your designer can take it from here.'
+        : 'You have looked at ' + touched + ' of ' + total + ' rooms. Want it exact? Lay it out on your own floor plan.';
+    let nudgeLink = '';
+    if (!state.booked) {
+      if (!dsBand) nudgeLink = '<a class="quietlink js-layout" href="' + esc(layoutBuyHref()) + '" target="_blank" rel="noopener">Start my layout \u00b7 <span class="lt-price">' + esc(layoutPrice) + '</span></a>';
+      else if (dsArm() === 'call') nudgeLink = '<a class="quietlink js-call" href="' + esc(CALL_BOOKING_URL) + '" target="_blank" rel="noopener">Book a free 15-minute fit call</a>';
+      else nudgeLink = '<a class="quietlink js-offer" data-where="finetune" href="' + esc(DESIGN_SERVICE_URL) + '" target="_blank" rel="noopener">Start my design \u00b7 $497</a>';
+    }
+    h += '<div class="card ft-intro"><p>' + esc(nudge) + '</p>' + nudgeLink + '</div>';
     plan.forEach((P) => {
       const open = state.ft.open === P.key;
       h += '<div class="rc ' + (open ? 'open ' : '') + (P.custom ? 'custom' : '') + '" data-card="' + esc(P.key) + '"><button type="button" class="rc-h" data-open="' + esc(P.key) + '" aria-expanded="' + open + '">' +
@@ -1955,7 +1978,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       h += '</div>';
     });
     h += '<p class="disc" style="margin-top:12px">' + (stark
-      ? 'Estimates change as you tap. ' + SHADE_NOTE + ' Projects at this scale are priced as a fixed proposal after your design call, so this range tightens then; the range includes installation and programming.'
+      ? 'Estimates change as you tap. ' + SHADE_NOTE + ' Projects at this scale are priced as a fixed proposal after your design, so this range tightens then; the range includes installation and programming.'
       : 'Prices here are estimates and change as you tap. ' + SHADE_NOTE + ' Installation and setup are shown separately and are not part of the package price.') + '</p>';
     const sy = window.scrollY;
     root.innerHTML = h;
@@ -1968,6 +1991,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     $$('[data-sys]', root).forEach((b) => b.onclick = () => toggleSys(b.dataset.room, b.dataset.sys));
     $$('[data-reset]', root).forEach((b) => b.onclick = () => { delete state.inputs.roomOverrides[b.dataset.reset]; save(); renderFT(); });
     bindCall(res, 'finetune');
+    bindDesign(res, 'finetune');
   }
   function toggleSys(roomKey, sy) {
     const res = calc();
@@ -1991,9 +2015,9 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   function mountS3() {
     const lead = state.lead || { name: '' };
     const bnd = calc('alexa').band;
-    const word = bnd === 'mid' ? 'precise estimate' : bnd === 'stark' ? 'next step' : 'breakdown';
+    const word = bnd === 'stark' ? 'next step' : bnd === 'mid' ? 'estimate' : 'breakdown';
     const hello = lead.name ? esc(lead.name) + ', here is your ' + word : 'Your ' + word;
-    $app.innerHTML = hero(4, hello, bnd === 'stark' ? 'Your all-in range. Next step: a free design call.' : 'Here is your estimate. Next step: a free design call.') +
+    $app.innerHTML = hero(4, hello, bnd === 'stark' ? 'Your all-in range. Next step: your custom design.' : designBand() ? 'Here is your estimate. Next step: your custom design.' : 'Here is your estimate. Next step: put it on your floor plan.') +
       '<div class="sheet fade"><div id="s3"></div></div>' + mattBadge();
     bindLogo();
     renderS3();
@@ -2019,7 +2043,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       '<button data-path="josh" class="' + (P === 'josh' ? 'on' : '') + '">Josh.ai<small>' + (stark ? esc(E.formatRange(josh.range)) : money(josh.totals.yourPrice)) + '</small></button></div>';
     h += '<p class="hint path-desc" style="margin:-4px 4px 12px;color:var(--ink2);font-size:13.5px">Your Custom Design includes Sonos, Lutron, Sony TVs, and ' + (P === 'josh' ? 'Josh.ai' : 'Alexa') + ' for Control</p>';
     if (stark) h += '<div class="range-card price-card stark"><div class="lbl">Estimated Package <i>all-in</i></div><div class="rng">' + esc(E.formatRange(res.range)) + '</div>' +
-      '<div class="sub">Equipment, installation &amp; programming' + (res.meta.customizedRooms ? ', with your room choices' : '') + '. Estimates only; priced as a fixed proposal after your design call.</div></div>';
+      '<div class="sub">Equipment, installation &amp; programming' + (res.meta.customizedRooms ? ', with your room choices' : '') + '. Estimates only; priced as a fixed proposal after your design.</div></div>';
     else {
       h += '<div class="card price-card"><h2>Estimated Package</h2><p class="hint">Equipment only. Installation is shown separately below.</p>' +
       '<div class="row"><span>Standard Price</span><b>' + money(T.packagePrice) + '</b></div>' +
@@ -2031,15 +2055,18 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       '<div><span>Setup &amp; programming (est.)</span><b>' + money(res.labor.progA) + ' \u2013 ' + money(res.labor.progB) + '</b></div></div>' +
       '<p class="fine">Labor and programming are separate from equipment. These are estimates only; labor varies by market.</p></div>';
     }
-    if (!state.booked) h += '<div class="callout"><h2>Book a free design call</h2><p>See where you can save additional cost on your free 15-minute design call.' +
-      (stark ? ' Homes this size are then designed room by room and priced as a fixed proposal.' : '') + '</p>' +
-      '<a class="btn green js-call" style="display:block;text-align:center;text-decoration:none" href="' + esc(CALL_BOOKING_URL) + '" target="_blank" rel="noopener">Book a free 15-minute call</a></div>';
+    const dsBand = designBand();
+    if (!dsBand) h += layoutOfferCard('Put this on your own floor plan');
+    else {
+      if (!state.booked) h += designCard('screen3', false, stark);
+      h += layoutOfferCard('Rather do it yourself?');
+    }
     h += '<div class="card more"><h2>Want to fine-tune your design?</h2><p class="hint">Take a few minutes and have some fun. Swap and upgrade options update your price right away.</p>' +
       '<button type="button" class="btn alt sm" id="s3More" aria-expanded="' + !!state.s3more + '">' + (state.s3more ? 'Hide options \u25B4' : 'Show my options \u25BE') + '</button>' +
       (state.s3more ? '<div style="margin-top:6px"><button class="linkbtn" id="ftBack">\u2190 Fine-tune my rooms</button></div>' : '') + '</div>';
     if (state.s3more) h += swapSection(res);
     if (stark || (band === 'mid' && MIDMODE() === 'summary')) {
-      h += '<div class="card"><h2>Systems in your package</h2><p class="hint">Full line-by-line detail comes with your design call.</p><ul class="items">' +
+      h += '<div class="card"><h2>Systems in your package</h2><p class="hint">Full line-by-line detail comes with your design.</p><ul class="items">' +
         res.groups.map((g) => '<li><span class="q">\u2022</span><span><b>' + esc(clientGroup(g.group)) + '</b></span></li>').join('') + '</ul>' + (res.meta.shadeWindows ? '<p class="fine">' + SHADE_NOTE + '</p>' : '') + '</div>';
     } else {
       h += '<div class="card"><h2>What is included</h2><p class="hint">' + (P === 'josh' ? 'Josh.ai pieces are highlighted.' : 'Line items are shown without individual prices.') + '</p>';
@@ -2050,12 +2077,13 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       });
       h += (res.meta.shadeWindows ? '<p class="fine">' + SHADE_NOTE + '</p>' : '') + '</div>';
     }
-    h += layoutOfferCard() + disclaimer() + '<button class="linkbtn" id="edit">\u2190 Edit my answers</button>';
+    h += disclaimer() + '<button class="linkbtn" id="edit">\u2190 Edit my answers</button>';
     const sy = window.scrollY;
     root.innerHTML = h;
     window.scrollTo(0, sy);
     bindS3(res);
     bindCall(res, 'screen3');
+    bindDesign(res, 'screen3');
     fillLayoutOffer();
   }
   function layoutBuyHref() {
@@ -2076,19 +2104,50 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     q.set('tier', tier);
     return '/layout/buy?' + q.toString();
   }
-  function layoutOfferCard() {
-    return '<div class="card" id="layoutOffer"><h2>Put this on your floor plan</h2><p class="hint" id="layoutOfferCopy">The Layout Tool covers one project, every floor, and 30 days of editing. The project stays saved so you can view it later. Pay again when you want another 30 days of editing.</p><a class="btn" id="layoutOfferGo" style="display:block;text-align:center;text-decoration:none" href="' + esc(layoutBuyHref()) + '">Get the Layout Tool</a></div>';
+  let layoutPrice = '$29';
+  function layoutOfferCard(title) {
+    return '<div class="card" id="layoutOffer"><h2>' + esc(title || 'Put this on your own floor plan') + '</h2><p class="hint" id="layoutOfferCopy">Upload your plan. Your rooms from this quote are already loaded. Drag the gear where you want it, and your price updates as you go. One project, every floor, 30 days to edit.</p><a class="btn js-layout" id="layoutOfferGo" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="' + esc(layoutBuyHref()) + '">Start my layout \u00b7 <span class="lt-price">' + esc(layoutPrice) + '</span></a></div>';
+  }
+  function designBand() {
+    const r = calc('alexa');
+    return r.band === 'stark' || ((r.range.low + r.range.high) / 2 >= DS_MIN);
+  }
+  function designCard(where, quiet, stark) {
+    const arm = dsArm();
+    const lead = "We're the Smart Home Brothers. We draw your floor plan, your prewire checklist and an itemized quote. It's built by guys who wire houses and delivered in 7\u201310 business days, and the fee credits toward your gear." + (stark ? ' Homes this size are designed room by room and priced as a fixed proposal.' : '');
+    let h = '<div class="callout" id="chatCard" data-ds="' + arm + '"><h2>A home this size deserves a real design</h2><p>' + esc(lead) + '</p>';
+    if (arm === 'call') {
+      h += '<a class="btn green js-call" id="callBtn" style="display:block;text-align:center;text-decoration:none" href="' + esc(CALL_BOOKING_URL) + '" target="_blank" rel="noopener">Book a free 15-minute fit call</a>' +
+        '<p class="fine" style="text-align:center">We\'ll tell you straight if the Design Service is right for you.</p>';
+    } else {
+      h += '<a class="btn green js-offer" id="offerBtn" data-where="' + where + '" style="display:block;text-align:center;text-decoration:none" href="' + esc(DESIGN_SERVICE_URL) + '" target="_blank" rel="noopener">Start my design \u00b7 $497</a>' +
+        '<p class="fine" style="text-align:center"><a class="quietlink" style="margin-top:0;font-weight:600" href="' + esc(DESIGN_SERVICE_PAGE) + '" target="_blank" rel="noopener">See all plans</a></p>';
+    }
+    if (quiet) h += '<div class="quiet-wrap"><button type="button" class="quiet" id="showGate">No thanks, just show me the full breakdown</button></div>';
+    if (where === 'screen2') h += '<div class="quiet-wrap"><a class="quietlink js-layout" href="' + esc(layoutBuyHref()) + '" target="_blank" rel="noopener">Rather do it yourself? Start my layout \u00b7 <span class="lt-price">' + esc(layoutPrice) + '</span></a></div>';
+    return h + '</div>';
+  }
+  const dsSeen = {};
+  function dsTrack(name) { try { if (window.tymTrack) window.tymTrack(name, '/quote-tool/?ds=' + dsArm()); } catch (e) {} }
+  function bindDesign(res, where) {
+    const card = $('#chatCard[data-ds]');
+    if (card && !dsSeen[where]) { dsSeen[where] = 1; dsTrack('ds_card_view'); }
+    $$('.js-call').forEach((a) => a.addEventListener('click', () => dsTrack('ds_cta_click')));
+    $$('.js-offer').forEach((a) => a.addEventListener('click', () => {
+      dsTrack('ds_cta_click');
+      const known = state.lead && state.lead.email ? { name: state.lead.name, email: state.lead.email } : (state.callContact || {});
+      storeAndPost(leadPayload('ds_offer_clicked', res, Object.assign({ where: a.dataset.where || where }, known)), false, res);
+    }));
   }
   function fillLayoutOffer() {
     const el = document.getElementById('layoutOfferCopy');
-    const btn = document.getElementById('layoutOfferGo');
     if (!el) return;
     fetch('/api/config').then((r) => r.ok ? r.json() : null).then((cfg) => {
-      const cents = cfg && cfg.priceCents ? cfg.priceCents : 2900;
-      const price = '$' + (Number(cents) / 100).toFixed(2);
+      const cents = cfg && cfg.priceCents ? Number(cfg.priceCents) : 2900;
+      layoutPrice = '$' + (cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2));
       const days = cfg && cfg.editDays ? cfg.editDays : 30;
-      el.textContent = 'The Layout Tool is ' + price + ' for one project. You get every floor, ' + days + ' days to edit, and the project stays saved so you can view it after that. Pay again when you want another ' + days + ' days of editing.';
-      if (btn) btn.textContent = 'Get the Layout Tool for ' + price;
+      el.textContent = 'Upload your plan. Your rooms from this quote are already loaded. Drag the gear where you want it, and your price updates as you go. One project, every floor, ' + days + ' days to edit.';
+      $$('.lt-price').forEach((n) => { n.textContent = layoutPrice; });
     }).catch(() => {});
   }
   const lead = () => (state.lead && state.lead.name) || '';
@@ -2096,7 +2155,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   const clientGroup = (g) => (g === 'Custom Design Allowance' ? 'Custom design allowance (lighting, AV, infrastructure)' : g);
   const SHADE_NOTE = 'Shade prices are a ballpark. A real shade quote needs a full list of windows and doors with sizes and fabric selections.';
   const roomNote = (l) => (l.rooms.length && l.rooms[0] && l.rooms.length <= 3 ? l.rooms.join(', ') + ': ' : '') + l.note;
-  const disclaimer = () => '<p class="disc">Estimate only, not a quote. Final proposal after your call with a TYM designer. Equipment prices are pre-tax and exclude shipping, electrical work, seating, acoustic treatment and wall finishes. Installation and programming shown as typical ranges. Individual items are listed at their standard (MSRP / MAP) price; package savings apply to equipment, not to labor.</p>';
+  const disclaimer = () => '<p class="disc">Estimate only, not a quote. Your exact price comes from your layout or a design with us. Equipment prices are pre-tax and exclude shipping, electrical work, seating, acoustic treatment and wall finishes. Installation and programming shown as typical ranges. Individual items are listed at their standard (MSRP / MAP) price; package savings apply to equipment, not to labor.</p>';
   function delta(patch, path) {
     const base = calc(effPath()).totals.yourPrice;
     return calc(path || effPath(), patch).totals.yourPrice - base;
@@ -2151,7 +2210,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     if (o.soundbarFurniture || res.lines.some((l) => l.key === 'SONOS-ARC-2-WM')) h += toggleRow('soundbarFurniture', 'Soundbar on furniture', 'Skips the soundbar wall mount', !!o.soundbarFurniture, delta({ soundbarFurniture: true }));
     if (!o.retrofit && (o.theaterBackboxes === false || res.lines.some((l) => /^Backbox/.test(l.note || '')))) h += toggleRow('theaterBackboxes', 'Theater speaker backboxes', 'Recommended: tighter bass and less sound leaking to other rooms', o.theaterBackboxes !== false, delta({ theaterBackboxes: !(o.theaterBackboxes !== false) }));
     h += toggleRow('retrofit', 'Walls are already closed (retrofit)', 'Skips pre-wire hardware, uses wireless surrounds', !!o.retrofit, delta({ retrofit: true }));
-    h += toggleRow('control4', 'I want Control4', effPath() === 'josh' ? 'Heads up: Josh works voice-only alongside Control4' : 'Adds a Control4 hub (pricing confirmed on call)', !!o.control4, delta({ control4: true }));
+    h += toggleRow('control4', 'I want Control4', effPath() === 'josh' ? 'Heads up: Josh works voice-only alongside Control4' : 'Adds a Control4 hub (pricing confirmed in your design)', !!o.control4, delta({ control4: true }));
     const sw = res.meta.lightingRooms;
     h += '<div class="toggle"><div class="tx"><b>Lighting rooms</b><span>One Lutron ' + ({ caseta: 'Caseta', select: 'Select', ra3: 'RadioRA 3' }[res.meta.lighting.system] || 'Caseta') + ' dimmer per room (auto: ' + res.meta.lightingRoomsAuto + ')</span></div><div class="mini-step"><button data-sw="-1">\u2212</button><b>' + sw + '</b><button data-sw="1">+</button></div></div>';
     h += '</div>';
@@ -2187,7 +2246,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   function mattSummaryBlock() { return ''; }
   function mattFull() { return ''; }
   function bindMatt() {}
-  window.YT_APP = { state: state, go: go, calc: calc, leadRow: leadRow, supabaseRequest: supabaseRequest, kitRequest: kitRequest };
+  window.YT_APP = { state: state, go: go, calc: calc, leadRow: leadRow, supabaseRequest: supabaseRequest, kitRequest: kitRequest, dsArm: dsArm, designBand: designBand };
   discPrefetch();
   go(state.step || 1);
 })();
