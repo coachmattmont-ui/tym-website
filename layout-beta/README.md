@@ -1,6 +1,6 @@
 # Layout Tool: account save and single-use editing
 
-The Layout Tool at `/layout-beta/` does not open until a project is purchased. There is no free design mode. Instant Quote (`/qualify/`) stays free. At the end of that quote, a card links to the Layout Tool with the room names and a good or better starting point. It does not send prices or dealer cost.
+The Layout Tool at `/layout-beta/` does not open until a project is purchased. There is no free design mode. Instant Quote (`/quote-tool/`) stays free. At the end of that quote, a card links to the Layout Tool with the room names and a good or better starting point. It does not send prices or dealer cost.
 
 The shareable buy URL is `/layout/buy`. It lands on `/layout-beta/?buy=1` and keeps any `rooms` and `tier` query. Promo pages can use either URL.
 
@@ -14,7 +14,7 @@ After 30 days the project stays in the account and can be viewed, but edits are 
 
 A later dealer subscription can grant access by inserting `entitlements.kind = 'subscription'` and setting `projects.edit_until`. That billing is not built here.
 
-If the environment variables below are missing, the page shows the purchase screen and **Payments not configured**. The plan stays locked.
+If the environment variables below are missing, the page shows the purchase screen and the plan stays locked.
 
 ## Environment variables
 

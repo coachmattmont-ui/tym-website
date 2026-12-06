@@ -88,7 +88,7 @@ test('events accept the four names and store without echoing secrets', async () 
   assert.equal(Object.hasOwn(posted.body, 'cost'), false);
   const skipped = await handleEvent(new Request('https://tymhomes.com/api/event', {
     method: 'POST',
-    body: JSON.stringify({ name: 'instant_quote_completed', variant: 'a', path: '/qualify/' })
+    body: JSON.stringify({ name: 'instant_quote_completed', variant: 'a', path: '/quote-tool/' })
   }), {});
   assert.equal(skipped.status, 202);
   const bad = await handleEvent(new Request('https://tymhomes.com/api/event', {
@@ -153,7 +153,7 @@ test('both homepage files keep the public price and the required lines', () => {
     assert.match(html, /rel="preload"/);
     assert.equal(html.includes('\u2014'), false);
     assert.equal(html.includes('dealer cost'), false);
-    assert.match(html, /href="\/qualify\/"/);
+    assert.match(html, /href="\/quote-tool\/"/);
     assert.match(html, /href="\/packages\/aetherion-max\/"/);
     assert.match(html, /href="\/about\/"/);
   }
@@ -180,4 +180,48 @@ test('both homepage files keep the public price and the required lines', () => {
   const headers = fs.readFileSync(new URL('../../_headers', import.meta.url), 'utf8');
   assert.match(headers, /\/assets\/\*\.css[\s\S]*max-age=60/);
   assert.match(headers, /\/assets\/\*\.js[\s\S]*max-age=60/);
+});
+
+test('old instant-quote URLs redirect permanently to /quote-tool/ without a destination query', () => {
+  const rules = fs.readFileSync(new URL('../../_redirects', import.meta.url), 'utf8')
+    .split('\n')
+    .filter((line) => line.trim() && !line.trim().startsWith('#'))
+    .map((line) => line.trim().split(/\s+/));
+  const bySource = new Map(rules.map((parts) => [parts[0], parts]));
+  for (const source of ['/qualify', '/qualify/', '/qualify/*']) {
+    const parts = bySource.get(source);
+    assert.ok(parts, source);
+    assert.equal(parts[1], '/quote-tool/');
+    assert.equal(parts[2], '301');
+    assert.equal(parts[1].includes('?'), false);
+  }
+  const quote = fs.readFileSync(new URL('../../quote-tool/index.html', import.meta.url), 'utf8');
+  assert.match(quote, /KIT_FORM_ID = '10094626'/);
+  assert.match(quote, /G-C44FWQVXVS/);
+  assert.equal(quote.includes('href="/qualify/"'), false);
+});
+
+test('old theater-form URLs redirect permanently to /theater-quote/ without a destination query', () => {
+  const rules = fs.readFileSync(new URL('../../_redirects', import.meta.url), 'utf8')
+    .split('\n')
+    .filter((line) => line.trim() && !line.trim().startsWith('#'))
+    .map((line) => line.trim().split(/\s+/));
+  const bySource = new Map(rules.map((parts) => [parts[0], parts]));
+  for (const source of ['/qualify-theater', '/qualify-theater/', '/qualify-theater/*']) {
+    const parts = bySource.get(source);
+    assert.ok(parts, source);
+    assert.equal(parts[1], '/theater-quote/');
+    assert.equal(parts[2], '301');
+    assert.equal(parts[1].includes('?'), false);
+  }
+  assert.equal(bySource.get('/qualify')[1], '/quote-tool/');
+  const page = fs.readFileSync(new URL('../../theater-quote/index.html', import.meta.url), 'utf8');
+  assert.match(page, /KIT_FORM_QUALIFIED = '9802203'/);
+  assert.match(page, /KIT_FORM_WARMUP    = '9802227'/);
+  assert.match(page, /NOT_A_FIT_URL      = '\/not-a-fit\/'/);
+  assert.match(page, /utm_source=qualifier/);
+  assert.match(page, /G-C44FWQVXVS/);
+  assert.match(page, /522485526738484/);
+  assert.match(page, /us\.i\.posthog\.com/);
+  assert.equal(page.includes('/qualify-theater'), false);
 });
