@@ -3,8 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Smart Home & Home Theater Guides — Tym</title>
-<meta name="description" content="Download Tym's free guides on home theaters, smart home design, and prewiring your home. Everything from our original blog, packed into free ebooks.">
+<title>Free smart home and home theater guides | SmartHome Brothers by TYM</title>
+<meta name="description" content="Free downloadable guides on prewiring a smart home, planning a home theater, and low-voltage wiring. From the Montgomery brothers, who have designed homes since 2009.">
+<link rel="canonical" href="/guides/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=228c347">
+<link rel="stylesheet" href="/assets/redesign.css?v=228c347">
+<link rel="stylesheet" href="/assets/home.css?v=228c347">
+<link rel="stylesheet" href="/assets/sale-demo.css?v=228c347">
 
 <!-- Meta Pixel Code -->
 <script>
@@ -23,7 +31,6 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C44FWQVXVS"></script>
 <script>
@@ -33,169 +40,6 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   gtag('config', 'G-C44FWQVXVS');
 </script>
 <!-- End Google tag -->
-
-<style>
-  /* NAV — universal, sticky, with mobile hamburger */
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  :root {
-    --bg: #FFFFFF;
-    --bg-elev: #F3F3F3;
-    --bg-card: #FFFFFF;
-    --bg-soft: #F3F3F3;
-    --border: rgba(18,18,18,.12);
-    --border-strong: rgba(18,18,18,.22);
-    --text: #121212;
-    --text-muted: rgba(18,18,18,.75);
-    --text-soft: rgba(18,18,18,.75);
-    --accent: #103747;
-    --accent-soft: rgba(16,55,71,.1);
-    --accent-strong: #7D6232;
-    --max-width: 1080px;
-    --gutter: clamp(18px, 5vw, 24px);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: Lato, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.55;
-    -webkit-font-smoothing: antialiased; min-height: 100vh;
-    display: flex; flex-direction: column;
-  }
-  .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); width: 100%; }
-  a { color: var(--accent-strong); }
-
-  header { padding: 20px 0; border-bottom: 1px solid var(--border); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .logo { font-weight: 700; font-size: clamp(14px, 3.4vw, 19px); letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
-  .logo span { color: var(--accent); }
-  
-  
-
-  main { flex: 1; }
-
-  .hero { padding: clamp(44px, 8vw, 72px) 0 clamp(28px, 5vw, 40px); text-align: center; }
-  .eyebrow {
-    display: inline-block; background: var(--accent-soft); color: var(--accent-strong);
-    padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    letter-spacing: 0.1em; margin-bottom: 20px; border: 1px solid var(--accent-soft); text-transform: uppercase;
-  }
-  h1 {
-    font-size: clamp(32px, 5.5vw, 52px); font-weight: 800; letter-spacing: -0.03em;
-    line-height: 1.05; margin: 0 auto 18px; max-width: 760px; text-wrap: balance;
-  }
-  h1 .accent { color: var(--accent); }
-  .hero-sub {
-    font-size: clamp(16px, 2vw, 19px); color: var(--text-muted);
-    max-width: 600px; margin: 0 auto; line-height: 1.55; text-wrap: pretty;
-  }
-  .old-blog-note {
-    margin: 22px auto 0; max-width: 560px; font-size: 14px; color: var(--text-muted);
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 18px;
-  }
-  .old-blog-note strong { color: var(--text-soft); }
-
-  /* EBOOK GRID */
-  .guides { padding: clamp(10px, 3vw, 24px) 0 clamp(40px, 6vw, 60px); }
-  .guides-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: clamp(18px, 3vw, 28px);
-    max-width: 1000px; margin: 0 auto;
-  }
-  @media (max-width: 800px) { .guides-grid { grid-template-columns: 1fr; max-width: 380px; } }
-  .guide-card {
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
-    padding: 0; display: flex; flex-direction: column; transition: all .2s ease;
-    overflow: hidden;
-  }
-  .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-  .guide-cover {
-    aspect-ratio: 3/4;
-    background: var(--bg-soft);
-    overflow: hidden;
-    position: relative;
-    border-bottom: 1px solid var(--border);
-  }
-  .guide-cover img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .guide-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
-  .guide-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 8px; }
-  .guide-card h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; line-height: 1.2; }
-  .guide-card p { color: var(--text-muted); font-size: 14.5px; line-height: 1.55; flex: 1; margin-bottom: 20px; }
-  .dl-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    background: var(--accent); color: #fff; padding: 12px 18px; border-radius: 9px;
-    font-weight: 700; font-size: 14.5px; text-decoration: none; transition: all .15s ease; width: 100%;
-  }
-  .dl-btn:hover { background: var(--accent-strong); color: #fff; }
-
-  /* EMAIL SECTION */
-  .email-section { padding: clamp(36px, 6vw, 56px) 0; border-top: 1px solid var(--border); background: var(--bg-elev); }
-  .email-card { max-width: 560px; margin: 0 auto; text-align: center; }
-  .email-card h2 { font-size: clamp(24px, 3.5vw, 32px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
-  .email-card p { color: var(--text-muted); font-size: 16px; margin-bottom: 26px; }
-  .email-form { display: flex; flex-direction: column; gap: 12px; max-width: 420px; margin: 0 auto; }
-  .email-form input {
-    width: 100%; background: var(--bg); border: 1px solid var(--border-strong); border-radius: 10px;
-    padding: 14px 16px; color: var(--text); font-size: 15px; font-family: inherit; transition: border-color .15s ease;
-  }
-  .email-form input:focus { outline: none; border-color: var(--accent); }
-  .email-form button {
-    background: var(--accent); color: #fff; padding: 15px 24px; border-radius: 10px; border: none;
-    font-weight: 700; font-size: 16px; cursor: pointer; font-family: inherit; transition: all .15s ease;
-  }
-  .email-form button:hover:not(:disabled) { background: var(--accent-strong); }
-  .email-form button:disabled { opacity: .6; cursor: not-allowed; }
-  .form-fine { color: var(--text-muted); font-size: 12px; margin-top: 12px; }
-  .form-success {
-    display: none; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px;
-    padding: 22px 24px; text-align: left;
-  }
-  .form-success.show { display: block; }
-  .form-success h3 { font-size: 17px; margin-bottom: 12px; color: var(--text); }
-  .form-success a { display: block; padding: 6px 0; font-weight: 600; }
-
-  /* FINAL CTA */
-  .final-cta { padding: clamp(44px, 7vw, 72px) 0; text-align: center; border-top: 1px solid var(--border); }
-  .final-cta h2 { font-size: clamp(24px, 3.5vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; max-width: 620px; margin-inline: auto; text-wrap: balance; }
-  .final-cta h2 .accent { color: var(--accent); }
-  .final-cta p { color: var(--text-muted); font-size: 16px; margin-bottom: 26px; max-width: 520px; margin-inline: auto; }
-  .cta-btn {
-    display: inline-block; background: var(--accent); color: #fff; padding: 16px 32px; border-radius: 10px;
-    font-weight: 700; font-size: 16px; text-decoration: none; transition: all .15s ease;
-  }
-  .cta-btn:hover { background: var(--accent-strong); color: #fff; transform: translateY(-1px); }
-
-  
-</style>
-<style>
-  /* Instant-quote CTA: long label on desktop, short on phones */
-  
-  
-  
-  
-</style>
-<link rel="stylesheet" href="/assets/site.css?v=228c347">
 <!-- PostHog -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -203,9 +47,8 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 </script>
 <!-- End PostHog -->
 </head>
-<body>
+<body class="hp pg">
 
-<!-- NAV (universal, sticky, hamburger on mobile) -->
 <nav class="tym-nav" aria-label="Main">
   <div class="wrap">
     <a href="/" class="logo tym-logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
@@ -228,92 +71,60 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 </nav>
 
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Free Guides</div>
-      <h1>Everything we know, <span class="accent">for free</span>.</h1>
-      <p class="hero-sub">A decade of designing award-winning theaters and smart homes, packed into four downloadable guides. No fluff — the real decisions, specs, and mistakes to avoid.</p>
-      <div class="old-blog-note">
-        <strong>Looking for an old Tym blog post?</strong> We rolled our entire original blog into these guides — it's all in here, updated and in one place. For our new blog, <a href="/learn/">head over here</a>.
-      </div>
+<section class="pg-sec white" aria-labelledby="g-h">
+  <div class="section-wrap">
+    <p class="kicker">Free guides</p>
+    <h1 id="g-h">Everything we know, for free.</h1>
+    <p class="lede">Since 2009 we’ve planned smart homes and theaters for homeowners and builders. These guides cover the decisions, specs, and mistakes to avoid.</p>
+    <p class="oldnote">Looking for an old Tym blog post? We rolled the original blog into these guides, updated and in one place. For our newer articles, see <a href="/learn/">Learn</a>.</p>
+  </div>
+</section>
+<section class="pg-sec gray" aria-labelledby="gl-h">
+  <div class="section-wrap">
+    <p class="kicker">Download now</p>
+    <h2 id="gl-h">Three guides, no email needed.</h2>
+    <div class="gd"><div class="g"><div class="cv"><img src="/images/guides/how-to-prewire.webp" alt="How To Prewire Your Smart Home, a guide by Matt Montgomery" loading="lazy"></div><div class="b"><p class="tag">Prewire</p><h3>How To Prewire Your Smart Home</h3><p>The complete prewire playbook: what to run, where, and why, so your walls are ready for anything you add down the road.</p><a class="hp-btn hp-btn-ghost" href="/downloads/wire-your-smart-home.pdf" download>Download the PDF</a></div></div><div class="g"><div class="cv"><img src="/images/guides/home-theater-pro-tips.webp" alt="Home Theater Pro Tips, a reference for designing your home theater" loading="lazy"></div><div class="b"><p class="tag">Home Theater</p><h3>Home Theater Pro Tips</h3><p>Screens vs. projectors vs. MicroLED, seating geometry, Atmos placement, and how a proper theater gets planned before the walls go up.</p><a class="hp-btn hp-btn-ghost" href="/downloads/home-theater-guide.pdf" download>Download the PDF</a></div></div><div class="g"><div class="cv"><img src="/images/guides/prewire-quick-guide.webp" alt="Prewire Quick Guide 2025, a printable low-voltage wiring reference" loading="lazy"></div><div class="b"><p class="tag">Fan favorite</p><h3>Prewire Quick Guide</h3><p>The one everyone asks for: a fast, printable low-voltage wiring reference. Good to hand your builder or electrician.</p><a class="hp-btn hp-btn-ghost" href="/downloads/prewire-quick-guide.pdf" download>Download the PDF</a></div></div></div>
+  </div>
+</section>
+<section class="pg-sec warm" aria-labelledby="em-h">
+  <div class="section-wrap emailc">
+    <div>
+      <p class="kicker">Get them by email</p>
+      <h2 id="em-h">Want them emailed to you?</h2>
+      <p style="font-size:17px;line-height:1.55;color:#103747;margin:0;max-width:34em">Drop your email and we’ll send all three guides so they’re saved in your inbox, plus the occasional theater tip. Unsubscribe anytime.</p>
     </div>
-  </section>
-
-  <section class="guides">
-    <div class="wrap">
-      <div class="guides-grid">
-
-        <div class="guide-card">
-          <div class="guide-cover">
-            <img src="/images/guides/how-to-prewire.webp" alt="How To Prewire Your Smart Home — a guide by Matt Montgomery" loading="lazy">
-          </div>
-          <div class="guide-body">
-            <div class="guide-tag">Prewire</div>
-            <h3>How To Prewire Your Smart Home</h3>
-            <p>The complete prewire playbook — what to run, where, and why, so your walls are ready for anything you add down the road.</p>
-            <a class="dl-btn" href="/downloads/wire-your-smart-home.pdf" download data-guide="prewire-full">↓ Download</a>
-          </div>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-cover">
-            <img src="/images/guides/home-theater-pro-tips.webp" alt="Home Theater Pro Tips — a reference for designing your dream home theater" loading="lazy">
-          </div>
-          <div class="guide-body">
-            <div class="guide-tag">Home Theater</div>
-            <h3>Home Theater Pro Tips</h3>
-            <p>Screens vs. projectors vs. MicroLED, seating geometry, true Atmos placement, and how a proper theater actually gets planned — before the walls go up.</p>
-            <a class="dl-btn" href="/downloads/home-theater-guide.pdf" download data-guide="home-theater">↓ Download</a>
-          </div>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-cover">
-            <img src="/images/guides/prewire-quick-guide.webp" alt="Prewire Quick Guide 2025 — printable low-voltage wiring reference" loading="lazy">
-          </div>
-          <div class="guide-body">
-            <div class="guide-tag">Fan Favorite</div>
-            <h3>Prewire Quick Guide</h3>
-            <p>The one everyone asks for: a fast, printable low-voltage wiring reference. Perfect to hand your builder or electrician.</p>
-            <a class="dl-btn" href="/downloads/prewire-quick-guide.pdf" download data-guide="quick-guide">↓ Download</a>
-          </div>
-        </div>
-
-      </div>
+    <div>
+      <form id="guides-form" novalidate>
+        <input type="text" name="first_name" placeholder="First name" autocomplete="given-name" aria-label="First name" required>
+        <input type="email" name="email_address" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
+        <button type="submit" class="hp-btn hp-btn-solid" id="submit-btn">Email me the guides</button>
+      </form>
+      <p class="fine2" style="text-align:left;color:#103747">We respect your inbox. No spam, ever.</p>
     </div>
-  </section>
-
-  <section class="email-section">
-    <div class="wrap">
-      <div class="email-card">
-        <h2>Want them emailed to you?</h2>
-        <p>Drop your email and we'll send all three links so they're saved in your inbox — plus the occasional theater tip. No spam, unsubscribe anytime.</p>
-
-        <form class="email-form" id="guides-form" novalidate>
-          <input type="text" name="first_name" id="first_name" placeholder="First name" autocomplete="given-name" required>
-          <input type="email" name="email_address" id="email" placeholder="you@example.com" autocomplete="email" required>
-          <button type="submit" id="submit-btn">Email Me the Guides</button>
-        </form>
-        <p class="form-fine">We respect your inbox. No spam, ever.</p>
-
-        <div class="form-success" id="form-success">
-          <h3>You're in — here are all four, ready to download:</h3>
-          <a href="/downloads/home-theater-guide.pdf" download>↓ The Home Theater Guide</a>
-          <a href="/downloads/designing-a-smart-home.pdf" download>↓ Designing a Smart Home</a>
-          <a href="/downloads/wire-your-smart-home.pdf" download>↓ Wire Your Smart Home</a>
-          <a href="/downloads/prewire-quick-guide.pdf" download>↓ Prewire Quick Guide</a>
-        </div>
-      </div>
+  </div>
+  
+</section>
+<section class="pg-sec gray" id="after" hidden aria-labelledby="af-h">
+  <div class="section-wrap">
+    <h2 id="af-h">You’re in. Here are your three guides.</h2>
+    <ul class="dls" role="list"><li><a href="/downloads/wire-your-smart-home.pdf" download>How To Prewire Your Smart Home</a></li><li><a href="/downloads/home-theater-guide.pdf" download>Home Theater Pro Tips</a></li><li><a href="/downloads/prewire-quick-guide.pdf" download>Prewire Quick Guide</a></li></ul>
+  </div>
+</section>
+<section class="pg-sec white" aria-labelledby="cta-h">
+  <div class="section-wrap offer">
+    <div>
+      <p class="kicker">Planning for real?</p>
+      <h2 id="cta-h">Ready to plan your theater or media room?</h2>
+      <p>The guides are a good start. If you’re building, get a free price range in a few taps, then put it on your own floor plan.</p>
+      <p class="cline">Questions? Email <a href="mailto:hello@tymhomes.com">hello@tymhomes.com</a> or call <a href="tel:+18557433168">1-855-743-3168</a>.</p>
     </div>
-  </section>
-
-  <section class="final-cta">
-    <div class="wrap">
-      <h2>Planning a theater or media room <span class="accent">for real?</span></h2>
-      <p>The guides are a great start — but if you're actually building, we'll design it to your room and drop-ship every component to your door. Zero wait. Get your quote now.</p>
-      <a href="/quote-tool/" class="cta-btn">Get My Instant Quote →</a>
+    <div class="offer-actions">
+      <a class="hp-btn hp-btn-solid" href="/quote-tool/">Get My Instant Quote</a>
+      <a class="tl" href="/layout/">Or start My Layout · $29</a>
+      <a class="tl" href="/packages/aetherion-max/">See the $9,997 Theater Package</a>
     </div>
-  </section>
+  </div>
+</section>
 </main>
 
 <footer class="tym-footer">
@@ -365,29 +176,20 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 </footer>
 
 <script>
-// Kit form for the free-guides download. TODO: replace with a dedicated "Free Guides" Kit form
-// whose incentive email includes all four /downloads/ links, then swap the ID below.
-const KIT_FORM_ID = '9445280';
-
+const KIT_FORM_ID = '10294616';
 document.getElementById('guides-form').addEventListener('submit', async function (e) {
   e.preventDefault();
   const btn = document.getElementById('submit-btn');
   const firstName = this.querySelector('input[name="first_name"]').value.trim();
   const email = this.querySelector('input[name="email_address"]').value.trim();
-  if (!firstName || !email) { return; }
-
+  if (!firstName || !email) return;
   btn.disabled = true;
   btn.textContent = 'One moment…';
-
-  // Fire a Lead event for the pixel (email capture)
   if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: 'Free Guides' }); }
-
   const body = new URLSearchParams({
     'email_address': email,
-    'fields[first_name]': firstName,
-    'fields[source]': 'Free Guides Page'
+    'fields[first_name]': firstName
   }).toString();
-
   try {
     await fetch('https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions', {
       method: 'POST', mode: 'no-cors',
@@ -395,27 +197,15 @@ document.getElementById('guides-form').addEventListener('submit', async function
       body: body
     });
   } catch (err) { console.error('Kit submission error:', err); }
-
-  // Reveal the download links inline no matter what — they always get the guides
-  document.getElementById('guides-form').style.display = 'none';
-  document.querySelector('.form-fine').style.display = 'none';
-  document.getElementById('form-success').classList.add('show');
+  this.hidden = true;
+  const fine = this.parentElement && this.parentElement.querySelector('.fine2');
+  if (fine) fine.hidden = true;
+  const after = document.getElementById('after');
+  after.hidden = false;
+  after.classList.add('is-on');
+  after.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 </script>
-
-<script>
-// Universal nav — mobile hamburger toggle
-(function() {
-  var toggle = document.getElementById('nav-toggle');
-  var menu   = document.getElementById('nav-menu');
-  if (!toggle || !menu) return;
-  function closeMenu() { menu.classList.remove('open'); toggle.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
-  function openMenu()  { menu.classList.add('open'); toggle.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
-  toggle.addEventListener('click', function() { menu.classList.contains('open') ? closeMenu() : openMenu(); });
-  menu.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMenu); });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
-})();
-</script>
-
+<script src="/assets/hp.js?v=228c347"></script>
 </body>
 </html>
