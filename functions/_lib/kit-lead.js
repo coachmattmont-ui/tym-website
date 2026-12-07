@@ -514,3 +514,133 @@ export async function handleKitLead(request, env, fetchImpl = fetch) {
   if (failed) return json(502, { error: 'slack_failed', posted });
   return json(200, { ok: true, posted, duplicate: posted === 0 && duplicates > 0 });
 }
+
+// Training Zone uses a different Kit account. Its fields stay on the webhook
+// payload. KIT_API_KEY belongs to the Tym account and is not used here.
+export const TZ_FORMS = {
+  '9699907': {
+    formId: '9699907',
+    header: ':clipboard: New Lead - 90 Day Shot Program',
+    label: '90 Day Shot Program'
+  },
+  '9866441': {
+    formId: '9866441',
+    header: 'New Lead - Shot Camp',
+    label: 'Shot Camp'
+  },
+  '9451557': {
+    formId: '9451557',
+    header: 'New Academy phone call request',
+    label: 'Academy Phone Call'
+  },
+  '9451552': {
+    formId: '9451552',
+    header: 'New Academy waiting list signup',
+    label: 'Academy Waiting List'
+  }
+};
+
+const TZ_GENERIC_HEADER = 'New Training Zone signup';
+
+// After Name, Email, and Phone, the Zapier field order is grade, then best
+// time to call, then the form name. The other custom fields sit between phone
+// and grade so a 90 Day payload with only the Zapier fields stays in that order.
+const TZ_FIELD_LINES = [
+  { keys: ['athlete_s_name', "athlete's_name"], label: "Athlete's Name" },
+  { keys: ['parents_name'], label: 'Parents Name' },
+  { keys: ['athlete_s_grade', "athlete's_grade"], label: "Athlete's Grade" },
+  { keys: ['sport_of_interest'], label: 'Sport of Interest' },
+  { keys: ['best_time_to_call'], label: 'Best Time to Call' }
+];
+
+export function tzProfile(formParam, eventFormId) {
+  const paramId = subscriberId(formParam);
+  const eventId = subscriberId(eventFormId);
+  if (paramId && eventId && paramId !== eventId) return null;
+  const id = paramId || eventId;
+  if (id && TZ_FORMS[id]) return TZ_FORMS[id];
+  if (id) return { formId: id, header: TZ_GENERIC_HEADER, label: id };
+  return { formId: '', header: TZ_GENERIC_HEADER, label: 'Training Zone' };
+}
+
+export function formatTzLead({ form, eventFormId, subscriber }) {
+  const person = subscriber && typeof subscriber === 'object' ? subscriber : {};
+  const fields = asFieldMap(person.fields);
+  const profile = tzProfile(form, eventFormId);
+  if (!profile) return null;
+  const name = plain(person.first_name, 80) || field(fields, 'first_name');
+  const email = plain(person.email_address || person.email, 120);
+  const phoneRaw = field(fields, 'phone_number', 'phone');
+  const lines = [profile.header];
+  if (name) lines.push('Name: ' + slackEscape(name));
+  if (email) lines.push('Email: ' + slackEscape(email));
+  if (phoneRaw) lines.push('Phone: ' + slackEscape(formatPhone(phoneRaw)));
+  for (const row of TZ_FIELD_LINES) {
+    const value = field(fields, ...row.keys);
+    if (value) lines.push(row.label + ': ' + slackEscape(value));
+  }
+  lines.push('Form: ' + profile.label);
+  return { profile, email, text: lines.join('\n') };
+}
+
+async function tzDedupeKey(profile, subscriber, eventId) {
+  const id = subscriberId(subscriber && subscriber.id);
+  const email = plain(subscriber && (subscriber.email_address || subscriber.email), 120).toLowerCase();
+  const who = id || email;
+  if (!who && !eventId) return '';
+  const basis = 'tz:' + (eventId ? 'event:' + String(eventId).slice(0, 80) : (profile.formId || 'signup') + ':' + who);
+  const digest = await sha256(basis);
+  const hex = [...new Uint8Array(digest)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join('');
+  return 'tz-lead:' + hex;
+}
+
+export async function handleTzLead(request, env, fetchImpl = fetch) {
+  if (!request || request.method !== 'POST') return json(405, { error: 'method_not_allowed' });
+  let provided = '';
+  try { provided = new URL(request.url).searchParams.get('token') || ''; } catch (e) { provided = ''; }
+  if (!(await tokensMatch(provided, env && env.KIT_WEBHOOK_TOKEN))) return json(401, { error: 'unauthorized' });
+
+  let raw = '';
+  try { raw = await request.text(); } catch (e) { return json(400, { error: 'invalid_body' }); }
+  if (raw.length > MAX_BODY_CHARS) return json(200, { ok: true, ignored: true });
+  let body;
+  try { body = raw ? JSON.parse(raw) : {}; } catch (e) { return json(400, { error: 'invalid_json' }); }
+
+  const slackUrl = httpsUrl(env && env.SLACK_TZ_LEADS_WEBHOOK_URL);
+  if (!slackUrl) {
+    console.warn('SLACK_TZ_LEADS_WEBHOOK_URL is not set; Training Zone lead was not posted');
+    return json(200, { ok: true, posted: 0, reason: 'slack_not_configured' });
+  }
+
+  let formParam = '';
+  try { formParam = new URL(request.url).searchParams.get('form') || ''; } catch (e) { formParam = ''; }
+  const events = eventsFromPayload(body);
+  if (!events.length) return json(200, { ok: true, ignored: true, posted: 0 });
+
+  const kv = leadsKv(env);
+  let posted = 0;
+  let duplicates = 0;
+  let failed = false;
+
+  for (const event of events) {
+    const subscriber = event.subscriber && typeof event.subscriber === 'object' ? event.subscriber : null;
+    if (!subscriber) continue;
+    const formatted = formatTzLead({ form: formParam, eventFormId: event.formId, subscriber });
+    if (!formatted || !formatted.email) continue;
+    const key = await tzDedupeKey(formatted.profile, subscriber, event.id);
+    if (await alreadyPosted(kv, key)) {
+      duplicates += 1;
+      continue;
+    }
+    const ok = await postToSlack(slackUrl, formatted.text, fetchImpl);
+    if (!ok) {
+      failed = true;
+      continue;
+    }
+    posted += 1;
+    await rememberPost(kv, key);
+  }
+
+  if (failed) return json(502, { error: 'slack_failed', posted });
+  return json(200, { ok: true, posted, duplicate: posted === 0 && duplicates > 0 });
+}
