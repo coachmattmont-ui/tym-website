@@ -3,406 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Tym — The SmartHome Brothers Story</title>
-<style>
-  :root {
-    --bg: #FFFFFF;
-    --bg-elev: #F3F3F3;
-    --bg-card: #FFFFFF;
-    --bg-soft: #F3F3F3;
-    --border: rgba(18,18,18,.12);
-    --border-strong: rgba(18,18,18,.22);
-    --text: #121212;
-    --text-muted: rgba(18,18,18,.75);
-    --text-soft: rgba(18,18,18,.75);
-    --accent: #103747;
-    --accent-soft: rgba(16,55,71,.1);
-    --accent-strong: #7D6232;
-    --max-width: 1180px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: Lato, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+<title>About Tym: family-run smart home and theater design since 2009 | SmartHome Brothers by TYM</title>
+<meta name="description" content="The Montgomery brothers started Tym in 2009. Today Matt and Greg lead the company, designing smart homes, theaters, and lighting for homeowners and builders in all 50 states.">
+<link rel="canonical" href="/about/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=228c347">
+<link rel="stylesheet" href="/assets/redesign.css?v=228c347">
+<link rel="stylesheet" href="/assets/home.css?v=228c347">
+<link rel="stylesheet" href="/assets/sale-demo.css?v=228c347">
 
-  /* NAV — universal, sticky, with mobile hamburger */
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  /* HERO */
-  .hero {
-    padding: 90px 0 60px;
-    text-align: center;
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.08), transparent 60%),
-      var(--bg);
-  }
-  .eyebrow {
-    display: inline-block;
-    background: var(--accent-soft);
-    color: var(--accent-strong);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    margin-bottom: 22px;
-    border: 1px solid var(--accent-soft);
-  }
-  h1 {
-    font-size: clamp(36px, 5vw, 56px);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
-    margin-bottom: 22px;
-    max-width: 880px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  h1 .accent { color: var(--accent); }
-  .hero-sub {
-    font-size: clamp(17px, 2vw, 20px);
-    color: var(--text-muted);
-    max-width: 680px;
-    margin: 0 auto;
-    line-height: 1.55;
-  }
-
-  /* PRESS STRIP */
-  .press {
-    padding: 40px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: var(--bg-elev);
-  }
-  .press-label {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 22px;
-  }
-  .press-row {
-    display: flex;
-    gap: 36px;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    opacity: 0.7;
-  }
-  .press-logo {
-    color: var(--text-soft);
-    font-weight: 600;
-    font-size: 14px;
-    padding: 6px 12px;
-    border: 1px solid var(--border-strong);
-    border-radius: 5px;
-  }
-
-  /* SECTION */
-  .section { padding: 90px 0; border-top: 1px solid var(--border); }
-  .section-head { text-align: center; margin-bottom: 56px; }
-  .section-tag {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  h2 {
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin-bottom: 16px;
-  }
-  .section-sub {
-    color: var(--text-muted);
-    font-size: 17px;
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  /* FOUNDERS */
-  .founders {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    max-width: 920px;
-    margin: 0 auto;
-  }
-  @media (max-width: 700px) { .founders { grid-template-columns: 1fr; } }
-  .founder-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 36px;
-    text-align: center;
-  }
-  .founder-img {
-    background:
-      linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(11, 13, 16, 0.4)),
-      #2a3340;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    width: 140px;
-    height: 140px;
-    margin: 0 auto 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    font-size: 12px;
-    text-align: center;
-    padding: 12px;
-    position: relative;
-    overflow: hidden;
-  }
-  .founder-img img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .founder-name {
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .founder-role {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-  .founder-bio {
-    color: var(--text-muted);
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
-  /* MEMORIAL */
-  .memorial {
-    margin-top: 40px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 28px 32px;
-    text-align: center;
-    max-width: 720px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .memorial p {
-    color: var(--text-soft);
-    font-size: 15px;
-    line-height: 1.6;
-    font-style: italic;
-  }
-  .memorial p::before { content: "✦ "; color: var(--accent); }
-
-  /* STORY / NARRATIVE */
-  .story {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-  .story p {
-    font-size: 18px;
-    line-height: 1.7;
-    color: var(--text-soft);
-    margin-bottom: 24px;
-  }
-  .story p:first-of-type::first-letter {
-    font-size: 60px;
-    font-weight: 700;
-    color: var(--accent);
-    float: left;
-    line-height: 0.85;
-    margin: 8px 12px 0 0;
-    letter-spacing: -0.02em;
-  }
-  .story em { color: var(--text); font-style: normal; font-weight: 500; }
-
-  /* TIMELINE */
-  .timeline {
-    max-width: 720px;
-    margin: 0 auto;
-    position: relative;
-  }
-  .timeline::before {
-    content: "";
-    position: absolute;
-    left: 100px;
-    top: 12px;
-    bottom: 12px;
-    width: 2px;
-    background: var(--border);
-  }
-  @media (max-width: 700px) { .timeline::before { left: 70px; } }
-  .timeline-item {
-    display: grid;
-    grid-template-columns: 100px 1fr;
-    gap: 32px;
-    padding: 18px 0;
-    position: relative;
-  }
-  @media (max-width: 700px) { .timeline-item { grid-template-columns: 70px 1fr; gap: 20px; } }
-  .timeline-year {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--accent);
-    text-align: right;
-    padding-right: 12px;
-    line-height: 1.3;
-  }
-  .timeline-item::before {
-    content: "";
-    position: absolute;
-    left: 96px;
-    top: 24px;
-    width: 10px;
-    height: 10px;
-    background: var(--accent);
-    border-radius: 50%;
-    border: 3px solid var(--bg);
-    box-shadow: 0 0 0 1px var(--accent);
-  }
-  @media (max-width: 700px) { .timeline-item::before { left: 66px; } }
-  .timeline-body h4 {
-    font-size: 17px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-  .timeline-body p {
-    color: var(--text-muted);
-    font-size: 15px;
-  }
-
-  /* WHAT WE BELIEVE */
-  .beliefs-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 22px;
-  }
-  .belief-card {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 30px 26px;
-  }
-  .belief-num {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    margin-bottom: 12px;
-  }
-  .belief-card h3 {
-    font-size: 19px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    letter-spacing: -0.01em;
-  }
-  .belief-card p {
-    color: var(--text-muted);
-    font-size: 15px;
-  }
-
-  /* STATS */
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-    max-width: 920px;
-    margin: 0 auto;
-  }
-  @media (max-width: 700px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
-  .stat-card {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 32px 24px;
-    text-align: center;
-  }
-  .stat-num {
-    font-size: 44px;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 10px;
-    letter-spacing: -0.025em;
-  }
-  .stat-label {
-    color: var(--text-muted);
-    font-size: 13px;
-    letter-spacing: 0.04em;
-  }
-
-  /* SERVICES OVERVIEW */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    max-width: 920px;
-    margin: 0 auto;
-  }
-  @media (max-width: 700px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-  .service-tile {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 20px;
-    color: var(--text-soft);
-    font-size: 14px;
-    font-weight: 500;
-    text-align: center;
-  }
-
-  /* FINAL CTA */
-  .final-cta {
-    background: #F3F3F3;
-    border: 1px solid var(--accent-soft);
-    border-radius: 16px;
-    padding: 60px 40px;
-    text-align: center;
-    margin: 0 24px;
-  }
-  .final-cta h2 { margin-bottom: 16px; }
-  .final-cta p { color: var(--text-muted); font-size: 17px; margin-bottom: 30px; max-width: 540px; margin-left: auto; margin-right: auto; }
-  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-
-  /* FOOTER */
-  
-  
-</style>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -429,14 +40,6 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   gtag('config', 'G-C44FWQVXVS');
 </script>
 <!-- End Google tag -->
-<style>
-  /* Instant-quote CTA: long label on desktop, short on phones */
-  
-  
-  
-  
-</style>
-<link rel="stylesheet" href="/assets/site.css?v=228c347">
 <!-- PostHog -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -444,22 +47,20 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 </script>
 <!-- End PostHog -->
 </head>
-<body>
+<body class="hp pg">
 
-<!-- NAV (universal, sticky, hamburger on mobile) -->
 <nav class="tym-nav" aria-label="Main">
   <div class="wrap">
     <a href="/" class="logo tym-logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
     <ul class="nav-menu" id="nav-menu">
-      <li class="nav-mobile-cta"><a href="/layout/">Start My Layout · $29</a></li>
-      <li><a href="/packages/aetherion-max/">Theater Package</a></li>
-      <li><a href="/design-service/">Custom Design</a></li>
+      <li class="nav-mobile-cta"><a href="/layout/" data-hp="hero">Start My Layout · $29</a></li>
+      <li><a href="/theater/">Theaters</a></li>
+      <li><a href="/design-service/">Smart Home</a></li>
+      <li><a href="/design-service/#pricing">Design Help</a></li>
       <li><a href="/learn/">Learn</a></li>
-      <li><a href="/club/">Club</a></li>
-      <li><a href="/about/" aria-current="page">About</a></li>
     </ul>
     <div class="nav-right">
-      <a href="/layout/" class="btn"><span class="cta-long">Start My Layout · $29</span><span class="cta-short">Layout · $29</span></a>
+      <a href="/layout/" class="btn" data-hp="hero"><span class="cta-long">Start My Layout · $29</span><span class="cta-short">Layout · $29</span></a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span>
         <span></span>
@@ -469,234 +70,81 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">OUR STORY</div>
-    <h1>Three brothers, 15 years of installs, and a stubborn belief that <span class="accent">the planning hour matters most.</span></h1>
-    <p class="hero-sub">We started Tym in 2009 as installers. We turned it into a design firm because the planning hour was always where the project was won or lost. This is how we got here.</p>
-  </div>
-</section>
-
-<!-- PRESS -->
-<section class="press">
-  <div class="wrap">
-    <div class="press-label">As Seen In</div>
-    <div class="press-row">
-      <div class="press-logo">KSL TV</div>
-      <div class="press-logo">Residential Tech Today</div>
-      <div class="press-logo">Technology Integrator</div>
-      <div class="press-logo">Stereophile</div>
-      <div class="press-logo">CE Pro</div>
-      <div class="press-logo">Connected Design</div>
+<main>
+<section class="pg-sec white" aria-labelledby="ab-h">
+  <div class="section-wrap">
+    <div class="press-wrap"><p class="press-lbl">As seen in</p><ul class="press" role="list"><li>KSL TV</li><li>Residential Tech Today</li><li>Technology Integrator</li><li>Stereophile</li><li>CE Pro</li><li>Connected Design</li></ul></div>
+    <div class="ab-hero">
+      <div>
+        <p class="kicker">Our story</p>
+        <h1 id="ab-h">Family-run since 2009.</h1>
+        <p class="lede">The Montgomery brothers started Tym in 2009. Today Matt and Greg lead the company.</p>
+        <p class="lede">Matt, Greg, and Scott started it, and Brad joined a couple of years later.</p>
+      </div>
+      <img src="/images/Brothers.webp" alt="Matt, Greg, and Brad Montgomery at CEDIA Expo" width="1420" height="1220">
     </div>
   </div>
 </section>
-
-<!-- STORY NARRATIVE -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">The Beginning</div>
-      <h2>From trucks and ladders to floor plans.</h2>
+<section class="pg-sec gray" aria-labelledby="beg-h">
+  <div class="section-wrap"><div class="prose">
+    <p class="kicker">The beginning</p>
+    <h2 id="beg-h">From trucks and ladders to floor plans.</h2>
+    <p>Tym (pronounced “time”) started in 2009 as an install company. We started where most integrators start: trucks, ladders, drywall dust, and long days running wire through other people’s houses. We were good at it, and fast, mostly because we’d been doing it together since we were kids.</p>
+    <p>Somewhere around year five, we noticed something. The projects that went smoothly all had one thing in common: somebody had thought through the design before we showed up. The disasters looked the same too. Rushed prewires, missing data drops, speakers in the wrong walls, theaters that sounded like cardboard boxes. Every fix cost 10x more than getting it right the first time.</p>
+    <p>So we started selling the planning. Floor plans, prewire checklists, system quotes. At first it was a side service for friends building homes far away. Then for strangers building homes far away. Then YouTube took off, and the side service became the whole business.</p>
+    <p>Today we design smart homes, theaters, and lighting systems for homeowners and builders across all 50 states. We almost never put on a tool belt anymore. The work we do now is the work we wished someone had done for us on every install we ran.</p>
+  </div></div>
+</section>
+<section class="pg-sec white" aria-labelledby="ppl-h">
+  <div class="section-wrap">
+    <p class="kicker">The team</p>
+    <h2 id="ppl-h">Who you’ll work with.</h2>
+    <div class="people">
+      <div class="person"><img src="/images/Matt.webp" alt="Matt Montgomery" loading="lazy"><div><h3>Matt Montgomery</h3><p class="role">Co-founder · Design lead</p></div><p class="bio">Lead designer on Tym’s residential and theater projects. Spends most days in floor plans and customer calls. Hosts the SmartHome Brothers YouTube channel and writes most of what you read on this site.</p></div>
+      <div class="person"><img src="/images/Greg.webp" alt="Greg Montgomery" loading="lazy"><div><h3>Greg Montgomery</h3><p class="role">Co-founder · Operations</p></div><p class="bio">Runs the back end of Tym: fulfillment, dealer relationships, builder coordination, and the in-the-field experience that keeps our designs realistic instead of theoretical.</p></div>
     </div>
-    <div class="story">
-      <p>Tym (pronounced "time") was founded in 2009 by three brothers — Matt, Greg, and the late Scott Montgomery. The fourth brother, Brad, joined shortly after. We started where most integrators start: trucks, ladders, drywall dust, and long days running wire through other people's houses. We were good at it. We were also fast at it, mostly because we'd been doing it together since we were kids.</p>
-      <p>Somewhere around year five, we noticed something. The projects that went smoothly all had one thing in common — <em>somebody had thought through the design properly before we showed up.</em> The disasters all looked the same too: rushed prewires, missing data drops, speakers in the wrong walls, theaters that sounded like cardboard boxes. Every fix was 10x more expensive than getting it right the first time.</p>
-      <p>So we started selling the planning. Floor plans, prewire checklists, system quotes. At first it was a side service for friends building homes far away. Then it was a side service for strangers building homes far away. Then YouTube took off, and the side service became the whole business.</p>
-      <p>Today we design smart homes, theaters, and lighting systems for homeowners and builders across all 50 states. We almost never put on a tool belt anymore. The work we do now is the work we wished someone had done <em>for us</em> on every install we ever ran in the field.</p>
+    <div class="opt"><p class="opt-l">Optional · Matt’s call · Draft</p><p>In memory of our brother Scott, who helped start Tym.</p></div>
+  </div>
+</section>
+<section class="pg-sec gray" aria-labelledby="tl-h">
+  <div class="section-wrap">
+    <p class="kicker">How we got here</p>
+    <h2 id="tl-h">Since 2009, in seven chapters.</h2>
+    <ol class="tl-list"><li><b>2009</b><h3>Tym is founded</h3><p>Matt, Greg, and Scott Montgomery start a custom AV installation business in Utah.</p></li><li><b>2014</b><h3>The YouTube channel launches</h3><p>SmartHome Brothers goes live: project tours, gear reviews, install walkthroughs. The audience grows quietly, and our brother Brad joins the team.</p></li><li><b>2017</b><h3>The first remote design</h3><p>A YouTube viewer in Tennessee asks if we’d design his home from across the country. We say yes. He wires it himself with his sons. The Design Service is born.</p></li><li><b>2019</b><h3>Tym goes national</h3><p>Design clients in 30+ states. Featured in Residential Tech Today and Technology Integrator. Theater Design becomes its own service.</p></li><li><b>2021</b><h3>10M+ YouTube views</h3><p>The channel crosses 10 million views. KSL TV and CE Pro features. The Smart Home Club launches as a community for builders and homeowners.</p></li><li><b>2024</b><h3>All 50 states</h3><p>Designs delivered in every U.S. state. Dealer Design Service expands the offering to integrators who want inside-sales support.</p></li><li><b>2026</b><h3>28M+ views and counting</h3><p>The channel passes 28 million views. The Design Service now comes in three depths: Blueprint, Blueprint + Strategy, and Whole-Home Plan.</p></li></ol>
+  </div>
+</section>
+<section class="pg-sec white" aria-labelledby="bel-h">
+  <div class="section-wrap">
+    <p class="kicker">What we believe</p>
+    <h2 id="bel-h">The opinions behind every project.</h2>
+    <ul class="beliefs" role="list"><li><b>01</b><h3>Plan twice, wire once.</h3><p>Every dollar spent on planning saves ten on the back end. The cheapest hour of your project is the design hour.</p></li><li><b>02</b><h3>Brand-agnostic by default.</h3><p>We have favorites. We don’t have allegiances. The right system is the one that fits your goals, your budget, and your tolerance for tinkering.</p></li><li><b>03</b><h3>If it doesn’t disappear, it failed.</h3><p>Smart home tech should fade into the background. If you’re thinking about your system, it isn’t doing its job.</p></li><li><b>04</b><h3>Money should serve the priority.</h3><p>We’d rather see a $5k system done right than a $50k system that overshoots the brief. We’ll tell you when you’re spending more than you need to.</p></li></ul>
+  </div>
+</section>
+<section class="pg-sec gray" aria-labelledby="num-h">
+  <div class="section-wrap">
+    <p class="kicker">By the numbers</p>
+    <h2 id="num-h">What we do today.</h2>
+    <ul class="nums" role="list"><li><b>2009</b><span>Installing since</span></li><li><b>All 50</b><span>States we’ve designed in</span></li><li><b>28M+</b><span>YouTube views</span></li><li><b>500+</b><span>Smart Home Club members</span></li></ul>
+    <p class="sub-lede" style="margin:0 0 16px">We design every category we used to install, plus a few the industry is still figuring out.</p>
+    <ul class="chips" role="list"><li>LED Lighting Design</li><li>Motorized Shades</li><li>Network &amp; Wi-Fi</li><li>Home Theater</li><li>Whole-Home Audio</li><li>Home Automation</li><li>Outdoor AV</li><li>Security &amp; Cameras</li><li>Voice Control</li><li>Access Control</li><li>Builder Coordination</li><li>Dealer Inside Sales</li></ul>
+  </div>
+</section>
+<section class="pg-sec warm" aria-labelledby="off-h">
+  <div class="section-wrap offer">
+    <div>
+      <p class="kicker">Work with us</p>
+      <h2 id="off-h">Start with your floor plan.</h2>
+      <p>Most people start with the $29 Layout Tool or a free Instant Quote. If you want us on your project, see Design Help. Earlier in your journey? The free Smart Home Club is a good place to start.</p><p class="contact-line" style="font-size:15px;line-height:1.5;color:#103747;margin:18px 0 0">Questions? Email <a href="mailto:hello@tymhomes.com" style="color:#103747;font-weight:700;text-decoration:underline">hello@tymhomes.com</a> or call <a href="tel:+18557433168" style="color:#103747;font-weight:700;text-decoration:underline">1-855-743-3168</a>.</p>
+    </div>
+    <div class="offer-actions">
+      <a class="hp-btn hp-btn-solid" href="/layout/">Start My Layout · $29</a>
+      <a class="tl" href="/quote-tool/">Get a free Instant Quote</a>
+      <a class="tl" href="/design-service/">See Design Help</a>
+      <a class="tl" href="/club/">Join the free Smart Home Club</a>
     </div>
   </div>
 </section>
-
-<!-- FOUNDERS -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">The Brothers</div>
-      <h2>The three of us, plus one in memory.</h2>
-    </div>
-    <div class="founders">
-      <div class="founder-card">
-        <div class="founder-img">
-          <img src="/images/Matt.webp" alt="Matt Montgomery — Co-Founder, Design Lead" loading="lazy">
-        </div>
-        <div class="founder-name">Matt Montgomery</div>
-        <div class="founder-role">Co-Founder · Design Lead</div>
-        <p class="founder-bio">Lead designer on Tym's residential and theater projects. Spends most days in floor plans and customer calls. Hosts the SmartHome Brothers YouTube channel and writes most of what you read on this site.</p>
-      </div>
-      <div class="founder-card">
-        <div class="founder-img">
-          <img src="/images/Greg.webp" alt="Greg Montgomery — Co-Founder, Operations" loading="lazy">
-        </div>
-        <div class="founder-name">Greg Montgomery</div>
-        <div class="founder-role">Co-Founder · Operations</div>
-        <p class="founder-bio">Runs the back end of Tym — fulfillment, dealer relationships, builder coordination, and most of the in-the-field experience that makes our designs realistic instead of theoretical.</p>
-      </div>
-    </div>
-    <div class="memorial">
-      <p>In memory of our brother Scott Montgomery, co-founder of Tym. The work we do today carries his fingerprints on it.</p>
-    </div>
-  </div>
-</section>
-
-<!-- TIMELINE -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">How We Got Here</div>
-      <h2>15 years, in 7 chapters.</h2>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-year">2009</div>
-        <div class="timeline-body">
-          <h4>Tym is founded</h4>
-          <p>Matt, Greg, and Scott Montgomery start a custom AV installation business in Utah.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2014</div>
-        <div class="timeline-body">
-          <h4>The YouTube channel launches</h4>
-          <p>SmartHome Brothers goes live. Project tours, gear reviews, install walkthroughs. The audience grows quietly, and our brother Brad joins the team.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2017</div>
-        <div class="timeline-body">
-          <h4>The first remote design</h4>
-          <p>A YouTube viewer in Tennessee asks if we'd design his home from across the country. We say yes. He wires it himself with his sons. The Design Service is born.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2019</div>
-        <div class="timeline-body">
-          <h4>Tym goes national</h4>
-          <p>Design clients in 30+ states. Featured in Residential Tech Today and Technology Integrator. Theater Design becomes its own service.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2021</div>
-        <div class="timeline-body">
-          <h4>10M+ YouTube views</h4>
-          <p>The channel crosses 10 million views. KSL TV and CE Pro features. Smart Home Club™ launches as a private community for builders and homeowners.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2024</div>
-        <div class="timeline-body">
-          <h4>All 50 states</h4>
-          <p>Designs delivered in every U.S. state. Dealer Design Service expands the offering to integrators who want inside-sales support.</p>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2026</div>
-        <div class="timeline-body">
-          <h4>28M+ views and counting</h4>
-          <p>YouTube channel passes 28 million views. Design Service tiered into Blueprint, Blueprint+Strategy, and Whole-Home Plan. New site you're reading right now.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WHAT WE BELIEVE -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">What We Believe</div>
-      <h2>The opinions baked into every project.</h2>
-    </div>
-    <div class="beliefs-grid">
-      <div class="belief-card">
-        <div class="belief-num">01</div>
-        <h3>Plan twice, wire once.</h3>
-        <p>Every dollar spent on planning saves ten on the back end. The cheapest hour of your project is the design hour.</p>
-      </div>
-      <div class="belief-card">
-        <div class="belief-num">02</div>
-        <h3>Brand-agnostic by default.</h3>
-        <p>We have favorites. We don't have allegiances. The right system is the one that fits your goals, your budget, and your tolerance for tinkering.</p>
-      </div>
-      <div class="belief-card">
-        <div class="belief-num">03</div>
-        <h3>If it doesn't disappear, it failed.</h3>
-        <p>Smart home tech should fade into the background. If you're thinking about your system, your system isn't doing its job.</p>
-      </div>
-      <div class="belief-card">
-        <div class="belief-num">04</div>
-        <h3>Money should serve the priority.</h3>
-        <p>We'd rather see a $5k system done right than a $50k system that overshoots the brief. We'll tell you when you're spending more than you need to.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">By The Numbers</div>
-      <h2>What 15 years looks like in stats.</h2>
-    </div>
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-num">28M+</div>
-        <div class="stat-label">YouTube views</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">All 50</div>
-        <div class="stat-label">States we've designed in</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">15+</div>
-        <div class="stat-label">Years installing</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">500+</div>
-        <div class="stat-label">Smart Home Club members</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES OVERVIEW -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">What We Do Today</div>
-      <h2>Design across the smart home stack.</h2>
-      <p class="section-sub">We design every category we used to install — and a few new ones the industry is still figuring out.</p>
-    </div>
-    <div class="services-grid">
-      <div class="service-tile">LED Lighting Design</div>
-      <div class="service-tile">Motorized Shades</div>
-      <div class="service-tile">Network &amp; Wi-Fi</div>
-      <div class="service-tile">Home Theater</div>
-      <div class="service-tile">Whole-Home Audio</div>
-      <div class="service-tile">Home Automation</div>
-      <div class="service-tile">Outdoor AV</div>
-      <div class="service-tile">Security &amp; Cameras</div>
-      <div class="service-tile">Voice Control</div>
-      <div class="service-tile">Access Control</div>
-      <div class="service-tile">Builder Coordination</div>
-      <div class="service-tile">Dealer Inside Sales</div>
-    </div>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section style="padding: 60px 0;">
-  <div class="final-cta">
-    <h2>Want to work with us?</h2>
-    <p>Most clients start with the Design Service. If you're earlier in your journey, the Smart Home Club or the free Wiring Bundle is where to begin.</p>
-    <div class="cta-row">
-      <a href="/design-service" class="btn btn-lg">See the Design Service</a>
-      <a href="/club" class="btn btn-secondary btn-lg">Join the Club</a>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer class="tym-footer">
   <div class="tym-footer-wrap">
@@ -705,7 +153,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <a href="/" class="tym-footer-brand tym-footer-logo"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="156" height="44"></a>
         <p class="tym-footer-tagline">Smart home &amp; theater design, Utah-based, delivered nationwide.</p>
         <div class="tym-footer-contact">
-          <a href="mailto:design@tymhomes.com">design@tymhomes.com</a>
+          <a href="mailto:hello@tymhomes.com">hello@tymhomes.com</a>
           <a href="tel:+18557433168">1-855-743-3168</a>
         </div>
         <div class="tym-footer-ctas">
@@ -716,15 +164,17 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <div class="tym-footer-heading">Services</div>
         <ul>
           <li><a href="/quote-tool/">Instant Quote</a></li>
+          <li><a href="/layout/">Layout Tool · $29</a></li>
           <li><a href="/packages/aetherion-max/">Theater Package</a></li>
-          <li><a href="/design-service/">Custom Design</a></li>
+          <li><a href="/theater/">Theater Design</a></li>
+          <li><a href="/design-service/">Design Service</a></li>
           <li><a href="/dealer/">For Dealers</a></li>
         </ul>
       </div>
       <div>
         <div class="tym-footer-heading">Learn</div>
         <ul>
-          <li><a href="/learn/">Blog</a></li>
+          <li><a href="/learn/">Learn</a></li>
           <li><a href="/guides/">Free Guides</a></li>
           <li><a href="/free-bundle/">Free Wiring Bundle</a></li>
           <li><a href="https://www.youtube.com/@SmartHomeBrothers" target="_blank" rel="noopener">YouTube</a></li>
@@ -735,6 +185,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <div class="tym-footer-heading">Company</div>
         <ul>
           <li><a href="/about/">About</a></li>
+          <li><a href="/club/">Community</a></li>
           <li><a href="/faq/">FAQ</a></li>
         </ul>
       </div>
@@ -743,19 +194,6 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </footer>
 
-<script>
-// Universal nav — mobile hamburger toggle
-(function() {
-  var toggle = document.getElementById('nav-toggle');
-  var menu   = document.getElementById('nav-menu');
-  if (!toggle || !menu) return;
-  function closeMenu() { menu.classList.remove('open'); toggle.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
-  function openMenu()  { menu.classList.add('open'); toggle.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
-  toggle.addEventListener('click', function() { menu.classList.contains('open') ? closeMenu() : openMenu(); });
-  menu.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMenu); });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
-})();
-</script>
-
+<script src="/assets/hp.js?v=228c347"></script>
 </body>
 </html>

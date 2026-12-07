@@ -3,15 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Know what your smart home will cost | SmartHome Brothers</title>
-<meta name="description" content="Know what your smart home will cost in 60 seconds. Free Instant Quote for music, TV, lighting, and Wi-Fi.">
+<title>Plan Your Smart Home | SmartHome Brothers by TYM</title>
+<meta name="description" content="Plan your smart home on your own floor plan. Upload, add items, customize, see pricing. Or get a free Instant Quote.">
 <link rel="canonical" href="/">
 <link rel="preload" as="image" href="/images/hero-house-dusk.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=228c347">
+<link rel="stylesheet" href="/assets/redesign.css?v=228c347">
 <link rel="stylesheet" href="/assets/home.css?v=228c347">
+<link rel="stylesheet" href="/assets/sale-demo.css?v=228c347">
+
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -51,15 +54,14 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   <div class="wrap">
     <a href="/" class="logo tym-logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
     <ul class="nav-menu" id="nav-menu">
-      <li class="nav-mobile-cta"><a href="/quote-tool/" data-hp="hero">Get My Free Instant Quote</a></li>
-      <li><a href="/packages/aetherion-max/">Theater Package</a></li>
-      <li><a href="/design-service/">Custom Design</a></li>
+      <li class="nav-mobile-cta"><a href="/layout/" data-hp="hero">Start My Layout · $29</a></li>
+      <li><a href="/theater/">Theaters</a></li>
+      <li><a href="/design-service/">Smart Home</a></li>
+      <li><a href="/design-service/#pricing">Design Help</a></li>
       <li><a href="/learn/">Learn</a></li>
-      <li><a href="/club/">Club</a></li>
-      <li><a href="/about/">About</a></li>
     </ul>
     <div class="nav-right">
-      <a href="/quote-tool/" class="btn" data-hp="hero"><span class="cta-long">Get My Free Instant Quote</span><span class="cta-short">Free Quote</span></a>
+      <a href="/layout/" class="btn" data-hp="hero"><span class="cta-long">Start My Layout · $29</span><span class="cta-short">Layout · $29</span></a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span>
         <span></span>
@@ -70,31 +72,38 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 </nav>
 
 <main>
-<section class="hero">
+<section class="hero hero-b">
   <div class="hero-photo">
     <img src="/images/hero-house-dusk.webp" alt="A house at dusk, lit from the inside" width="1000" height="1000" fetchpriority="high">
     <div class="hero-shade" aria-hidden="true"></div>
   </div>
-  <div class="hero-copy">
-    <p class="kicker">Instant Quote</p>
-    <h1>Know what your smart home will cost. In 60 seconds.</h1>
-    <a class="hp-btn" href="/quote-tool/" data-hp="hero">Get My Free Instant Quote</a>
-    <p class="sub">Free. Music, TV, lighting, and Wi-Fi, priced on screen.</p>
-    <a class="textlink" href="/layout/" data-hp="secondary">Want it on your floor plan? Start My Layout · $29</a>
+  <div class="hero-stage">
+    <div class="hero-copy">
+      <h1>Plan Your Smart Home</h1>
+      <p class="sub">Upload Plans, Add Devices, Customize, Instant Pricing</p>
+      <a class="hp-btn" href="/layout/" data-hp="hero">Start My Layout · $29</a>
+      <p class="hero-note">Just want a quick quote? Use our <a class="textlink" href="/quote-tool/" data-hp="secondary">Free Instant Quote tool</a>.</p>
+      <ul class="hero-proof" aria-label="By the numbers"><li>Since <b>2009</b></li><li><b>50</b> states<span> designed in</span></li><li><b>28M+</b> YouTube views</li><li><b>500+</b><span> Club</span> members</li></ul>
+    </div>
+    <div class="hero-demo">
+      <div class="demo" id="homeDemo" data-demo-source="home"></div>
+    </div>
   </div>
 </section>
 
-<section class="stats" aria-label="By the numbers">
-  <div class="hp-wrap">
-    <ul>
-      <li><strong>15+</strong><span>years installing</span></li>
-      <li><strong>All 50</strong><span>states designed in</span></li>
-      <li><strong>28M+</strong><span>YouTube views</span></li>
-      <li><strong>500+</strong><span>Smart Home Club members</span></li>
+<section class="pick-sec" aria-labelledby="pick-h">
+  <div class="section-wrap">
+    <p class="kicker">Start here</p>
+    <h2 id="pick-h">What are you working on?</h2>
+    <ul class="pick" role="list">
+      <li><a class="pick-card" href="/layout/" data-hp="hero"><svg class="gear-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="11" rx="1"/><path d="M8 20h8M12 16v4"/></svg><h3>Home theater</h3><p>Place it on your floor plan</p><span class="pick-go">Layout Tool · $29</span></a></li>
+      <li><a class="pick-card" href="/layout/" data-hp="hero"><svg class="gear-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><h3>Smart home</h3><p>Plan every room, see the total</p><span class="pick-go">Layout Tool · $29</span></a></li>
+      <li><a class="pick-card" href="/quote-tool/" data-hp="secondary"><svg class="gear-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.5"/><circle cx="12" cy="14" r="3"/></svg><h3>Better audio</h3><p>Get a price range for your rooms</p><span class="pick-go">Free Instant Quote</span></a></li>
+      <li><a class="pick-card" href="/layout/" data-hp="hero"><svg class="gear-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><h3>Security</h3><p>Cameras and sensors, on the plan</p><span class="pick-go">Layout Tool · $29</span></a></li>
+      <li><a class="pick-card" href="/quote-tool/" data-hp="secondary"><svg class="gear-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="1"/><path d="M9 8V5h6v3"/></svg><h3>Business</h3><p>Start with a free price range</p><span class="pick-go">Free Instant Quote</span></a></li>
     </ul>
   </div>
 </section>
-
 <section class="how" id="how-it-works">
   <div class="section-wrap how-grid">
     <div>
@@ -201,100 +210,63 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
           <use href="#hp-plan-pin" x="560" y="300" width="22" height="29" class="pin-light"/>
         </g>
       </svg>
-      <ul class="legend" role="list">
-        <li><span class="dot dot-audio" aria-hidden="true"></span>Audio</li>
-        <li><span class="dot dot-tv" aria-hidden="true"></span>TV &amp; Theater</li>
-        <li><span class="dot dot-light" aria-hidden="true"></span>Lighting</li>
-        <li><span class="dot dot-wifi" aria-hidden="true"></span>Wi-Fi</li>
-        <li><span class="dot dot-control" aria-hidden="true"></span>Control</li>
-        <li><span class="dot dot-sec" aria-hidden="true"></span>Security</li>
-      </ul>
     </figure>
   </div>
+  <div class="section-wrap"><ul class="how-cats" role="list" aria-label="Device categories you can place"><li style="--c:var(--cat-audio)"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1.4"/></svg><span>Audio</span></li><li style="--c:var(--cat-tv)"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="12.5" rx="1"/><path d="M8 20.5h8M12 16.5v4"/></svg><span>TV &amp; Theater</span></li><li style="--c:var(--cat-light)"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>Lighting</span></li><li style="--c:var(--cat-wifi)"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.3" r="1"/></svg><span>Wi-Fi</span></li><li style="--c:var(--cat-control)"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 7h8M8 11h8"/><circle cx="12" cy="16.5" r="2"/></svg><span>Control</span></li><li style="--c:var(--cat-sec)"><svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5 16 4l1.6 6L4.6 13.5z"/><circle cx="12.5" cy="8.5" r="1.6"/><path d="M8 12.5 9 17H4M17 9.5l3.5-1 .8 3-3.4 1"/></svg><span>Security</span></li></ul></div>
 </section>
 
-<section class="gear-sec" aria-labelledby="gear-heading">
-  <div class="section-wrap">
-    <p class="kicker">What you can place</p>
-    <h2 id="gear-heading">The gear, on the plan.</h2>
-    <ul class="gear" role="list">
-      <li class="gear-card gear-audio">
-        <svg class="gear-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1.4"/></svg>
-        <h3>Audio</h3>
-        <ul class="chips" role="list"><li>Sonos</li><li>TruAudio</li><li>Paradigm</li></ul>
-      </li>
-      <li class="gear-card gear-tv">
-        <svg class="gear-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="12.5" rx="1"/><path d="M8 20.5h8M12 16.5v4"/></svg>
-        <h3>TV &amp; Theater</h3>
-        <ul class="chips" role="list"><li>Sony</li><li>Epson</li><li>AWOL</li></ul>
-      </li>
-      <li class="gear-card gear-light">
-        <svg class="gear-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
-        <h3>Lighting</h3>
-        <ul class="chips" role="list"><li>Lutron</li><li>Control4</li></ul>
-      </li>
-      <li class="gear-card gear-wifi">
-        <svg class="gear-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.3" r="1"/></svg>
-        <h3>Wi-Fi</h3>
-        <ul class="chips" role="list"><li>Ubiquiti</li><li>Alta Labs</li></ul>
-      </li>
-      <li class="gear-card gear-control">
-        <svg class="gear-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 7h8M8 11h8"/><circle cx="12" cy="16.5" r="2"/></svg>
-        <h3>Control</h3>
-        <ul class="chips" role="list"><li>Control4</li><li>Josh.ai</li></ul>
-      </li>
-      <li class="gear-card gear-security">
-        <svg class="gear-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5 16 4l1.6 6L4.6 13.5z"/><circle cx="12.5" cy="8.5" r="1.6"/><path d="M8 12.5 9 17H4M17 9.5l3.5-1 .8 3-3.4 1"/></svg>
-        <h3>Security</h3>
-        <ul class="chips" role="list"><li>Ubiquiti</li><li class="chip-note">cameras and recorders</li></ul>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section class="walls" aria-labelledby="walls-heading">
-  <div class="walls-inner">
-    <div class="walls-copy">
-      <p class="kicker">Before the walls close</p>
-      <h2 id="walls-heading">Fix it on paper, not in drywall.</h2>
-      <p class="lede">Sightlines, speaker spots, and screen size get settled on the plan. The walls stay closed until the design is right.</p>
-      <div class="walls-actions">
-        <a class="walls-cta walls-cta-solid" href="/layout/" data-hp="secondary">Start My Layout · $29</a>
-        <a class="walls-cta walls-cta-ghost" href="/quote-tool/" data-hp="hero">Get My Free Instant Quote</a>
+<section class="pkg-sec theater-sec" aria-labelledby="pkg-h">
+  <div class="section-wrap pkg-grid">
+    <figure class="pkg-photo"><img src="/images/theater-hero.webp" alt="AWOL Aetherion Max 4K laser projector theater with 120-inch ALR floor-rise screen" width="2400" height="1869" loading="lazy"></figure>
+    <div class="pkg-copy">
+      <p class="kicker">Ready-to-order theater</p>
+      <h2 id="pkg-h">AWOL Aetherion Max Theater Package</h2>
+      <p class="pkg-price">$9,997 <span>MSRP, ships nationwide</span></p>
+      <p class="pkg-lede">4K laser projector, 120-inch ALR floor-rise screen, and 5.1 surround. See what it looks like in your room before you order.</p>
+      <div class="pkg-actions">
+        <a class="hp-btn hp-btn-solid" href="/layout/" data-hp="hero">Start My Layout · $29</a>
+        <a class="pkg-link" href="/packages/aetherion-max/">See the package details</a>
       </div>
+      <p class="pkg-alt">Want something custom or luxury? <a href="/theater/">Theater Design</a>.</p>
     </div>
-    <figure class="walls-figure">
-      <img src="/images/GrayscaleSitelines.webp" alt="3D render of a home theater with sightlines drawn from each seat to the screen" width="1200" height="675" loading="lazy">
-      <span class="walls-ribbon">Sightlines</span>
-    </figure>
+  </div>
+  <div class="section-wrap proof-sub">
+    <p class="kicker">Theater projects</p>
+    <h3 id="proof-h" class="proof-h">Theater rooms we've designed.</h3>
+    <div class="proof-grid">
+      <figure><img src="/images/bocaraton.webp" alt="Hidden home theater with Lutron control" loading="lazy"><figcaption>Hidden home theater</figcaption></figure>
+      <figure><img src="/images/HolladayTheater.webp" alt="Finished custom home theater" loading="lazy"><figcaption>Custom home theater</figcaption></figure>
+      <figure><img src="/images/GrayscaleSitelines.webp" alt="3D render of a home theater with sightlines drawn from each seat to the screen" loading="lazy"><figcaption>Sightlines, settled before the walls close</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="story-sec">
+  <div class="section-wrap story-grid">
+  <figure class="story-photo"><img src="/images/Brothers.webp" alt="Matt, Greg, and Brad Montgomery at CEDIA Expo" width="1420" height="1220" loading="lazy"></figure>
+  <div class="story-copy">
+    <p class="kicker">Our story</p>
+    <h2>Family-run since 2009.</h2>
+    <p>The Montgomery brothers started Tym in 2009. Today Matt and Greg lead the company. <a href="/about/">Our story</a></p>
+  </div>
   </div>
 </section>
 
-
-<section class="brothers">
-  <img src="/images/Brothers.webp" alt="Matt, Greg, and Brad Montgomery at CEDIA Expo" width="1600" height="900" loading="lazy">
-  <div class="brothers-shade" aria-hidden="true"></div>
-  <div class="brothers-copy hp-wrap">
-    <p class="kicker">Who you'll work with</p>
-    <h2>Matt, Greg, and Brad.</h2>
-    <p>Three brothers. Fifteen years installing this work, now spent planning it on your floor plan before the drywall goes up. <a href="/about/">Our story</a></p>
+<section class="club-sec">
+  <div class="section-wrap club-row">
+    <div><p class="kicker">Smart Home Club</p><h2>Planning with people doing the same.</h2><p>A free community for homeowners planning smart home and theater projects.</p></div>
+    <a class="hp-btn hp-btn-solid" href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Join the free Club</a>
   </div>
 </section>
 
-<section class="band-sec gray" id="questions">
+<section class="band-sec gray faq-sec" id="questions">
   <div class="hp-wrap faq">
     <p class="kicker">FAQ</p>
     <h2>Before you start.</h2>
-    <details><summary>Is the design tool really free?</summary><p>Yes. You see your price range on screen. There’s nothing to buy to use it.</p></details>
-    <details><summary>Do I have to talk to a salesperson?</summary><p>No. The call is optional. If you want one, it’s 15 minutes with a designer, not a pitch.</p></details>
-    <details><summary>Do you work outside Utah?</summary><p>Yes. We’ve designed in all 50 states. Design happens remotely, and packages ship nationwide.</p></details>
-    <details><summary>I only want a home theater.</summary><p>Start with the tool and pick your theater room, or see our <a href="/packages/aetherion-max/">ready-to-order Theater Package</a>.</p></details>
+    <details open><summary>Is The Free Quote Tool Really Free?</summary><p>Yes. You get an instant quote, there’s no catch. Try it out <a href="/quote-tool/">here</a>.</p></details>
+    <details><summary>Do I have to talk to a salesperson?</summary><p>No. But if you want to talk to a human, we can review your plans with you on a free 15 minute call. Book your call <a href="https://calendly.com/smartdesigns/dealer-designs" target="_blank" rel="noopener">here</a>.</p></details>
+    <details><summary>Do you work outside of Utah?</summary><p>Yes. We’ve designed in all 50 states. Packages ship nationwide!</p></details>
+    <details><summary>I only want a home theater.</summary><p>That’s great. We’d recommend you start with our <a href="/layout/">Layout Tool</a>, or see our <a href="/packages/aetherion-max/">ready-to-order Theater Packages</a>.</p></details>
   </div>
-</section>
-
-<section class="close">
-  <h2>Got your number? Put it on your floor plan.</h2>
-  <a class="hp-btn" href="/layout/" data-hp="secondary">Start My Layout · $29</a>
 </section>
 </main>
 
@@ -305,7 +277,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <a href="/" class="tym-footer-brand tym-footer-logo"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="156" height="44"></a>
         <p class="tym-footer-tagline">Smart home &amp; theater design, Utah-based, delivered nationwide.</p>
         <div class="tym-footer-contact">
-          <a href="mailto:design@tymhomes.com">design@tymhomes.com</a>
+          <a href="mailto:hello@tymhomes.com">hello@tymhomes.com</a>
           <a href="tel:+18557433168">1-855-743-3168</a>
         </div>
         <div class="tym-footer-ctas">
@@ -316,15 +288,17 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <div class="tym-footer-heading">Services</div>
         <ul>
           <li><a href="/quote-tool/">Instant Quote</a></li>
+          <li><a href="/layout/">Layout Tool · $29</a></li>
           <li><a href="/packages/aetherion-max/">Theater Package</a></li>
-          <li><a href="/design-service/">Custom Design</a></li>
+          <li><a href="/theater/">Theater Design</a></li>
+          <li><a href="/design-service/">Design Service</a></li>
           <li><a href="/dealer/">For Dealers</a></li>
         </ul>
       </div>
       <div>
         <div class="tym-footer-heading">Learn</div>
         <ul>
-          <li><a href="/learn/">Blog</a></li>
+          <li><a href="/learn/">Learn</a></li>
           <li><a href="/guides/">Free Guides</a></li>
           <li><a href="/free-bundle/">Free Wiring Bundle</a></li>
           <li><a href="https://www.youtube.com/@SmartHomeBrothers" target="_blank" rel="noopener">YouTube</a></li>
@@ -335,6 +309,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <div class="tym-footer-heading">Company</div>
         <ul>
           <li><a href="/about/">About</a></li>
+          <li><a href="/club/">Community</a></li>
           <li><a href="/faq/">FAQ</a></li>
         </ul>
       </div>
@@ -342,6 +317,9 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     <div class="tym-footer-bottom">© 2026 Tym, LLC · SmartHome Brothers™</div>
   </div>
 </footer>
+
+<script src="/assets/sale-demo.js?v=228c347"></script>
+<script>tymStartSaleDemo(document.getElementById('homeDemo'), {source:'home'});</script>
 <script src="/assets/hp.js?v=228c347"></script>
 </body>
 </html>
