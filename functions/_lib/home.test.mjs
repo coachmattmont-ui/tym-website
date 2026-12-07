@@ -155,8 +155,9 @@ test('both homepage files keep the approved homepage', () => {
     assert.equal(html.includes('dealer cost'), false);
     assert.equal(html.includes('15+'), false);
     assert.equal(/three brothers/i.test(html), false);
-    assert.equal(html.includes('design@'), false);
-    assert.match(html, /hello@tymhomes\.com/);
+    assert.match(html, /__TYM_EMAIL__/);
+    assert.equal(html.includes('hello' + '@'), false);
+    assert.equal(html.includes('design' + '@tymhomes.com'), false);
     assert.match(html, /href="\/quote-tool\/"/);
     assert.match(html, /href="\/packages\/aetherion-max\/"/);
     assert.match(html, /href="\/about\/"/);
