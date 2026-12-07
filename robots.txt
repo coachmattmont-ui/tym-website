@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /layout-beta/
+
+Sitemap: https://tymhomes.com/sitemap.xml

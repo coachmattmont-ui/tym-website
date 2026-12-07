@@ -1,13 +1,16 @@
 import { stampAssetVersion } from './_lib/asset-version.js';
+import { applyContactEmail } from './_lib/contact-email.js';
 
 export async function onRequest(context) {
   const response = await context.next();
   const type = response.headers.get('content-type') || '';
+  if (!type.includes('text/html') || !response.body) return response;
   const sha = context.env && context.env.CF_PAGES_COMMIT_SHA;
-  if (!sha || !type.includes('text/html') || !response.body) return response;
+  let html = applyContactEmail(await response.text());
+  if (sha) html = stampAssetVersion(html, sha);
   const headers = new Headers(response.headers);
   headers.delete('content-length');
-  return new Response(stampAssetVersion(await response.text(), sha), {
+  return new Response(html, {
     status: response.status,
     statusText: response.statusText,
     headers
