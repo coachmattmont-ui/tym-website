@@ -4,7 +4,6 @@
 .hero-proof li span{display:none}
 @media (min-width:560px){.hero-proof{font-size:12px}.hero-proof li span{display:inline}.hero-proof li+li::before{margin:0 9px}}
 body.hp a.hp-btn.hp-btn-solid{text-decoration:none;background:#103747;color:#fff!important;border:1px solid #103747}body.hp a.hp-btn.hp-btn-solid:hover{background:#7D6232;border-color:#7D6232}
-.draft-note{font-size:12px;color:rgba(18,18,18,.5);font-style:italic;margin-top:14px}.dn-w{color:rgba(255,255,255,.6)!important}.draft-inline{font-size:12px;opacity:.6}
 /* picker */
 body.hp .pick-sec{background:#fff;padding:56px 0 48px}
 body.hp .pick-sec h2{font-size:clamp(34px,7vw,56px);margin:0 0 28px;line-height:1.05}
@@ -80,14 +79,12 @@ body.hp .club-sec a.hp-btn.hp-btn-solid{background:#103747;color:#fff!important;
 /* v4: Skool band warm gold tint; FAQ white; mobile rhythm */
 body.hp .club-sec{background:#F6EFE3;color:#103747}
 body.hp .club-sec h2{color:#103747}body.hp .club-sec p{color:#103747}body.hp .club-sec .kicker{color:#7D6232}
-body.hp .club-sec .draft-inline{opacity:.75}
 body.hp .club-sec h2{margin:0 0 14px}
 body.hp #questions.band-sec{background:#fff}
 body.hp .faq > h2{margin:0 0 24px}
 body.hp .proof-sub .proof-h{margin:0 0 28px}
 body.hp .proof-grid figcaption{margin-top:10px;line-height:1.4}
 body.hp .story-sec p.kicker{font-size:12px;color:#7D6232;margin:0 0 10px}
-body.hp .story-sec .draft-note{font-size:12px;margin-top:16px;color:rgba(18,18,18,.55)}
 body.hp .story-sec h2{margin:0 0 14px}
 @media (max-width:759px){
   body.hp .section-wrap,body.hp .hp-wrap{padding-left:24px;padding-right:24px}
@@ -103,10 +100,8 @@ body.hp .story-sec h2{margin:0 0 14px}
   body.hp .proof-sub .kicker{margin:0 0 10px}
   body.hp .proof-grid{gap:28px}
   body.hp .proof-grid img{height:230px}
-  body.hp .proof-sub .draft-note{margin-top:24px}
   body.hp .pick-sec h2{margin-bottom:24px}
   body.hp .pick-card p{margin:2px 0 14px}
-  body.hp .pick .draft-note,body.hp .pick-sec .draft-note{margin-top:18px}
   body.hp .story-sec{padding:56px 0 60px}body.hp .story-grid{gap:28px}
   body.hp .club-sec{padding:56px 0 60px}body.hp .club-row{gap:24px}body.hp .club-sec h2{margin:0 0 14px}
   body.hp #questions.band-sec{padding:56px 0 64px}
@@ -120,7 +115,6 @@ body.hp .pg-sec h1{font-size:clamp(40px,8vw,72px);line-height:1.02;margin:0 0 16
 body.hp .pg-sec h2{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0 0 20px;color:#121212}
 body.hp .pg-sec .kicker{margin:0 0 10px}
 body.hp .pg-sec .lede{font-size:18px;line-height:1.55;color:rgba(18,18,18,.8);max-width:34em;margin:0}
-body.hp .draft-tag{display:inline-block;font:700 10px/1 Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7D6232;border:1px solid #C2A476;padding:3px 6px;margin-left:6px;vertical-align:middle}
 body.hp.pg nav.tym-nav{position:sticky;background:#fff;border-bottom:1px solid rgba(18,18,18,.12)}
 body.hp.pg nav.tym-nav ul.nav-menu a{color:rgba(18,18,18,.78)}body.hp.pg nav.tym-nav ul.nav-menu a:hover{color:#121212}
 body.hp.pg nav.tym-nav .nav-toggle span{background:#121212}
@@ -217,7 +211,6 @@ body.hp .offer h2{color:#103747}
 @media (min-width:900px){body.hp .pg-sec{padding:96px 0}}
 @media (max-width:759px){body.hp .pg-sec h1{font-size:44px}}
 body.hp .offer p.kicker,body.hp .st-grid p.kicker{font-size:12px;color:#7D6232;margin:0 0 10px}
-body.hp .pg-sec p.draft-note{font-size:12px;line-height:1.45;color:rgba(18,18,18,.5);font-style:italic;margin:16px 0 0}
 body.hp .covers-h{margin:28px 0 0}body.hp .gate .fine{margin:12px 0 0}
 
 /* Page sections */
