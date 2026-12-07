@@ -3,165 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learn — Home Theater, MicroLED &amp; Media Room Guides | Tym</title>
-<meta name="description" content="We're relearning what's new in home tech, out loud — MicroLED walls, custom theaters, media rooms. Real guides from THX-certified designers who install them.">
-<link rel="canonical" href="https://tymhomes.com/learn/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Learn — MicroLED, Theaters & Media Rooms | Tym">
-<meta property="og:description" content="We're relearning what's new in home tech, out loud. Real guides from designers who install them.">
-<meta property="og:url" content="https://tymhomes.com/learn/">
-<meta property="og:image" content="https://tymhomes.com/images/learn/smarthome-brothers-back.jpg">
-<meta name="twitter:card" content="summary_large_image">
-
-
-<!-- Meta Pixel -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','522485526738484');fbq('track','PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"/></noscript>
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-C44FWQVXVS"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C44FWQVXVS');</script>
-
-<style>
-  /* NAV — universal, sticky, with mobile hamburger */
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  :root{
-    --bg:var(--tym-bg);--surface:var(--tym-bg-card);--text:var(--tym-text);--body:var(--tym-text-soft);--sec:var(--tym-text-muted);    --ter:rgba(18,18,18,.62);--faint:rgba(18,18,18,.55);
-    --line:var(--tym-border);--line2:var(--tym-border-strong);
-    --accent:#7D6232;--accent-tint:rgba(16,55,71,.08);--accent-bd:rgba(16,55,71,.22);
-    --gut:clamp(20px,5vw,40px);
-    --sans:var(--tym-font);
-    --serif:var(--tym-font);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit;text-decoration:none;transition:color .18s ease,opacity .18s ease,border-color .18s ease,background .18s ease}
-  a:hover{color:var(--accent)}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-  .serif-i{font-family:inherit;font-style:normal;font-weight:inherit;color:var(--tym-accent-strong)}
-
-  /* HEADER */
-  header{position:sticky;top:0;z-index:80;height:60px;display:flex;align-items:center;
-    background:#fff;
-    border-bottom:1px solid var(--line)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
-  .brand{display:flex;align-items:baseline;gap:8px}
-  .brand b{font-size:15px;font-weight:600;letter-spacing:-0.01em}
-  .brand span{font-size:13px;color:var(--sec)}
-  
-  
-  
-  .pill-cta{height:32px;display:inline-flex;align-items:center;padding:0 18px;border-radius:0;background:transparent;color:#121212 !important;border:1px solid #121212;font-size:13.5px;font-weight:700;white-space:nowrap}
-  .pill-cta:hover{background:#121212;color:#fff !important}
-  
-
-  /* PAGE HEAD */
-  .head{padding:clamp(64px,10vw,104px) 0 0}
-  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
-  h1.title{font-size:clamp(44px,8vw,76px);line-height:.98;letter-spacing:-0.035em;font-weight:500;max-width:15ch;margin:20px 0 22px}
-  .dek{font-size:clamp(17px,2.2vw,19px);line-height:1.55;color:var(--sec);max-width:52ch}
-
-  /* FEATURED CARD */
-  .featured{display:block;position:relative;border-radius:22px;overflow:hidden;margin-top:clamp(32px,5vw,48px)}
-  .featured:hover{opacity:.96}
-  .featured .img{aspect-ratio:21/9;width:100%;overflow:hidden;background:var(--surface)}
-  .featured .img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-  .featured .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,6,8,.92) 0%,rgba(5,6,8,.45) 42%,transparent 72%)}
-  .featured .content{position:absolute;left:0;right:0;bottom:0;padding:clamp(28px,4vw,48px) clamp(24px,4vw,52px);display:flex;flex-direction:column;gap:16px}
-  .metarow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sec)}
-  .latest{background:var(--accent);color:#fff;font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
-  .featured h2{font-size:clamp(30px,4.6vw,48px);line-height:1.04;letter-spacing:-0.03em;font-weight:500;max-width:22ch}
-  .featured .fdek{font-size:17px;line-height:1.5;color:var(--body);max-width:58ch}
-
-  /* FILTER BAR */
-  .filterbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-    padding:clamp(40px,6vw,56px) 0 22px;margin-top:8px;border-bottom:1px solid var(--line)}
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{height:36px;display:inline-flex;align-items:center;padding:0 17px;border-radius:999px;font-size:13.5px;cursor:pointer;
-    background:transparent;border:1px solid var(--line2);color:var(--body);font-family:inherit;transition:all .18s ease}
-  .chip:hover{border-color:var(--accent);color:var(--text)}
-  .chip.active{background:#121212;border-color:#121212;color:#fff;font-weight:600}
-  .search{height:36px;min-width:220px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;border:1px solid var(--line2)}
-  .search input{background:transparent;border:none;outline:none;color:var(--text);font-family:inherit;font-size:13.5px;width:100%}
-  .search input::placeholder{color:var(--ter)}
-  .search svg{opacity:.5;flex-shrink:0}
-
-  /* GRID */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-top:40px}
-  @media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:640px){.grid{grid-template-columns:1fr}}
-  .card{display:flex;flex-direction:column;gap:14px;animation:rise .5s ease both}
-  .card.link{cursor:pointer}
-  .card.link:hover{opacity:.88}
-  .card .thumb{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--surface)}
-  .card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .soon{position:absolute;top:12px;left:12px;height:24px;display:inline-flex;align-items:center;padding:0 11px;border-radius:999px;
-    background:rgba(11,13,16,.72);backdrop-filter:blur(8px);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--body)}
-  .card .cmeta{display:flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
-  .card .topic{color:var(--accent);font-weight:600}
-  .card .rt{color:var(--faint)}
-  .card h3{font-size:23px;line-height:1.18;letter-spacing:-0.02em;font-weight:500;color:var(--text)}
-  .card p{font-size:15px;line-height:1.5;color:var(--sec)}
-  .empty{grid-column:1/-1;text-align:center;color:var(--ter);padding:90px 0;font-size:16px;display:none}
-
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-  /* VIDEO LIBRARY BAND */
-  .library{margin-top:clamp(64px,10vw,104px);border:1px solid var(--line);border-radius:22px;padding:clamp(30px,5vw,52px);
-    display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,56px);align-items:center}
-  @media(max-width:860px){.library{grid-template-columns:1fr;gap:32px}}
-  .library h2{font-size:clamp(28px,4vw,40px);line-height:1.06;letter-spacing:-0.03em;font-weight:500;margin:14px 0 16px;max-width:16ch}
-  .library .dek{font-size:16.5px;max-width:46ch;margin-bottom:24px}
-  .light-pill{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:0;background:transparent;color:#121212 !important;border:1px solid #121212;font-weight:700;font-size:14.5px}
-  .light-pill:hover{background:var(--accent);color:#fff !important}
-  .vtiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .vtiles .vt{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--surface);position:relative}
-  .vtiles .vt img{width:100%;height:100%;object-fit:cover}
-  .playdot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-  .playdot span{width:40px;height:40px;border-radius:999px;background:rgba(242,244,247,.92);display:flex;align-items:center;justify-content:center}
-  .playdot span::after{content:"";border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #0b0d10;margin-left:2px}
-
-  /* CTA */
-  .cta{padding:clamp(64px,10vw,120px) 0 0}
-  .cta .inner{border-top:1px solid var(--line);padding-top:64px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
-  .cta h2{font-size:clamp(30px,4.4vw,44px);line-height:1.04;letter-spacing:-0.032em;font-weight:500;max-width:34ch}
-  .cta .cdek{font-size:17px;color:var(--sec);margin-top:14px;max-width:44ch}
-  .cta-pill{display:inline-flex;align-items:center;height:54px;padding:0 30px;border-radius:999px;background:var(--accent);color:#fff !important;font-weight:600;font-size:16px;white-space:nowrap}
-  .cta-pill:hover{background:#103747;color:#fff !important}
-
-  /* FOOTER */
-  
-  
-</style>
-<style>
-  /* Instant-quote CTA: long label on desktop, short on phones */
-  
-  
-  
-  
-</style>
+<title>Learn: home theater and smart home guides | SmartHome Brothers by TYM</title>
+<meta name="description" content="Plain-English guides on media rooms, custom theaters, MicroLED, and smart homes, with real 2026 prices. From designers who install this stuff.">
+<link rel="canonical" href="/learn/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=228c347">
+<link rel="stylesheet" href="/assets/redesign.css?v=228c347">
+<link rel="stylesheet" href="/assets/home.css?v=228c347">
+<link rel="stylesheet" href="/assets/sale-demo.css?v=228c347">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '522485526738484');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C44FWQVXVS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C44FWQVXVS');
+</script>
+<!-- End Google tag -->
 <!-- PostHog -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -169,7 +47,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 </script>
 <!-- End PostHog -->
 </head>
-<body>
+<body class="hp pg">
 
 <nav class="tym-nav" aria-label="Main">
   <div class="wrap">
@@ -192,99 +70,54 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </nav>
 
-<main class="wrap">
-
-  <section class="head">
-    <div class="eyebrow">Learn</div>
-    <h1 class="title">On a journey to find what's new and <span class="serif-i">share it with you</span>.</h1>
-    <p class="dek">MicroLED walls, custom theaters, media rooms, and everything we relearn along the way. Real guides from designers who actually install this stuff — and bring you along for the ride.</p>
-
-    <!-- FEATURED / LATEST POST -->
-    <a class="featured" href="/learn/whats-next-for-tym/">
-      <div class="img"><img src="/images/learn/smarthome-brothers-back.webp" alt="The SmartHome Brothers back with a stack of TruAudio landscape speaker boxes"></div>
-      <div class="scrim"></div>
-      <div class="content">
-        <div class="metarow"><span class="latest">Latest</span><span>Studio Notes</span><span>Aug 15, 2026 · 2 min read</span></div>
-        <h2>We took a few years off. Now we're back.</h2>
-        <p class="fdek">Where we've been, why we paused, and what's next — simpler, more fun, and all about sharing with you.</p>
-      </div>
+<main>
+<section class="pg-sec white" aria-labelledby="ln-h">
+  <div class="section-wrap">
+    <p class="kicker">Learn</p>
+    <h1 id="ln-h">On a journey to find what’s new and share it with you.</h1>
+    <p class="lede">MicroLED walls, custom theaters, media rooms, and everything we relearn along the way. Real guides, with real prices, from designers who install this stuff.</p>
+    <a class="feat" href="/learn/whats-next-for-tym/">
+      <img src="/images/learn/smarthome-brothers-back.webp" alt="The SmartHome Brothers back with a stack of TruAudio landscape speaker boxes">
+      <div class="b"><p class="meta">Latest · Studio Notes <span>· Aug 15, 2026 · 2 min read</span></p><h2>We took a few years off. Now we’re back.</h2><p>Where we’ve been, why we paused, and what’s next: simpler, more fun, and all about sharing with you.</p><span class="go">Read the post</span></div>
     </a>
-  </section>
-
-  <!-- FILTER + SEARCH -->
-  <section class="filterbar">
-    <div class="chips" id="chips">
-      <button class="chip active" data-topic="All">All</button>
-      <button class="chip" data-topic="MicroLED">MicroLED</button>
-      <button class="chip" data-topic="Custom Theaters">Custom Theaters</button>
-      <button class="chip" data-topic="Media Rooms">Media Rooms</button>
-      <button class="chip" data-topic="Smart Home">Smart Home</button>
-    </div>
-    <label class="search">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="search" type="text" placeholder="Search guides" autocomplete="off">
-    </label>
-  </section>
-
-  <!-- POST GRID (roadmap — coming soon) -->
-  <section class="grid" id="grid">
-    <a class="card link" href="/learn/awol-ust-projector-cost/" data-topic="Media Rooms" data-title="AWOL UST ultra short throw projector cost price worth it">
-      <div class="thumb"><img src="/images/theater-loft.webp" alt="AWOL ultra short throw projector media room setup" loading="lazy"></div>
-      <div class="cmeta"><span class="topic">Media Rooms</span><span class="rt">Sep 7, 2026 · 6 min</span></div>
-      <h3>What Does an AWOL Ultra Short Throw Projector Cost?</h3>
-      <p>A big screen without construction — real 2026 prices for projector, floor-rise screen, surround, and cabinet.</p>
-    </a>
-    <div class="card" data-topic="MicroLED" data-title="MicroLED vs Projector which wins comparison">
-      <div class="thumb"><span class="soon">Coming soon</span><img src="/images/theater-dedicated.webp" alt="Dedicated home theater with a large bright screen" loading="lazy"></div>
-      <div class="cmeta"><span class="topic">MicroLED</span><span class="rt">Coming soon</span></div>
-      <h3>MicroLED vs Projector: Which Actually Wins?</h3>
-      <p>Brightness, size, and price compared — from designers who install both.</p>
-    </div>
-    <div class="card" data-topic="MicroLED" data-title="How much does a microLED video wall cost price">
-      <div class="thumb"><span class="soon">Coming soon</span><img src="/images/theater-hero.webp" alt="Home theater with LED accent lighting" loading="lazy"></div>
-      <div class="cmeta"><span class="topic">MicroLED</span><span class="rt">Coming soon</span></div>
-      <h3>How Much Does a MicroLED Wall Really Cost?</h3>
-      <p>Real 2026 numbers, including the $249K wall we filmed.</p>
-    </div>
-    <div class="card" data-topic="Media Rooms" data-title="no construction wireless surround sound existing room retrofit">
-      <div class="thumb"><span class="soon">Coming soon</span><img src="/images/theater-open.webp" alt="Open-concept media room with seating" loading="lazy"></div>
-      <div class="cmeta"><span class="topic">Media Rooms</span><span class="rt">Coming soon</span></div>
-      <h3>The No-Construction Home Theater</h3>
-      <p>UST projector plus wireless sound in a room you already have.</p>
-    </div>
-    <div class="card" data-topic="Custom Theaters" data-title="media room vs dedicated theater difference which">
-      <div class="thumb"><span class="soon">Coming soon</span><img src="/images/bocaraton.webp" alt="Custom dedicated home theater" loading="lazy"></div>
-      <div class="cmeta"><span class="topic">Custom Theaters</span><span class="rt">Coming soon</span></div>
-      <h3>Media Room vs Dedicated Theater</h3>
-      <p>Which one do you actually want? How to decide before you build.</p>
-    </div>
-    <div class="card" data-topic="Custom Theaters" data-title="home theater design mistakes cost twenty thousand to fix">
-      <div class="thumb"><span class="soon">Coming soon</span><img src="/images/HolladayTheater.webp" alt="Finished custom home theater" loading="lazy"></div>
-      <div class="cmeta"><span class="topic">Custom Theaters</span><span class="rt">Coming soon</span></div>
-      <h3>5 Theater Mistakes That Cost $20k to Fix</h3>
-      <p>The design errors we catch before a wall ever goes up.</p>
-    </div>
-    <div class="empty" id="empty">Nothing here yet. Try another topic.</div>
-  </section>
-
-  <!-- VIDEO LIBRARY -->
-  <section class="library" id="library">
+  </div>
+</section>
+<section class="pg-sec gray" aria-labelledby="all-h">
+  <div class="section-wrap">
+    <p class="kicker">Guides</p>
+    <h2 id="all-h">Read by topic.</h2>
+    <div class="filters" role="group" aria-label="Filter by topic"><span class="on">All</span><span>MicroLED</span><span>Custom Theaters</span><span>Media Rooms</span><span>Smart Home</span><input type="search" placeholder="Search guides" aria-label="Search guides"></div>
+    <div class="posts"><a class="post" href="/learn/awol-ust-projector-cost/"><div class="th"><img src="/images/theater-loft.webp" alt="AWOL ultra short throw projector media room setup" loading="lazy"></div><div class="b"><p class="meta">Media Rooms <span>· Sep 7, 2026 · 6 min</span></p><h3>What does an AWOL ultra short throw projector cost?</h3><p>A big screen without construction: real 2026 prices for projector, floor-rise screen, surround, and cabinet.</p><span class="go">Read the article</span></div></a><div class="post soon"><div class="th"><span class="soon-b">Coming soon</span><img src="/images/theater-dedicated.webp" alt="Dedicated home theater with a large bright screen" loading="lazy"></div><div class="b"><p class="meta">MicroLED</p><h3>MicroLED vs projector: which one wins?</h3><p>Brightness, size, and price compared, from designers who install both.</p></div></div><div class="post soon"><div class="th"><span class="soon-b">Coming soon</span><img src="/images/theater-hero.webp" alt="Home theater with LED accent lighting" loading="lazy"></div><div class="b"><p class="meta">MicroLED</p><h3>How much does a MicroLED wall really cost?</h3><p>Real 2026 numbers, including the $249K wall we filmed.</p></div></div><div class="post soon"><div class="th"><span class="soon-b">Coming soon</span><img src="/images/theater-open.webp" alt="Open-concept media room with seating" loading="lazy"></div><div class="b"><p class="meta">Media Rooms</p><h3>The no-construction home theater</h3><p>UST projector plus wireless sound in a room you already have.</p></div></div><div class="post soon"><div class="th"><span class="soon-b">Coming soon</span><img src="/images/bocaraton.webp" alt="Custom dedicated home theater" loading="lazy"></div><div class="b"><p class="meta">Custom Theaters</p><h3>Media room vs dedicated theater</h3><p>Which one do you want? How to decide before you build.</p></div></div><div class="post soon"><div class="th"><span class="soon-b">Coming soon</span><img src="/images/HolladayTheater.webp" alt="Finished custom home theater" loading="lazy"></div><div class="b"><p class="meta">Custom Theaters</p><h3>5 theater mistakes that cost $20k to fix</h3><p>The design errors we catch before a wall ever goes up.</p></div></div></div>
+  </div>
+</section>
+<section class="pg-sec white" aria-labelledby="vid-h">
+  <div class="section-wrap vids">
     <div>
-      <div class="eyebrow">Video Library</div>
-      <h2>Watch it get built, <span class="serif-i">start to finish</span>.</h2>
-      <p class="dek">Twenty-eight million views and counting. Room tours, install walk-throughs, and honest gear breakdowns — the fun part of the job, on camera.</p>
-      <!-- EDIT: confirm YouTube channel URL -->
-      <a class="light-pill" href="https://www.youtube.com/@SmartHomeBrothers" target="_blank" rel="noopener">Open the library →</a>
+      <p class="kicker">Video library</p>
+      <h2 id="vid-h">Watch it get built, start to finish.</h2>
+      <p class="sub-lede">28 million views and counting. Room tours, install walk-throughs, and honest gear breakdowns.</p>
+      <a class="hp-btn hp-btn-ghost" href="https://www.youtube.com/@SmartHomeBrothers" target="_blank" rel="noopener">Open the library on YouTube</a>
     </div>
-    <div class="vtiles">
-      <div class="vt"><img src="/images/theater-open.webp" alt="Theater build video thumbnail" loading="lazy"><div class="playdot"><span></span></div></div>
-      <div class="vt"><img src="/images/theater-approve.webp" alt="Design walk-through video thumbnail" loading="lazy"><div class="playdot"><span></span></div></div>
-      <div class="vt"><img src="/images/theater-dedicated.webp" alt="MicroLED wall video thumbnail" loading="lazy"><div class="playdot"><span></span></div></div>
-      <div class="vt"><img src="/images/theater-loft.webp" alt="Media room tour video thumbnail" loading="lazy"><div class="playdot"><span></span></div></div>
+    <div class="vt-grid"><div><img src="/images/theater-open.webp" alt="Theater build video thumbnail" loading="lazy"></div><div><img src="/images/theater-approve.webp" alt="Design walk-through video thumbnail" loading="lazy"></div><div><img src="/images/theater-dedicated.webp" alt="MicroLED wall video thumbnail" loading="lazy"></div><div><img src="/images/theater-loft.webp" alt="Media room tour video thumbnail" loading="lazy"></div></div>
+  </div>
+</section>
+<section class="club-sec">
+  <div class="section-wrap club-row">
+    <div><p class="kicker">Smart Home Club</p><h2>Planning with people doing the same.</h2><p>A free community for homeowners planning smart home and theater projects.</p></div>
+    <a class="hp-btn hp-btn-solid" href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Join the free Club</a>
+  </div>
+</section>
+<section class="pg-sec white" aria-labelledby="nx-h">
+  <div class="section-wrap">
+    <p class="kicker">Ready to plan?</p>
+    <h2 id="nx-h">Put it on your own floor plan.</h2>
+    <div class="two-cta">
+      <div class="cta-card"><h3>Layout Tool · $29</h3><p>Upload your floor plan, place speakers, TVs, lighting, Wi-Fi and cameras, and see the list price of every device.</p><a class="hp-btn hp-btn-solid" href="/layout/">Start My Layout · $29</a></div>
+      <div class="cta-card"><h3>Free Instant Quote</h3><p>Answer a few questions and see a price range for music, TV, theater, lighting, and Wi-Fi in seconds.</p><a class="hp-btn hp-btn-ghost" href="/quote-tool/">Get My Instant Quote</a></div>
     </div>
-  </section>
-
-
+    <p class="wh" style="margin-top:22px">Just want a theater? <a href="/packages/aetherion-max/">See the $9,997 Theater Package</a> or <a href="/theater-quote/">get a theater quote</a>.</p>
+  </div>
+</section>
 </main>
 
 <footer class="tym-footer">
@@ -335,45 +168,6 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </footer>
 
-<script>
-// Topic filter + search over the grid
-(function(){
-  var topic="All", q="";
-  var chips=document.querySelectorAll("#chips .chip");
-  var cards=document.querySelectorAll("#grid .card");
-  var empty=document.getElementById("empty");
-  function apply(){
-    var shown=0;
-    cards.forEach(function(c){
-      var t=c.getAttribute("data-topic")||"";
-      var hay=((c.getAttribute("data-title")||"")+" "+t+" "+c.textContent).toLowerCase();
-      var ok=(topic==="All"||t===topic)&&(q===""||hay.indexOf(q)>-1);
-      c.style.display=ok?"":"none";
-      if(ok)shown++;
-    });
-    empty.style.display=shown?"none":"block";
-  }
-  chips.forEach(function(ch){ch.addEventListener("click",function(){
-    chips.forEach(function(x){x.classList.remove("active")});
-    ch.classList.add("active"); topic=ch.getAttribute("data-topic"); apply();
-  });});
-  document.getElementById("search").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();apply();});
-})();
-</script>
-
-<script>
-// Universal nav — mobile hamburger toggle
-(function() {
-  var toggle = document.getElementById('nav-toggle');
-  var menu   = document.getElementById('nav-menu');
-  if (!toggle || !menu) return;
-  function closeMenu() { menu.classList.remove('open'); toggle.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
-  function openMenu()  { menu.classList.add('open'); toggle.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
-  toggle.addEventListener('click', function() { menu.classList.contains('open') ? closeMenu() : openMenu(); });
-  menu.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMenu); });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
-})();
-</script>
-
+<script src="/assets/hp.js?v=228c347"></script>
 </body>
 </html>
