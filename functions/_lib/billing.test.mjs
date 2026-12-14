@@ -335,7 +335,7 @@ test('layout page does not import the qualify engine and reprices from the curre
   assert.match(html, /Unlock editing/);
   assert.match(html, /function repriceLoadedDevices/);
   assert.equal(html.includes('You can still design here'), false);
-  assert.match(html, /class="locked"/);
+  assert.match(html, /class="locked(?:\s|")/);
   const quote = fs.readFileSync(new URL('../../quote-tool/index.html', import.meta.url), 'utf8');
   assert.match(quote, /Start my layout/);
   assert.match(quote, /\/layout\/buy/);

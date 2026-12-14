@@ -138,36 +138,37 @@ test('checkout metadata carries the homepage variant only when it is a or b', as
   assert.equal(body.includes('dealer'), false);
 });
 
-test('both homepage files keep the public price and the required lines', () => {
+test('both homepage files keep the approved homepage', () => {
   const b = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
   const a = fs.readFileSync(new URL('../../home-a.html', import.meta.url), 'utf8');
   for (const html of [a, b]) {
-    assert.match(html, /15\+/);
-    assert.match(html, /All 50/);
+    assert.match(html, /Plan Your Smart Home/);
+    assert.match(html, /Since <b>2009<\/b>/);
+    assert.match(html, /The Montgomery brothers started Tym in 2009/);
     assert.match(html, /28M\+/);
     assert.match(html, /500\+/);
     assert.match(html, /Do I have to talk to a salesperson/);
-    assert.match(html, /Fix it on paper, not in drywall/);
     assert.match(html, /images\/Brothers\.webp/);
     assert.match(html, /hero-house-dusk\.webp/);
     assert.match(html, /rel="preload"/);
     assert.equal(html.includes('\u2014'), false);
     assert.equal(html.includes('dealer cost'), false);
+    assert.equal(html.includes('15+'), false);
+    assert.equal(/three brothers/i.test(html), false);
+    assert.match(html, /design@tymhomes\.com/);
+    assert.equal(html.includes('hello' + '@tymhomes.com'), false);
+    assert.equal(html.includes('__TYM_EMAIL__'), false);
     assert.match(html, /href="\/quote-tool\/"/);
     assert.match(html, /href="\/packages\/aetherion-max\/"/);
     assert.match(html, /href="\/about\/"/);
-  }
-  assert.match(b, /Plan your smart home on your own floor plan/);
-  assert.match(b, /Start My Layout · \$29/);
-  assert.match(b, /Your plan\. Your devices\. Your number/);
-  assert.match(a, /Know what your smart home will cost\. In 60 seconds/);
-  assert.match(a, /Get My Free Instant Quote/);
-  assert.match(a, /Got your number\? Put it on your floor plan/);
-  assert.match(a, /href="\/layout\/"/);
-  for (const html of [a, b]) {
+    assert.match(html, /href="\/theater\/"/);
+    assert.match(html, /Start My Layout · \$29/);
     assert.match(html, /\/assets\/site\.css\?v=/);
     assert.match(html, /\/assets\/home\.css\?v=/);
+    assert.match(html, /\/assets\/redesign\.css\?v=/);
     assert.match(html, /\/assets\/hp\.js\?v=/);
+    assert.match(html, /G-C44FWQVXVS/);
+    assert.match(html, /522485526738484/);
   }
   const tool = fs.readFileSync(new URL('../../layout-beta/index.html', import.meta.url), 'utf8');
   assert.match(tool, /<title>Layout Tool \| SmartHome Brothers<\/title>/);

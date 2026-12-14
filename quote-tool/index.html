@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>YourTech | Smart home &amp; theater estimate</title>
+<title>Instant Quote | SmartHome Brothers by TYM</title>
 <script src="/assets/hp.js?v=228c347" defer></script>
 <style>
 :root{
@@ -306,21 +306,37 @@ footer.tym-footer .tym-footer-ctas a[href="/quote-tool/"]{display:none}
 posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only'});
 </script>
 <!-- End PostHog -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '522485526738484');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <nav class="site-nav tym-nav tym-nav--tool" aria-label="Main">
   <div class="wrap">
     <a href="/" class="logo tym-logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
     <ul class="nav-menu" id="nav-menu">
-      <li class="nav-mobile-cta"><a href="/layout/">Start My Layout · $29</a></li>
-      <li><a href="/packages/aetherion-max/">Theater Package</a></li>
-      <li><a href="/design-service/">Custom Design</a></li>
+      <li class="nav-mobile-cta"><a href="/layout/" data-hp="hero">Start My Layout · $29</a></li>
+      <li><a href="/theater/">Theaters</a></li>
+      <li><a href="/design-service/">Smart Home</a></li>
+      <li><a href="/design-service/#pricing">Design Help</a></li>
       <li><a href="/learn/">Learn</a></li>
-      <li><a href="/club/">Club</a></li>
-      <li><a href="/about/">About</a></li>
     </ul>
     <div class="nav-right">
-      <a href="/layout/" class="btn"><span class="cta-long">Start My Layout · $29</span><span class="cta-short">Layout · $29</span></a>
+      <a href="/layout/" class="btn" data-hp="hero"><span class="cta-long">Start My Layout · $29</span><span class="cta-short">Layout · $29</span></a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span>
         <span></span>
@@ -2267,15 +2283,17 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <div class="tym-footer-heading">Services</div>
         <ul>
           <li><a href="/quote-tool/">Instant Quote</a></li>
+          <li><a href="/layout/">Layout Tool · $29</a></li>
           <li><a href="/packages/aetherion-max/">Theater Package</a></li>
-          <li><a href="/design-service/">Custom Design</a></li>
+          <li><a href="/theater/">Theater Design</a></li>
+          <li><a href="/design-service/">Design Service</a></li>
           <li><a href="/dealer/">For Dealers</a></li>
         </ul>
       </div>
       <div>
         <div class="tym-footer-heading">Learn</div>
         <ul>
-          <li><a href="/learn/">Blog</a></li>
+          <li><a href="/learn/">Learn</a></li>
           <li><a href="/guides/">Free Guides</a></li>
           <li><a href="/free-bundle/">Free Wiring Bundle</a></li>
           <li><a href="https://www.youtube.com/@SmartHomeBrothers" target="_blank" rel="noopener">YouTube</a></li>
@@ -2286,6 +2304,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <div class="tym-footer-heading">Company</div>
         <ul>
           <li><a href="/about/">About</a></li>
+          <li><a href="/club/">Community</a></li>
           <li><a href="/faq/">FAQ</a></li>
         </ul>
       </div>
