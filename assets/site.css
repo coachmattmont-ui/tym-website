@@ -66,7 +66,6 @@ nav.tym-nav ul.nav-menu{display:flex;align-items:center;gap:clamp(18px,2.4vw,28p
 nav.tym-nav ul.nav-menu li{margin:0;padding:0}
 nav.tym-nav ul.nav-menu a{color:rgba(18,18,18,.75);font-family:var(--tym-font);font-weight:500;font-size:14px;text-decoration:none;
   white-space:nowrap;transition:color .15s;letter-spacing:-.005em;border-bottom:none;padding:0}
-nav.tym-nav ul.nav-menu a:hover,nav.tym-nav ul.nav-menu a[aria-current="page"]{color:#121212}
 nav.tym-nav ul.nav-menu li.nav-mobile-cta{display:none}
 nav.tym-nav .nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
 nav.tym-nav .nav-right a.btn{display:inline-flex !important;align-items:center !important;justify-content:center !important;width:auto !important;background:transparent !important;color:#121212 !important;min-height:44px !important;box-sizing:border-box !important;
@@ -107,6 +106,20 @@ nav.tym-nav.tym-nav--tool{position:relative !important;background:#fff}
   nav.tym-nav.tym-nav--tool .nav-toggle{width:38px;height:38px}
   nav.tym-nav.tym-nav--tool .nav-right a.btn{display:none !important}
 }
+/* Light-bar link states. Teal hover, gold + underline for the current page.
+   Both clear 4.5:1 on #fff (#103747 12.65:1, #7D6232 5.73:1). The CTA button
+   is excluded so its fill does not pick up these colors. */
+nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:hover,
+nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:focus-visible{color:#103747}
+nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:focus{outline:none}
+nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:focus-visible{
+  outline:2px solid #103747;outline-offset:3px}
+nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]{
+  color:#7D6232;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]:hover,
+nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]:focus-visible{color:#7D6232}
+nav.tym-nav a.logo:focus{outline:none}
+nav.tym-nav a.logo:focus-visible{outline:2px solid #103747;outline-offset:4px}
 
 /* ---- Canonical footer ---- */
 footer.tym-footer{background:#F3F3F3;color:rgba(18,18,18,.75);border-top:1px solid rgba(18,18,18,.12);font-family:var(--tym-font);

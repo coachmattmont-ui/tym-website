@@ -116,7 +116,11 @@ body.hp .pg-sec h2{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:0 0 
 body.hp .pg-sec .kicker{margin:0 0 10px}
 body.hp .pg-sec .lede{font-size:18px;line-height:1.55;color:rgba(18,18,18,.8);max-width:34em;margin:0}
 body.hp.pg nav.tym-nav{position:sticky;background:#fff;border-bottom:1px solid rgba(18,18,18,.12)}
-body.hp.pg nav.tym-nav ul.nav-menu a{color:rgba(18,18,18,.78)}body.hp.pg nav.tym-nav ul.nav-menu a:hover{color:#121212}
+body.hp.pg nav.tym-nav ul.nav-menu a{color:rgba(18,18,18,.78)}
+body.hp.pg nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:hover,
+body.hp.pg nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:focus-visible{color:#103747}
+body.hp.pg nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]{
+  color:#7D6232;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 body.hp.pg nav.tym-nav .nav-toggle span{background:#121212}
 body.hp.pg nav.tym-nav .nav-right a.btn,body.hp.pg nav.tym-nav ul.nav-menu li.nav-mobile-cta a{background:#103747!important;color:#fff!important;border:1px solid #103747!important}
 body.hp.pg nav.tym-nav .nav-right a.btn.btn-ghost-nav{background:#fff!important;color:#103747!important}

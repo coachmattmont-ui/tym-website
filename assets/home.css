@@ -42,9 +42,9 @@ body.hp nav.tym-nav{
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
 }
-body.hp nav.tym-nav ul.nav-menu a{color:rgba(255,255,255,.88)}
-body.hp nav.tym-nav ul.nav-menu a:hover,
-body.hp nav.tym-nav ul.nav-menu a[aria-current="page"]{color:#fff}
+/* White link color is only for the photo nav. body.hp.pg pages have a white
+   bar; painting hover and aria-current white there hid the link. */
+body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a{color:rgba(255,255,255,.92)}
 body.hp nav.tym-nav .nav-toggle span{background:#fff}
 body.hp nav.tym-nav .nav-right a.btn,
 body.hp nav.tym-nav ul.nav-menu li.nav-mobile-cta a{
@@ -61,14 +61,59 @@ body.hp nav.tym-nav .nav-right a.btn:hover{
   transform:none;
 }
 @media (max-width:900px){
-  body.hp nav.tym-nav ul.nav-menu{background:#121212}
-  body.hp nav.tym-nav ul.nav-menu a{color:#fff;border-bottom-color:rgba(255,255,255,.16)}
+  body.hp:not(.pg) nav.tym-nav ul.nav-menu{background:#121212}
+  body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a{color:#fff;border-bottom-color:rgba(255,255,255,.16)}
   body.hp nav.tym-nav ul.nav-menu li.nav-mobile-cta a{
     display:inline-block;
     margin:12px 0;
     padding:12px 16px !important;
   }
 }
+/* Homepage photo nav. The bar is transparent over the picture, and the phone
+   menu is #121212. A dark chip keeps hover and current text at 4.5:1 on the
+   photo; on the dark menu the chip matches the background. Gold #C2A476 is
+   7.91:1 on #121212. Current keeps the underline so it is not just a color. */
+body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:hover,
+body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:focus-visible{
+  color:#fff;background:#121212;box-shadow:0 0 0 4px #121212}
+body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:focus{outline:none}
+body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:focus-visible{
+  outline:none;box-shadow:0 0 0 4px #121212,0 0 0 7px #C2A476}
+body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]{
+  color:#C2A476;background:#121212;box-shadow:0 0 0 4px #121212;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]:hover,
+body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]:focus-visible{
+  color:#C2A476;box-shadow:0 0 0 4px #121212,0 0 0 7px #C2A476}
+@media (max-width:900px){
+  body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:hover,
+  body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:focus-visible{
+    color:#C2A476;background:transparent;box-shadow:none}
+  body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:focus-visible{
+    outline:2px solid #C2A476;outline-offset:3px}
+  body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"],
+  body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]:hover,
+  body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]:focus-visible{
+    color:#fff;background:transparent;box-shadow:none;
+    text-decoration:underline;text-decoration-color:#C2A476;text-decoration-thickness:2px;text-underline-offset:4px}
+  body.hp:not(.pg) nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]:focus-visible{
+    outline:2px solid #C2A476;outline-offset:3px}
+}
+body.hp:not(.pg) nav.tym-nav a.logo[aria-current="page"]{border-bottom:3px solid #C2A476;padding-bottom:2px}
+body.hp:not(.pg) nav.tym-nav a.logo:focus-visible{outline-color:#C2A476}
+/* Interior pages load this file after redesign.css. Restate the light-bar
+   states here so the photo-nav rules cannot win on a white bar. */
+body.hp.pg nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:hover,
+body.hp.pg nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:focus-visible{color:#103747;background:transparent;box-shadow:none}
+body.hp.pg nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:focus{outline:none}
+body.hp.pg nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a:focus-visible{
+  outline:2px solid #103747;outline-offset:3px}
+body.hp.pg nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]{
+  color:#7D6232;background:transparent;box-shadow:none;
+  text-decoration:underline;text-decoration-color:#7D6232;text-decoration-thickness:2px;text-underline-offset:4px}
+body.hp.pg nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]:hover,
+body.hp.pg nav.tym-nav ul.nav-menu li:not(.nav-mobile-cta) > a[aria-current="page"]:focus-visible{
+  color:#7D6232}
 
 .hp-btn{
   display:inline-block;
