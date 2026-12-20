@@ -61,6 +61,8 @@ test('layout redirects to the tool and leaves the buy path alone', () => {
   assert.equal(moved.headers.get('location'), 'https://tymhomes.com/layout-beta/?buy=1&rooms=kitchen');
   assert.equal(layoutRedirect(new Request('https://tymhomes.com/layout/buy/?rooms=2')), null);
   assert.equal(layoutRedirect(new Request('https://tymhomes.com/layout-beta/')), null);
+  const www = layoutRedirect(new Request('https://www.tymhomes.com/layout/?checkout=success&session_id=cs_test_abc'));
+  assert.equal(www.headers.get('location'), 'https://www.tymhomes.com/layout-beta/?checkout=success&session_id=cs_test_abc');
 });
 
 test('events accept the four names and store without echoing secrets', async () => {

@@ -145,6 +145,8 @@ Set these on the Pages project for Production and Preview. Encrypt the service r
 
 Until those are set, `/layout/buy` shows the purchase screen. The Layout Tool does not open for free.
 
+Checkout-first also needs `supabase/migrations/20261220200000_checkout_first_pending.sql` on the Supabase project, and both `https://tymhomes.com/**` and `https://www.tymhomes.com/**` in the Auth redirect allow list.
+
 ## Support
 
 If you get stuck on any step, come back here and I'll walk through it. The Cloudflare Pages docs are also genuinely good: https://developers.cloudflare.com/pages/

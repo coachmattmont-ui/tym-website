@@ -1,16 +1,20 @@
+import { checkoutCancelUrl, checkoutSuccessUrl } from './origin.js';
+
 export async function createCheckoutSession({ env, fetchImpl = fetch, priceCents, projectId, userId, email, origin, name, seed, idempotencyKey, hpVariant }) {
-  const success = origin + '/layout-beta/?checkout=success&project_id=' + encodeURIComponent(projectId) + '&session_id={CHECKOUT_SESSION_ID}';
-  const cancel = origin + '/layout-beta/?checkout=cancel&project_id=' + encodeURIComponent(projectId);
+  const success = checkoutSuccessUrl(origin, projectId);
+  const cancel = checkoutCancelUrl(origin, projectId);
+  if (!success || !cancel) return { error: 'Checkout cannot start from this site address.' };
   const pairs = [
     ['mode', 'payment'],
     ['success_url', success],
     ['cancel_url', cancel],
     ['client_reference_id', projectId],
     ['metadata[project_id]', projectId],
-    ['metadata[user_id]', userId],
+    ['metadata[return_origin]', origin],
     ['metadata[project_name]', name || 'Untitled project'],
     ['metadata[seed_rooms]', ((seed && seed.rooms) || []).join('|').slice(0, 450)],
     ['metadata[seed_tier]', (seed && seed.tier) || ''],
+    ...(userId ? [['metadata[user_id]', userId]] : []),
     ...(hpVariant === 'a' || hpVariant === 'b' ? [['metadata[hp_variant]', hpVariant]] : []),
     ['line_items[0][quantity]', '1'],
     ['line_items[0][price_data][currency]', 'usd'],
