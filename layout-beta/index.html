@@ -374,6 +374,10 @@ body.locked #guideRestart{display:none !important}
 .buy-card button:disabled{opacity:.45;cursor:default}
 .buy-card button.buy-link{width:auto;display:inline;background:transparent;border:0;color:#103747;font-weight:600;font-size:13px;padding:0}
 .buy-code{margin:16px 0 0;text-align:center}
+.buy-signin{margin:0 0 12px;text-align:center}
+#buyPaid{margin:0 0 12px}
+#buyPaid[hidden],#buySignedOut[hidden],#buySignedIn[hidden]{display:none !important}
+#buyResend{margin-top:4px}
 #quoteView{position:fixed;inset:0;z-index:60;background:#e8e8ed;display:none;overflow:auto}
 #quoteView.on{display:block}
 .quote-wrap{max-width:880px;margin:0 auto;padding:22px 16px 48px}
@@ -496,12 +500,17 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
           <p class="buy-price" id="buyPrice">$29</p>
           <p id="buyStatus"></p>
           <div id="buySignedOut">
-            <label for="buyEmail">Email</label>
-            <input id="buyEmail" type="email" placeholder="Email" autocomplete="email">
+            <p>Pay with Stripe. After checkout we email a sign-in link so you can open the Layout Tool.</p>
             <p id="buyMsg"></p>
+            <p class="buy-signin"><button type="button" class="buy-link" id="buySignInLink">Already have an account? Sign in</button></p>
           </div>
           <div id="buySignedIn" hidden>
             <p id="buyWho"></p>
+          </div>
+          <div id="buyPaid" hidden>
+            <p id="buyPaidMsg">Payment received. Check your email for a sign-in link, then open it on this device.</p>
+            <button type="button" id="buyResend">Resend sign-in link</button>
+            <p id="buyResendMsg"></p>
           </div>
           <button type="button" id="buyGo">Start My Layout · $29</button>
           <button type="button" id="buySend" hidden>Email me a link</button>
@@ -3983,9 +3992,8 @@ function showUnlock(){
   ]);
 }
 function startCheckout(){
-  if(!payConfig.paymentsConfigured || !sb){ paymentsNotConfigured(); return; }
-  sb.auth.getSession().then(({data})=>{
-    if(!data.session){ openSignIn('Sign in to unlock this project. We will email you a link.'); return; }
+  if(!payConfig.paymentsConfigured){ paymentsNotConfigured(); return; }
+  const go=()=>{
     if(cloudState && editWindowOpen(cloudState.editUntil)){
       showModal('<b>Editing is already open</b><br><br>This project is unlocked until '+esc(fmtDate(cloudState.editUntil))+'.', [['OK']]);
       return;
@@ -3996,26 +4004,56 @@ function startCheckout(){
       ['Not now'],
       ['Continue to payment', ()=>{ sendCheckout(); }]
     ]);
-  }).catch(()=>paymentsNotConfigured());
+  };
+  if(!sb){ go(); return; }
+  sb.auth.getSession().then(({data})=>{
+    if(!data.session && cloudState && cloudState.id){ openSignIn('Sign in to unlock this project. We will email you a link.'); return; }
+    go();
+  }).catch(()=>go());
+}
+function guestCheckoutKey(){
+  try{
+    const existing=sessionStorage.getItem('yt-guest-checkout');
+    if(existing && /^[0-9a-f-]{36}$/i.test(existing)) return existing;
+    const next=crypto.randomUUID();
+    sessionStorage.setItem('yt-guest-checkout', next);
+    return next;
+  }catch(e){
+    return crypto.randomUUID();
+  }
 }
 async function sendCheckout(attempt){
   attempt=attempt||0;
-  const {data}=await sb.auth.getSession();
-  const token=data.session&&data.session.access_token;
-  if(!token){ openSignIn(); return; }
+  let token='';
+  if(sb){
+    try{
+      const {data}=await sb.auth.getSession();
+      token=(data.session&&data.session.access_token)||'';
+    }catch(e){}
+  }
+  if(!token && cloudState && cloudState.id){ openSignIn(); return; }
   let res, body;
   try{
+    const headers={'content-type':'application/json'};
+    if(token) headers.authorization='Bearer '+token;
     res=await fetch('/api/checkout', {
       method:'POST',
-      headers:{'content-type':'application/json', authorization:'Bearer '+token},
-      body:JSON.stringify((()=>{ const payload={name:projectName||'Untitled project', seed:readBuySeed()}; if(cloudState&&cloudState.id) payload.projectId=cloudState.id; if(window.tymHpVariant){ const hp=window.tymHpVariant(); if(hp) payload.hpVariant=hp; } return payload; })())
+      headers,
+      body:JSON.stringify((()=>{ const payload={name:projectName||'Untitled project', seed:readBuySeed()}; if(cloudState&&cloudState.id) payload.projectId=cloudState.id; if(!token) payload.guestKey=guestCheckoutKey(); if(window.tymHpVariant){ const hp=window.tymHpVariant(); if(hp) payload.hpVariant=hp; } return payload; })())
     });
     body=await res.json();
   }catch(e){
     showModal('<b>Payment could not start</b><br><br>Check the connection and try again.', [['OK']]);
     return;
   }
+  if(body.guestKey){
+    try{ sessionStorage.setItem('yt-guest-checkout', body.guestKey); }catch(e){}
+  }
   if(body.alreadyOpen && body.projectId){
+    if(body.needsSignIn){
+      showPostCheckout({sessionId:'', projectId:body.projectId, emailHint:body.emailHint||'', signinSent:!!body.signinSent});
+      return;
+    }
     await openCloudProject(body.projectId);
     return;
   }
@@ -4508,41 +4546,67 @@ async function renderAccountBtn(){
   const out=document.getElementById('menuOut');
   if(out) out.hidden=!email;
 }
+function showPostCheckout(info){
+  info=info||{};
+  try{
+    if(info.sessionId) sessionStorage.setItem('yt-checkout-pending', JSON.stringify({sessionId:info.sessionId, projectId:info.projectId||projectId}));
+  }catch(e){}
+  showBuyLanding();
+  const paid=document.getElementById('buyPaid');
+  const signedOut=document.getElementById('buySignedOut');
+  const signedIn=document.getElementById('buySignedIn');
+  const go=document.getElementById('buyGo');
+  const msg=document.getElementById('buyPaidMsg');
+  const hint=info.emailHint?(' to '+info.emailHint):'';
+  if(msg) msg.textContent='Payment received. Check your email'+hint+' for a sign-in link, then open it on this device.';
+  if(paid) paid.hidden=false;
+  if(signedOut) signedOut.hidden=true;
+  if(signedIn) signedIn.hidden=true;
+  if(go) go.hidden=true;
+  const status=document.getElementById('buyStatus');
+  if(status) status.textContent='';
+}
 async function finishCheckoutReturn(sessionId, returnedId){
   if(checkoutBusy) return;
   checkoutBusy=true;
   try{
     if(returnedId && /^[0-9a-f-]{36}$/i.test(returnedId)) projectId=returnedId;
-    if(!sb){ showModal('<b>Confirming your payment</b><br><br>Sign-in is not available in this browser yet.', [['OK']]); return; }
-    const {data}=await sb.auth.getSession();
-    if(!data.session){
-      try{ sessionStorage.setItem('yt-checkout-pending', JSON.stringify({sessionId, projectId})); }catch(e){}
-      openSignIn('Sign in with the same email to finish saving this project.');
-      return;
-    }
     const status=document.getElementById('buyStatus');
     if(status) status.textContent='Confirming your payment.';
+    let token='';
+    if(sb){
+      try{
+        const {data}=await sb.auth.getSession();
+        token=(data.session&&data.session.access_token)||'';
+      }catch(e){}
+    }
     let last=null;
     for(let i=0;i<6;i++){
+      const headers={'content-type':'application/json'};
+      if(token) headers.authorization='Bearer '+token;
       const res=await fetch('/api/checkout/confirm', {
         method:'POST',
-        headers:{'content-type':'application/json', authorization:'Bearer '+data.session.access_token},
+        headers,
         body:JSON.stringify({sessionId})
       });
       last=await res.json().catch(()=>({}));
       if(res.ok && last.editUntil){
-        try{ sessionStorage.removeItem('yt-checkout-pending'); }catch(e){}
         if(location.search) history.replaceState({}, '', location.pathname);
         if(status) status.textContent='';
         modalEl.style.display='none';
-        await openCloudProject(last.projectId||projectId);
-        if(!pdfDoc) promptFirstStep();
+        if(last.signedIn && token){
+          try{ sessionStorage.removeItem('yt-checkout-pending'); }catch(e){}
+          await openCloudProject(last.projectId||projectId);
+          if(!pdfDoc) promptFirstStep();
+          return;
+        }
+        showPostCheckout({sessionId, projectId:last.projectId||projectId, emailHint:last.emailHint||'', signinSent:!!last.signinSent});
         return;
       }
       if(last && last.error && last.error!=='unpaid') break;
       await new Promise(r=>setTimeout(r, 1500));
     }
-    showModal('<b>Payment not confirmed yet</b><br><br>'+esc((last&&last.message)||'Refresh this page in a moment. If you were charged, open Projects after the payment lands.'), [['OK']]);
+    showModal('<b>Payment not confirmed yet</b><br><br>'+esc((last&&last.message)||'Refresh this page in a moment. If you were charged, check your email for a sign-in link.'), [['OK']]);
   }catch(e){
     showModal('<b>Payment not confirmed yet</b><br><br>Refresh this page in a moment.', [['OK']]);
   }finally{
@@ -4560,16 +4624,20 @@ function showBuyLanding(){
   cloudState=null;
   accessStamp='';
   const price=document.getElementById('buyPrice');
-  if(price) price.textContent=formatCents(payConfig.priceCents||2900);
+  if(price) price.textContent=layoutPriceLabel();
   const days=payConfig.editDays||30;
   document.querySelectorAll('[data-edit-days]').forEach(el=>{ el.textContent=String(days); });
   const inline=document.getElementById('buyPriceInline');
   if(inline) inline.textContent=layoutPriceLabel();
-  const ready=!!(payConfig.paymentsConfigured && payConfig.authConfigured && sb);
   const send=document.getElementById('buySend');
   const go=document.getElementById('buyGo');
   if(send) send.disabled=!payConfig.authConfigured || !sb;
-  if(go) go.disabled=!ready;
+  if(go){
+    go.disabled=!payConfig.paymentsConfigured;
+    go.hidden=false;
+  }
+  const paid=document.getElementById('buyPaid');
+  if(paid) paid.hidden=true;
   applyAccessMode();
 }
 async function paintBuyAccount(){
@@ -4579,8 +4647,14 @@ async function paintBuyAccount(){
   if(sb){
     try{ const {data}=await sb.auth.getSession(); email=(data.session&&data.session.user&&data.session.user.email)||''; }catch(e){}
   }
-  if(out) out.hidden=!!email;
-  if(inn) inn.hidden=!email;
+  const paid=document.getElementById('buyPaid');
+  if(paid && !paid.hidden){
+    if(out) out.hidden=true;
+    if(inn) inn.hidden=true;
+  } else {
+    if(out) out.hidden=!!email;
+    if(inn) inn.hidden=!email;
+  }
   const who=document.getElementById('buyWho');
   if(who) who.textContent=email?('Signed in as '+email+'.'):'';
   const go=document.getElementById('buyGo');
@@ -4970,10 +5044,6 @@ async function enterAccountProjects(preferId){
   if(!row){
     showBuyLanding();
     await paintBuyAccount();
-    if(wantBuy() && payConfig.paymentsConfigured && !sessionStorage.getItem('yt-buy-started')){
-      sessionStorage.setItem('yt-buy-started','1');
-      await sendCheckout();
-    }
     return;
   }
   await openCloudProject(row.id);
@@ -5081,7 +5151,10 @@ async function bootAccount(){
         if(!session) return;
         let pending=null;
         try{ pending=JSON.parse(sessionStorage.getItem('yt-checkout-pending')||'null'); }catch(e){}
-        if(pending && pending.sessionId) finishCheckoutReturn(pending.sessionId, pending.projectId);
+        if(pending && pending.projectId){
+          try{ sessionStorage.removeItem('yt-checkout-pending'); }catch(e){}
+          openCloudProject(pending.projectId);
+        } else if(pending && pending.sessionId) finishCheckoutReturn(pending.sessionId, pending.projectId);
       });
     }catch(e){ sb=null; }
   }
@@ -5092,6 +5165,8 @@ async function bootAccount(){
     /* server allowed this preview host */
   } else if(params.get('checkout')==='success'){
     await finishCheckoutReturn(params.get('session_id')||'', params.get('project_id')||'');
+  } else if(params.get('preview_paid')==='1' && (location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+    showPostCheckout({sessionId:'cs_test_preview', projectId:'', emailHint:'p***@example.com', signinSent:true});
   } else if(params.get('checkout')==='cancel'){
     history.replaceState({}, '', location.pathname);
     showBuyLanding();
@@ -5101,7 +5176,7 @@ async function bootAccount(){
     await restoreLast().catch(()=>{});
     applyAccessMode();
   } else if(payConfig.paymentsConfigured){
-    await enterAccountProjects();
+    await enterAccountProjects(params.get('project_id')||'');
   } else {
     showBuyLanding();
     await paintBuyAccount();
@@ -5123,30 +5198,37 @@ async function bootAccount(){
   const acctModal=document.getElementById('acctModal');
   if(acctModal) acctModal.addEventListener('click', ev=>{ if(ev.target===acctModal) closeAcct(); });
   const buySend=document.getElementById('buySend');
-  if(buySend) buySend.onclick=async()=>{
-    if(!sb || !payConfig.authConfigured){ showBuyLanding(); return; }
-    const email=(document.getElementById('buyEmail').value||'').trim();
-    const msg=document.getElementById('buyMsg');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ if(msg) msg.textContent='Enter a valid email.'; return; }
-    if(msg) msg.textContent='Sending the link.';
-    const {error}=await sb.auth.signInWithOtp({email, options:{emailRedirectTo:accountReturnUrl()}});
-    if(msg) msg.textContent=error?(error.message||'Could not send the link.'):'Check your email for a sign-in link, then open it on this device.';
-  };
+  if(buySend) buySend.onclick=()=>openSignIn('Enter the email on your Layout Tool account.');
+  const buySignInLink=document.getElementById('buySignInLink');
+  if(buySignInLink) buySignInLink.onclick=()=>openSignIn('Enter the email on your Layout Tool account.');
   const buyGo=document.getElementById('buyGo');
   if(buyGo) buyGo.onclick=async()=>{
-    const signed=document.getElementById('buySignedIn');
-    if(signed && !signed.hidden){
-      try{ sessionStorage.removeItem('yt-buy-started'); }catch(e){}
-      sendCheckout();
+    if(!payConfig.paymentsConfigured){ showBuyLanding(); return; }
+    try{ sessionStorage.removeItem('yt-buy-started'); }catch(e){}
+    sendCheckout();
+  };
+  const buyResend=document.getElementById('buyResend');
+  if(buyResend) buyResend.onclick=async()=>{
+    const msg=document.getElementById('buyResendMsg');
+    let pending=null;
+    try{ pending=JSON.parse(sessionStorage.getItem('yt-checkout-pending')||'null'); }catch(e){}
+    const sessionId=(pending&&pending.sessionId)||new URLSearchParams(location.search).get('session_id')||'';
+    if(!/^cs_[A-Za-z0-9_]+$/.test(sessionId)){
+      if(msg) msg.textContent='Open the payment confirmation page again, then resend the link.';
       return;
     }
-    if(!sb || !payConfig.authConfigured){ showBuyLanding(); return; }
-    const email=(document.getElementById('buyEmail').value||'').trim();
-    const msg=document.getElementById('buyMsg');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ if(msg) msg.textContent='Enter a valid email.'; return; }
     if(msg) msg.textContent='Sending the link.';
-    const {error}=await sb.auth.signInWithOtp({email, options:{emailRedirectTo:accountReturnUrl()}});
-    if(msg) msg.textContent=error?(error.message||'Could not send the link.'):'Check your email for a sign-in link, then open it on this device.';
+    try{
+      const res=await fetch('/api/checkout/resend', {
+        method:'POST',
+        headers:{'content-type':'application/json'},
+        body:JSON.stringify({sessionId})
+      });
+      const body=await res.json().catch(()=>({}));
+      if(msg) msg.textContent=res.ok?'A new sign-in link is on the way. Open it on this device.':((body&&body.message)||'Could not send the link. Try again in a minute.');
+    }catch(e){
+      if(msg) msg.textContent='Could not send the link. Try again in a minute.';
+    }
   };
   startSaleDemo();
   const buyCodeLink=document.getElementById('buyCodeLink');

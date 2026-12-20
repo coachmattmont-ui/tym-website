@@ -214,8 +214,6 @@ test('checkout uses the env price, refuses a locked-out config, and will not dou
   };
   const missing = await handleCheckout(new Request('https://tymhomes.com/api/checkout', { method: 'POST', body: '{}' }), {}, fetchImpl);
   assert.equal(missing.status, 503);
-  const anon = await handleCheckout(new Request('https://tymhomes.com/api/checkout', { method: 'POST', body: '{}' }), { ...ENV, YT_SINGLE_USE_PRICE_CENTS: '1500' }, fetchImpl);
-  assert.equal(anon.status, 401);
   const ok = await handleCheckout(new Request('https://tymhomes.com/api/checkout', {
     method: 'POST',
     headers: { authorization: 'Bearer token' },
@@ -330,6 +328,10 @@ test('layout page does not import the qualify engine and reprices from the curre
   const html = fs.readFileSync(new URL('../../layout-beta/index.html', import.meta.url), 'utf8');
   assert.equal(/<script[^>]+src=[^>]*YTEngine/i.test(html), false);
   assert.match(html, /id="buyScreen"/);
+  assert.match(html, /Pay with Stripe/);
+  assert.match(html, /Resend sign-in link/);
+  assert.equal(html.includes('id="buyEmail"'), false);
+  assert.equal(html.includes('Sign in to unlock this project. We will email you a link.'), true);
   assert.equal(/payments not configured/i.test(html), false);
   assert.equal(/not configured yet/i.test(html), false);
   assert.match(html, /Unlock editing/);

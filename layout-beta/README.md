@@ -39,11 +39,13 @@ Set these on the Cloudflare Pages project (Production and Preview). Mark the thr
 ## Supabase
 
 1. Create a project. Authentication, Email, enable email sign-in. Magic link is enough. Leave phone off.
-2. Authentication, URL configuration. Add every origin the tool is opened from, with path `/layout-beta/`. Include production (`https://tymhomes.com/layout-beta/` or the live host), the Pages preview URL, and `http://localhost:8788/layout-beta/` if you use Wrangler locally.
+2. Authentication, URL configuration. Add every origin the tool is opened from, with path `/layout-beta/`. Include production (`https://tymhomes.com/layout-beta/` and `https://www.tymhomes.com/layout-beta/`), the Pages preview URL, and `http://localhost:8788/layout-beta/` if you use Wrangler locally. Magic-link redirects after checkout use the same `/layout-beta/` path, with `project_id` on the query.
 3. Open the SQL editor and run, in order: `supabase/migrations/20261125120000_layout_projects.sql`, `20261125130000_layout_projects_function_search_path.sql`, `20261126160000_plan_pdf_storage_policies.sql`, and `20261126180000_plan_pdf_upsert_rls.sql`. The last one is what lets a second save replace the floor plan without a row-level security error.
 4. Copy the project URL, anon key, and service role key into the Pages variables above.
 
 The migration also creates `pending_checkouts` for an in-flight Stripe session. That is not a project. A second click while one is open returns the same Checkout URL. The project row is inserted only when the payment is paid, together with the entitlement.
+
+Run `supabase/migrations/20261220200000_checkout_first_pending.sql` before deploying checkout-first. It lets `pending_checkouts.owner` stay empty until Stripe reports the payment, then the webhook or confirm path looks up or creates the buyer from the Checkout email.
 
 The migration creates:
 
@@ -67,10 +69,10 @@ Checkout uses `price_data`, so you do not create a Price in the Dashboard. Chang
 
 Flow:
 
-1. Sign in with an email link, then `POST /api/checkout`. No project row is written yet. If this user already has an open Checkout for the same purpose, that URL is returned instead of a second charge.
-2. `checkout.session.completed` with `payment_status = paid` creates the project (room names and good or better only, when the quote sent them) and one `single_use` entitlement, with `edit_until` set to now + 30 days.
-3. The return URL calls `POST /api/checkout/confirm`, which reads the Checkout Session from Stripe and applies the same grant if the webhook has not landed yet. A second call with the same session does not extend the window again.
-4. The browser opens that project. Uploads are allowed only while `edit_until` is still ahead.
+1. `POST /api/checkout` starts Stripe Checkout. A signed-in buyer is linked to that account. An unsigned buyer does not sign in first. Stripe collects the email. No project row is written yet. If this buyer already has an open Checkout for the same purpose, that URL is returned instead of a second charge.
+2. `checkout.session.completed` with `payment_status = paid` looks up or creates the Supabase user from the Checkout email, creates the project (room names and good or better only, when the quote sent them), writes one `single_use` entitlement, sets `edit_until` to now + 30 days, and emails a sign-in link.
+3. The return URL calls `POST /api/checkout/confirm`, which reads the Checkout Session from Stripe and applies the same grant if the webhook has not landed yet. Confirm does not require a signed-in session. A second call with the same session does not extend the window again or send a second first-time email. `POST /api/checkout/resend` can send another sign-in link.
+4. A signed-in buyer whose account matches the payment opens the project. Everyone else sees the payment confirmation and uses the emailed link. Uploads are allowed only while `edit_until` is still ahead.
 
 While a window is already open, Checkout is not started again. Paying after it expires sets a new `edit_until` of now + 30 days (the later of the old timestamp and the new one, so a replay cannot shorten it).
 
@@ -91,7 +93,8 @@ node --test functions/_lib/billing.test.mjs
 - With no purchase, the page is a purchase screen: one project, every floor, 30 days of editing, kept to view, pay again to edit, and the price from `YT_SINGLE_USE_PRICE_CENTS`.
 - **Have an access code?** checks `YT_TEST_ACCESS_CODE` on the server. A match opens a new 30-day project the same way a payment does, with entitlement `source` `test_code`. Tries are limited. If Supabase is not configured, the same code opens **Test mode** in this browser instead (localStorage and IndexedDB), still for 30 days. The code is not stored in the browser.
 - On a Cloudflare Pages preview only, `/layout-beta/?preview_unlock=1` asks the server to open that same Test mode. The server allows it only when `CF_PAGES` is set, `CF_PAGES_BRANCH` is not `main`, and the host is a `*.tym-website.pages.dev` preview. Production hosts ignore it and keep the purchase screen.
-- Sign in emails a link. No password. After the link, Checkout starts when they came from `/layout/buy` or `?buy=1`.
+- **Start My Layout** opens Stripe Checkout. Sign-in is not required first. After payment, the buyer gets an email link and can resend it from the confirmation screen. Existing accounts can still sign in from that screen.
+- Checkout success, cancel, and sign-in redirects stay on the same host the buyer used, including `tymhomes.com` and `www.tymhomes.com`. `/layout/` and `/layout/buy` still land on `/layout-beta/`.
 - An open edit window goes straight into the tool. An expired project opens view only, with **Unlock editing**.
 - The priced quote download is available during the open window.
 - The old preview password no longer blocks the page. Payment is the gate.

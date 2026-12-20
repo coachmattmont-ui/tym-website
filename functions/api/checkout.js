@@ -3,6 +3,7 @@ import { cleanProjectName, editWindowOpen, isUuid, paymentsConfigured, resolvePr
 import { cleanSeed } from '../_lib/grant.js';
 import { applyCheckoutSessionAndNotify } from '../_lib/sale.js';
 import { cleanHpVariant } from '../_lib/events.js';
+import { checkoutOriginFromRequest } from '../_lib/origin.js';
 import { createCheckoutSession, retrieveCheckoutSession } from '../_lib/stripe.js';
 import { dbFromEnv, getUser } from '../_lib/supabase.js';
 
@@ -17,10 +18,23 @@ async function reuseOrExpire(db, env, open, fetchImpl) {
   if (session && session.payment_status === 'paid') {
     const applied = await applyCheckoutSessionAndNotify(session, db, env, fetchImpl);
     await db.markCheckout(open.id, 'complete');
-    if (applied.ok) return { alreadyOpen: true, projectId: applied.projectId, editUntil: applied.editUntil };
+    if (applied.ok) {
+      return {
+        alreadyOpen: true,
+        projectId: applied.projectId,
+        editUntil: applied.editUntil,
+        needsSignIn: !!applied.guest,
+        emailHint: applied.email || '',
+        signinSent: !!applied.signinSent
+      };
+    }
   }
   await db.markCheckout(open.id, 'expired');
   return null;
+}
+
+function guestKeyFrom(body) {
+  return isUuid(body && body.guestKey) ? body.guestKey : crypto.randomUUID();
 }
 
 export async function handleCheckout(request, env, fetchImpl = fetch) {
@@ -29,8 +43,10 @@ export async function handleCheckout(request, env, fetchImpl = fetch) {
   }
   const price = resolvePriceCents(env.YT_SINGLE_USE_PRICE_CENTS);
   if (price.error) return json(500, { error: 'price_config', message: price.error });
+  const origin = checkoutOriginFromRequest(request);
+  if (!origin) return json(400, { error: 'origin', message: 'Checkout cannot start from this site address.' });
+
   const user = await getUser(env, request, fetchImpl);
-  if (!user) return json(401, { error: 'unauthorized', message: 'Sign in, then try the payment again.' });
 
   let body = {};
   try { body = await request.json(); } catch (e) { body = {}; }
@@ -41,7 +57,7 @@ export async function handleCheckout(request, env, fetchImpl = fetch) {
   let existing = null;
   if (requestedId) {
     existing = await db.getProject(requestedId);
-    if (existing && existing.owner !== user.id) {
+    if (existing && (!user || existing.owner !== user.id)) {
       return json(403, { error: 'forbidden', message: 'That project belongs to another account.' });
     }
     if (existing && editWindowOpen(existing.edit_until)) {
@@ -49,45 +65,70 @@ export async function handleCheckout(request, env, fetchImpl = fetch) {
     }
   }
 
+  const guestKey = user ? null : guestKeyFrom(body);
   const purposeId = existing ? requestedId : null;
-  const open = await db.findOpenCheckout(user.id, purposeId);
+  const open = user
+    ? await db.findOpenCheckout(user.id, purposeId)
+    : await db.findOpenGuestCheckout(guestKey);
   const reused = await reuseOrExpire(db, env, open, fetchImpl);
   if (reused && reused.pending) {
     return json(409, { error: 'checkout_in_progress', message: 'A payment is already starting. Try again in a moment.' });
   }
   if (reused && reused.url) {
-    return json(200, { url: reused.url, projectId: reused.projectId, reused: true, priceCents: price.cents });
+    return json(200, {
+      url: reused.url,
+      projectId: reused.projectId,
+      reused: true,
+      priceCents: price.cents,
+      guestKey: guestKey || undefined
+    });
   }
   if (reused && reused.alreadyOpen) {
-    return json(200, { alreadyOpen: true, projectId: reused.projectId, editUntil: reused.editUntil, priceCents: price.cents });
+    return json(200, {
+      alreadyOpen: true,
+      projectId: reused.projectId,
+      editUntil: reused.editUntil,
+      priceCents: price.cents,
+      needsSignIn: !!reused.needsSignIn,
+      signinSent: !!reused.signinSent
+    });
   }
 
   const reservedId = existing ? requestedId : (requestedId || crypto.randomUUID());
   const inserted = await db.insertPending({
-    owner: user.id,
+    owner: user ? user.id : null,
+    guest_key: guestKey,
     project_id: purposeId,
     reserved_project_id: reservedId,
     status: 'open',
-    seed
+    seed,
+    return_origin: origin
   });
   if (inserted.error) return json(502, { error: 'checkout_create', message: inserted.error });
   if (inserted.conflict) {
-    const winner = await db.findOpenCheckout(user.id, purposeId);
+    const winner = user
+      ? await db.findOpenCheckout(user.id, purposeId)
+      : await db.findOpenGuestCheckout(guestKey);
     if (winner && winner.checkout_url) {
-      return json(200, { url: winner.checkout_url, projectId: winner.reserved_project_id, reused: true, priceCents: price.cents });
+      return json(200, {
+        url: winner.checkout_url,
+        projectId: winner.reserved_project_id,
+        reused: true,
+        priceCents: price.cents,
+        guestKey: guestKey || undefined
+      });
     }
     return json(409, { error: 'checkout_in_progress', message: 'A payment is already starting. Try again in a moment.' });
   }
 
-  const origin = new URL(request.url).origin;
   const session = await createCheckoutSession({
     env,
     fetchImpl,
     origin,
     priceCents: price.cents,
     projectId: reservedId,
-    userId: user.id,
-    email: user.email,
+    userId: user ? user.id : '',
+    email: user ? user.email : '',
     name,
     seed,
     hpVariant: cleanHpVariant(body.hpVariant),
@@ -98,7 +139,12 @@ export async function handleCheckout(request, env, fetchImpl = fetch) {
     return json(502, { error: 'stripe', message: session.error || 'Stripe could not start checkout.' });
   }
   await db.attachSession(inserted.row.id, session.id, session.url);
-  return json(200, { url: session.url, projectId: reservedId, priceCents: price.cents });
+  return json(200, {
+    url: session.url,
+    projectId: reservedId,
+    priceCents: price.cents,
+    guestKey: guestKey || undefined
+  });
 }
 
 export function onRequestPost(context) {
