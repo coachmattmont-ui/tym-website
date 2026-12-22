@@ -253,7 +253,7 @@ test('a new-subscriber event is ignored', async () => {
   assert.equal(calls.length, 0);
 });
 
-test('missing Slack webhook returns 200 and warns, without throwing', async () => {
+test('missing Quo and Slack destinations return 200 and warn, without throwing', async () => {
   const warns = [];
   const orig = console.warn;
   console.warn = (msg) => warns.push(String(msg));
@@ -266,9 +266,9 @@ test('missing Slack webhook returns 200 and warns, without throwing', async () =
     assert.equal(res.status, 200);
     const body = await res.json();
     assert.equal(body.posted, 0);
-    assert.equal(body.reason, 'slack_not_configured');
+    assert.equal(body.reason, 'destination_not_configured');
     assert.equal(calls.length, 0);
-    assert.match(warns.join('\n'), /SLACK_LEADS_WEBHOOK_URL is not set/);
+    assert.match(warns.join('\n'), /No Quo or Slack destination configured/);
     assert.equal(warns.join('\n').includes(TOKEN), false);
 
     warns.length = 0;
@@ -279,7 +279,7 @@ test('missing Slack webhook returns 200 and warns, without throwing', async () =
     );
     assert.equal(insecure.status, 200);
     assert.equal(calls.length, 0);
-    assert.match(warns.join('\n'), /SLACK_LEADS_WEBHOOK_URL is not set/);
+    assert.match(warns.join('\n'), /No Quo or Slack destination configured/);
     assert.equal(warns.join('\n').includes('secret-path'), false);
   } finally {
     console.warn = orig;
@@ -363,7 +363,7 @@ test('form ids match the pages that post to Kit', () => {
   assert.match(theater, /KIT_FORM_QUALIFIED = '9802203'/);
   assert.match(theater, /KIT_FORM_WARMUP\s+= '9802227'/);
   assert.match(quote, /KIT_FORM_ID = '10094626'/);
-  assert.match(guides, /KIT_FORM_ID = '9445280'/);
+  assert.match(guides, /KIT_FORM_ID = '10294616'/);
   assert.match(bundle, /app\.kit\.com\/forms\/9445280\/subscriptions/);
   assert.match(order, /KIT_FORM_ORDER = '9860945'/);
   assert.match(notAFit, /KIT_FORM_WARMUP = '9802227'/);
@@ -372,6 +372,104 @@ test('form ids match the pages that post to Kit', () => {
   assert.equal(KIT_FORM_IDS['10094626'].kind, 'estimate');
   assert.equal(KIT_FORM_IDS['10094626'].header, 'New Quote Tool lead');
   assert.equal(KIT_FORM_IDS['9445280'].kind, 'download');
+  assert.equal(KIT_FORM_IDS['10294616'].kind, 'download');
   assert.equal(KIT_FORM_IDS['9860945'].kind, 'package');
   assert.equal(KIT_FORM_IDS['9802227'].kind, 'theater');
+});
+
+const QUO = 'https://quo.example/automations/webhook/followup';
+function captureAll() {
+  const calls = [];
+  const fetchImpl = async (url, options = {}) => {
+    calls.push({ url: String(url), body: options.body, headers: options.headers || {} });
+    if (String(url).startsWith('https://api.kit.com/')) return new Response(JSON.stringify({ subscriber: null }), { status: 404 });
+    return new Response('ok', { status: 200 });
+  };
+  return { calls, fetchImpl };
+}
+
+test('Quo settings send follow-up leads to the Quo webhook with a Bearer key', async () => {
+  const { calls, fetchImpl } = captureAll();
+  const res = await handleKitLead(
+    request('POST', TOKEN, payload({ budget: '10-25k' }), '9802203'),
+    env({ QUO_FOLLOWUP_WEBHOOK_URL: QUO, QUO_FOLLOWUP_WEBHOOK_SECRET: 'quo-key' }),
+    fetchImpl
+  );
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).posted, 1);
+  const posts = calls.filter(c => !c.url.startsWith('https://api.kit.com/'));
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].url, QUO);
+  assert.equal(posts[0].headers.authorization, 'Bearer quo-key');
+  const body = JSON.parse(posts[0].body);
+  assert.equal(body.type, 'follow_up_lead');
+  assert.equal(body.email, 'ada@example.com');
+  assert.equal(body.name, 'Ada Lovelace');
+  assert.equal(body.text.includes('*'), false);
+  assert.match(body.text, /New theater lead/);
+  assert.equal(calls.some(c => c.url === SLACK), false);
+});
+
+test('without Quo settings the lead still goes to Slack', async () => {
+  const { calls, fetchImpl } = captureAll();
+  const res = await handleKitLead(request('POST', TOKEN, payload(), '9802227'), env(), fetchImpl);
+  assert.equal((await res.json()).posted, 1);
+  const posts = calls.filter(c => !c.url.startsWith('https://api.kit.com/'));
+  assert.equal(posts[0].url, SLACK);
+  assert.equal(posts[0].headers.authorization, undefined);
+});
+
+test('Quo URL without its secret falls back to Slack', async () => {
+  const { calls, fetchImpl } = captureAll();
+  const res = await handleKitLead(
+    request('POST', TOKEN, payload(), '9802203'),
+    env({ QUO_FOLLOWUP_WEBHOOK_URL: QUO }),
+    fetchImpl
+  );
+  assert.equal((await res.json()).posted, 1);
+  const posts = calls.filter(c => !c.url.startsWith('https://api.kit.com/'));
+  assert.equal(posts[0].url, SLACK);
+  assert.equal(posts[0].headers.authorization, undefined);
+});
+
+test('Quo follow-up webhook works without a Slack URL', async () => {
+  const { calls, fetchImpl } = captureAll();
+  const res = await handleKitLead(
+    request('POST', TOKEN, payload(), '9802203'),
+    { KIT_WEBHOOK_TOKEN: TOKEN, KIT_API_KEY: 'kit_key', QUO_FOLLOWUP_WEBHOOK_URL: QUO, QUO_FOLLOWUP_WEBHOOK_SECRET: 'quo-key' },
+    fetchImpl
+  );
+  assert.equal((await res.json()).posted, 1);
+  const posts = calls.filter(c => !c.url.startsWith('https://api.kit.com/'));
+  assert.equal(posts[0].url, QUO);
+  assert.equal(posts[0].headers.authorization, 'Bearer quo-key');
+});
+
+test('free download signups (9445280 and 10294616) never send an alert', async () => {
+  for (const form of ['9445280', '10294616']) {
+    for (const extra of [{}, { QUO_FOLLOWUP_WEBHOOK_URL: QUO, QUO_FOLLOWUP_WEBHOOK_SECRET: 'quo-key' }]) {
+      const { calls, fetchImpl } = captureAll();
+      const res = await handleKitLead(
+        request('POST', TOKEN, payload(), form),
+        env(extra),
+        fetchImpl
+      );
+      assert.equal(res.status, 200, form);
+      assert.equal((await res.json()).posted, 0, form);
+      assert.equal(calls.filter(c => !c.url.startsWith('https://api.kit.com/')).length, 0, form);
+    }
+  }
+});
+
+test('Quote Tool and package order leads are sent', async () => {
+  for (const form of ['10094626', '9860945']) {
+    const { calls, fetchImpl } = captureAll();
+    const res = await handleKitLead(
+      request('POST', TOKEN, payload(), form),
+      env({ QUO_FOLLOWUP_WEBHOOK_URL: QUO, QUO_FOLLOWUP_WEBHOOK_SECRET: 'quo-key' }),
+      fetchImpl
+    );
+    assert.equal((await res.json()).posted, 1, form);
+    assert.equal(calls.filter(c => c.url === QUO).length, 1, form);
+  }
 });
