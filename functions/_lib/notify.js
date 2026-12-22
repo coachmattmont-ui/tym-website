@@ -70,14 +70,58 @@ async function timedFetch(fetchImpl, url, init) {
   }
 }
 
+function httpsEnv(env, name) {
+  return httpsUrl(env && env[name]);
+}
+
+// Quo SMS webhook (Grok Bot "Sales & Layout Tool" routine) when both settings
+// exist; otherwise the legacy Slack incoming webhook (YT_SALES_WEBHOOK_URL).
+export function saleDestination(env) {
+  const url = httpsEnv(env, 'QUO_SALES_WEBHOOK_URL');
+  const secret = String((env && env.QUO_SALES_WEBHOOK_SECRET) || '').trim();
+  if (url && secret) return { kind: 'quo', url, secret };
+  const slack = httpsEnv(env, 'YT_SALES_WEBHOOK_URL');
+  return slack ? { kind: 'slack', url: slack } : null;
+}
+
+function plainText(value) {
+  return String(value || '').replace(/\*/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+}
+
+export function salePayload(sale) {
+  const text = plainText(saleMessage(sale));
+  return {
+    type: 'sale',
+    source: 'layout_tool_stripe',
+    business: 'Tym',
+    product: SALE_PRODUCT,
+    name: sale.name,
+    email: sale.email || '',
+    phone: sale.phone ? formatPhone(sale.phone) : '',
+    amount: formatMoney(sale.amountCents, sale.currency),
+    amount_cents: Number.isInteger(sale.amountCents) ? sale.amountCents : 0,
+    currency: String(sale.currency || 'usd').toLowerCase(),
+    project_id: sale.projectId || '',
+    text
+  };
+}
+
 export async function postSaleToSlack(env, sale, fetchImpl = fetch) {
   try {
-    const url = httpsUrl(env && env.YT_SALES_WEBHOOK_URL);
-    if (!url) return false;
-    const res = await timedFetch(fetchImpl, url, {
+    const dest = saleDestination(env);
+    if (!dest) return false;
+    const headers = { 'content-type': 'application/json' };
+    let body;
+    if (dest.kind === 'quo') {
+      headers.authorization = 'Bearer ' + dest.secret;
+      body = salePayload(sale);
+    } else {
+      body = { text: saleMessage(sale) };
+    }
+    const res = await timedFetch(fetchImpl, dest.url, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ text: saleMessage(sale) })
+      headers,
+      body: JSON.stringify(body)
     });
     return !!(res && res.ok);
   } catch (e) {

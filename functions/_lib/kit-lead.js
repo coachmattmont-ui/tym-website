@@ -62,9 +62,9 @@ const ESTIMATE = {
   header: 'New Quote Tool lead'
 };
 const DOWNLOAD = {
-  formId: '9445280',
+  formId: '10294616',
   kind: 'download',
-  label: 'Free guides and wiring bundle',
+  label: 'Free guides',
   page: 'https://tymhomes.com/guides/',
   header: 'New free download'
 };
@@ -95,7 +95,8 @@ export const KIT_FORM_IDS = {
   '9802203': THEATER_QUOTE,
   '9802227': THEATER_WARMUP,
   '10094626': ESTIMATE,
-  '9445280': DOWNLOAD,
+  '9445280': BUNDLE,
+  '10294616': DOWNLOAD,
   '9860945': PACKAGE
 };
 
@@ -113,11 +114,12 @@ const FORM_ALIASES = {
   'quote-tool': { ids: ['10094626'], profile: ESTIMATE },
   yourtech: { ids: ['10094626'], profile: ESTIMATE },
   '10094626': { ids: ['10094626'], profile: ESTIMATE },
-  guides: { ids: ['9445280'], profile: DOWNLOAD },
-  'free-guides': { ids: ['9445280'], profile: DOWNLOAD },
+  guides: { ids: ['10294616'], profile: DOWNLOAD },
+  'free-guides': { ids: ['10294616'], profile: DOWNLOAD },
+  '10294616': { ids: ['10294616'], profile: DOWNLOAD },
   bundle: { ids: ['9445280'], profile: BUNDLE },
   'free-bundle': { ids: ['9445280'], profile: BUNDLE },
-  '9445280': { ids: ['9445280'], profile: DOWNLOAD },
+  '9445280': { ids: ['9445280'], profile: BUNDLE },
   package: { ids: ['9860945'], profile: PACKAGE },
   aetherion: { ids: ['9860945'], profile: PACKAGE },
   'aetherion-max': { ids: ['9860945'], profile: PACKAGE },
@@ -411,6 +413,64 @@ async function lookupSubscriber(env, id, fetchImpl) {
   }
 }
 
+// Free download signups (guides, prewire checklist, wiring bundle) are not
+// follow-up leads, so they never send an alert. Matt, Dec 21, 2026.
+export const SKIP_ALERT_FORM_IDS = new Set(['9445280', '10294616']);
+
+// Quo SMS webhook (Grok Bot "Follow-up Leads" routine) when both settings
+// exist; otherwise the legacy Slack incoming webhook (SLACK_LEADS_WEBHOOK_URL).
+export function leadDestination(env) {
+  const url = httpsUrl(env && env.QUO_FOLLOWUP_WEBHOOK_URL);
+  const secret = String((env && env.QUO_FOLLOWUP_WEBHOOK_SECRET) || '').trim();
+  if (url && secret) return { kind: 'quo', url, secret };
+  const slack = httpsUrl(env && env.SLACK_LEADS_WEBHOOK_URL);
+  return slack ? { kind: 'slack', url: slack } : null;
+}
+
+function plainFromSlack(text) {
+  return String(text || '')
+    .replace(/<([^|>]+)\|[^>]+>/g, '$1')
+    .replace(/\*/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+}
+
+export function leadPayload(formatted) {
+  const lead = formatted.lead || {};
+  return {
+    type: 'follow_up_lead',
+    source: 'tym_kit_form',
+    business: 'Tym',
+    form_id: (formatted.profile && formatted.profile.formId) || '',
+    form: (formatted.profile && formatted.profile.label) || '',
+    kind: lead.kind || '',
+    name: lead.name || '',
+    email: lead.email || '',
+    phone: lead.phone || '',
+    details: (lead.details || []).filter(Boolean),
+    page: lead.page || '',
+    kit_url: lead.kitUrl || '',
+    text: plainFromSlack(formatted.text)
+  };
+}
+
+async function postLead(dest, formatted, fetchImpl) {
+  if (dest.kind === 'quo') {
+    try {
+      const res = await timedFetch(fetchImpl, dest.url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + dest.secret },
+        body: JSON.stringify(leadPayload(formatted))
+      });
+      if (res && res.ok) return true;
+    } catch (e) {
+      // Reported by the caller so Kit can retry.
+    }
+    console.warn('Kit lead Quo post failed');
+    return false;
+  }
+  return postToSlack(dest.url, formatted.text, fetchImpl);
+}
+
 async function postToSlack(url, text, fetchImpl) {
   try {
     const res = await timedFetch(fetchImpl, url, {
@@ -466,10 +526,10 @@ export async function handleKitLead(request, env, fetchImpl = fetch) {
   let body;
   try { body = raw ? JSON.parse(raw) : {}; } catch (e) { return json(400, { error: 'invalid_json' }); }
 
-  const slackUrl = httpsUrl(env && env.SLACK_LEADS_WEBHOOK_URL);
-  if (!slackUrl) {
-    console.warn('SLACK_LEADS_WEBHOOK_URL is not set; Kit lead was not posted');
-    return json(200, { ok: true, posted: 0, reason: 'slack_not_configured' });
+  const dest = leadDestination(env);
+  if (!dest) {
+    console.warn('No Quo or Slack destination configured; Kit lead was not posted');
+    return json(200, { ok: true, posted: 0, reason: 'destination_not_configured' });
   }
 
   let formParam = '';
@@ -497,12 +557,15 @@ export async function handleKitLead(request, env, fetchImpl = fetch) {
     }
     const formatted = formatKitLead({ form: formParam, eventFormId: event.formId, subscriber });
     if (!formatted || !formatted.lead.email) continue;
+    if (formatted.profile && (formatted.profile.kind === 'download' || SKIP_ALERT_FORM_IDS.has(formatted.profile.formId))) {
+      continue;
+    }
     const key = await dedupeKey(formatted.profile, subscriber, event.id);
     if (await alreadyPosted(kv, key)) {
       duplicates += 1;
       continue;
     }
-    const ok = await postToSlack(slackUrl, formatted.text, fetchImpl);
+    const ok = await postLead(dest, formatted, fetchImpl);
     if (!ok) {
       failed = true;
       continue;
