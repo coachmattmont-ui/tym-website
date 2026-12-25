@@ -175,6 +175,9 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /href="\/about\/"/);
     assert.match(html, /href="\/theater\/"/);
     assert.match(html, /href="\/smart-home\/"/);
+    assert.match(html, /href="\/design-service\/">Work With Us</);
+    assert.equal(html.includes('Design Help'), false);
+    assert.equal(html.includes('/design-service/#pricing'), false);
     assert.match(html, /\/assets\/home-apple\.css\?v=/);
     assert.equal(html.includes('/assets/home.css'), false);
     assert.equal(html.includes('/assets/site.css'), false);
@@ -209,6 +212,9 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /522485526738484/);
     assert.match(html, /phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr/);
     assert.match(html, /\/assets\/hp\.js\?v=/);
+    assert.match(html, /href="\/design-service\/">Work With Us</);
+    assert.equal(html.includes('Design Help'), false);
+    assert.equal(html.includes('/design-service/#pricing'), false);
   }
   assert.match(theater, /<title>Home Theater Design and Packages \| SmartHome Brothers by TYM<\/title>/);
   assert.match(theater, /rel="canonical" href="\/theater\/"/);
@@ -218,6 +224,34 @@ test('both homepage files keep the approved homepage', () => {
   assert.match(smartHome, /rel="canonical" href="\/smart-home\/"/);
   assert.match(smartHome, /images\/bocaraton\.webp/);
   assert.equal(/Josh\.ai[^<]{0,40}\$/.test(smartHome), false);
+  const workWithUs = fs.readFileSync(new URL('../../design-service/index.html', import.meta.url), 'utf8');
+  assert.match(workWithUs, /<title>Design Help: Smart Home Design Service and Consulting Prices \| SmartHome Brothers by TYM<\/title>/);
+  assert.match(workWithUs, /rel="canonical" href="\/design-service\/"/);
+  assert.match(workWithUs, /\/assets\/home-apple\.css\?v=/);
+  assert.match(workWithUs, /\/assets\/service-apple\.css\?v=/);
+  assert.equal(workWithUs.includes('/assets/home.css'), false);
+  assert.equal(workWithUs.includes('/assets/site.css'), false);
+  assert.equal(workWithUs.includes('/assets/redesign.css'), false);
+  assert.equal(workWithUs.includes('noindex'), false);
+  assert.equal(/\bCAD\b/.test(workWithUs), false);
+  assert.equal(/Josh\.ai[^<]{0,40}\$/.test(workWithUs), false);
+  assert.match(workWithUs, /images\/bocaraton\.webp/);
+  assert.match(workWithUs, /Work with us on/);
+  assert.match(workWithUs, /Private Consulting/);
+  assert.match(workWithUs, /\$10,000/);
+  assert.match(workWithUs, /href="\/design-service\/" aria-current="page">Work With Us</);
+  assert.match(workWithUs, /href="\/design-service\/">Work With Us</);
+  const calendly = [...workWithUs.matchAll(/href="(https:\/\/calendly\.com\/[^"]+)"([^>]*)>/g)];
+  assert.equal(calendly.length, 4);
+  for (const match of calendly) {
+    assert.equal(match[1], 'https://calendly.com/smartdesigns/design-service-call');
+    assert.match(match[2], /target="_blank"/);
+    assert.match(match[2], /rel="noopener"/);
+  }
+  assert.match(workWithUs, /G-C44FWQVXVS/);
+  assert.match(workWithUs, /522485526738484/);
+  assert.match(workWithUs, /phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr/);
+  assert.match(workWithUs, /\/assets\/hp\.js\?v=/);
 });
 
 test('old instant-quote URLs redirect permanently to /quote-tool/ without a destination query', () => {
