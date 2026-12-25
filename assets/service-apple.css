@@ -1,4 +1,4 @@
-/* Apple-style Theater and Smart Home pages. Load after home-apple.css. */
+/* Apple-style Theater, Smart Home, and Work With Us pages. Load after home-apple.css. */
 
 /* Active nav item */
 .nav-menu a[aria-current="page"]{color:#fff;font-weight:500}
@@ -159,4 +159,76 @@ br.d-only{display:inline}
     transform:scale(1.18);
     transform-origin:50% 48%;
   }
+}
+
+/* ---------- Work With Us (/design-service/) ---------- */
+.hero-work .hero-photo{object-position:50% 50%}
+.hero-work .hero-shade{background:
+  radial-gradient(ellipse 62% 58% at 50% 50%,rgba(6,9,14,.56) 0%,rgba(6,9,14,.38) 55%,rgba(6,9,14,.20) 100%),
+  linear-gradient(180deg,rgba(6,9,14,.50) 0%,rgba(6,9,14,.10) 30%,rgba(6,9,14,.12) 70%,rgba(6,9,14,.44) 100%)}
+.hero-work .hero-eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:14px;color:rgba(255,255,255,.82)}
+.hero-work .sub{max-width:34em}
+.hero .micro a{color:rgba(255,255,255,.92);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
+.hero .micro a:hover{text-decoration-color:#fff}
+
+.flagship{background:#fff;padding:112px 0 120px}
+.flag-card{
+  background:#F5F5F7;border-radius:24px;padding:80px 72px 76px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;
+}
+.flag-card .eyebrow{margin-bottom:16px}
+.flag-h{font-size:clamp(36px,4vw,56px);font-weight:600;line-height:1.08;letter-spacing:-0.03em;color:#1D1D1F}
+.flag-sub{margin-top:18px;font-size:24px;line-height:1.35;letter-spacing:-0.015em;color:#1D1D1F;font-weight:500}
+.flag-body{margin-top:22px;font-size:19px;line-height:1.55;letter-spacing:-0.012em;color:#6E6E73;max-width:38em}
+.flag-points{display:grid;grid-template-columns:max-content;justify-content:center;gap:12px;margin-top:36px;text-align:left}
+.flag-points li{display:inline-flex;align-items:center;gap:8px;font-size:16px;line-height:1.4;color:#1D1D1F;letter-spacing:-0.01em}
+.flag-points svg{width:18px;height:18px;flex:none;color:#1D1D1F}
+.flag-acts{margin-top:40px;justify-content:center}
+
+.ways{background:#F5F5F7;padding:112px 0 120px}
+.ways-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.way-card{
+  background:#fff;border-radius:24px;padding:52px 48px 48px;
+  display:flex;flex-direction:column;align-items:flex-start;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06);
+  outline:1px solid rgba(0,0,0,.05);outline-offset:-1px;
+}
+.way-card .eyebrow{margin-bottom:12px}
+.way-card h3{font-size:clamp(26px,2.4vw,32px);font-weight:600;line-height:1.15;letter-spacing:-0.025em;color:#1D1D1F}
+.way-body{margin-top:16px;font-size:19px;line-height:1.5;letter-spacing:-0.012em;color:#6E6E73}
+.way-body strong{font-weight:600;color:#1D1D1F}
+.way-card .text-link{margin-top:auto;padding-top:28px}
+
+.next.smaller{padding:104px 0 112px}
+.small-sub{margin:-4px auto 0;font-size:21px;line-height:1.4;letter-spacing:-0.012em;color:#6E6E73;max-width:34em}
+.small-links{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px}
+
+@media (max-width:833px){
+  .ways-grid{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:759px){
+  .hero-work .hero-photo{object-position:56% 50%}
+  .hero-work .hero-shade{background:
+    linear-gradient(180deg,rgba(6,9,14,.50) 0%,rgba(6,9,14,.40) 30%,rgba(6,9,14,.62) 60%,rgba(6,9,14,.86) 100%)}
+  .hero-work .hero-eyebrow{font-size:12px;letter-spacing:.08em}
+  .hero-work h1{font-size:34px}
+  .flagship{padding:64px 0 68px}
+  .flag-card{padding:44px 24px 44px;border-radius:24px}
+  .flag-sub{font-size:19px;margin-top:14px}
+  .flag-body{font-size:17px;margin-top:18px}
+  .flag-points{grid-template-columns:1fr;justify-content:start;gap:12px;margin-top:28px;text-align:left}
+  .flag-points li{align-items:flex-start}
+  .flag-points svg{margin-top:2px}
+  .flag-points li{font-size:15px}
+  .flag-acts{margin-top:32px;flex-direction:column;gap:18px}
+  .ways{padding:64px 0 68px}
+  .way-card{padding:36px 28px 36px}
+  .way-body{font-size:17px}
+  .next.smaller{padding:64px 0 68px}
+  .small-sub{font-size:19px}
+  .small-links{flex-direction:column;align-items:center;gap:14px}
+}
+
+@media (max-width:759px){
+  .flag-dash{display:none}
 }
