@@ -176,6 +176,10 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /href="\/theater\/"/);
     assert.match(html, /href="\/smart-home\/"/);
     assert.match(html, /href="\/design-service\/">Work With Us</);
+    assert.match(html, /href="\/learn\/">Learn</);
+    assert.match(html, /href="\/club\/">Club</);
+    assert.match(html, /href="\/club\/">Club<\/a><\/li>/);
+    assert.equal(html.includes('href="/club/">Community'), false);
     assert.equal(html.includes('Design Help'), false);
     assert.equal(html.includes('/design-service/#pricing'), false);
     assert.match(html, /\/assets\/home-apple\.css\?v=/);
@@ -213,6 +217,8 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr/);
     assert.match(html, /\/assets\/hp\.js\?v=/);
     assert.match(html, /href="\/design-service\/">Work With Us</);
+    assert.match(html, /href="\/club\/">Club</);
+    assert.equal(html.includes('href="/club/">Community'), false);
     assert.equal(html.includes('Design Help'), false);
     assert.equal(html.includes('/design-service/#pricing'), false);
   }
@@ -253,6 +259,39 @@ test('both homepage files keep the approved homepage', () => {
   assert.match(workWithUs, /522485526738484/);
   assert.match(workWithUs, /phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr/);
   assert.match(workWithUs, /\/assets\/hp\.js\?v=/);
+  const club = fs.readFileSync(new URL('../../club/index.html', import.meta.url), 'utf8');
+  assert.match(club, /<title>Smart Home Club: Join Free on Skool \| SmartHome Brothers by TYM<\/title>/);
+  assert.match(club, /Join the Smart Home Club for free\. Weekly live Q&amp;A, regular tech updates from Greg and Matt, and other homeowners to talk projects with\./);
+  assert.match(club, /rel="canonical" href="https:\/\/tymhomes.com\/club\/"/);
+  assert.match(club, /rel="icon" href="\/favicon\.ico"/);
+  assert.match(club, /property="og:url" content="https:\/\/tymhomes.com\/club\/"/);
+  assert.match(club, /name="twitter:card" content="summary_large_image"/);
+  assert.match(club, /\/assets\/home-apple\.css\?v=/);
+  assert.match(club, /\/assets\/club-apple\.css\?v=/);
+  assert.equal(club.includes('/assets/home.css'), false);
+  assert.equal(club.includes('/assets/site.css'), false);
+  assert.equal(club.includes('/assets/redesign.css'), false);
+  assert.match(club, /href="\/club\/" aria-current="page">Club</);
+  assert.match(club, /Join the Smart Home Club for free\./);
+  assert.match(club, /https:\/\/www\.skool\.com\/smarthomeclub\/about/);
+  assert.match(club, /images\/MattandGreg\.webp/);
+  assert.match(club, /Weekly live Q&amp;A/);
+  assert.match(club, /https:\/\/www\.tiktok\.com\/@smarthomebrothers/);
+  assert.match(club, /@smarthomebrothers/);
+  assert.equal(club.includes('@smarthomebrotherss'), false);
+  assert.equal(club.includes('tiktok.com/@smarthomebrotherss'), false);
+  assert.match(club, /G-C44FWQVXVS/);
+  assert.match(club, /522485526738484/);
+  assert.match(club, /phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr/);
+  assert.equal(/\bCAD\b/.test(club), false);
+  assert.equal(/15\+ years/i.test(club), false);
+  assert.equal(/3 brothers/i.test(club), false);
+  const navCss = fs.readFileSync(new URL('../../assets/home-apple.css', import.meta.url), 'utf8');
+  const chromeCss = fs.readFileSync(new URL('../../assets/chrome-apple.css', import.meta.url), 'utf8');
+  assert.match(navCss, /\.nav-menu\{[^}]*gap:32px[^}]*white-space:nowrap/);
+  assert.match(chromeCss, /header\.nav \.nav-menu\{[^}]*gap:32px[^}]*white-space:nowrap/);
+  const layoutBeta = fs.readFileSync(new URL('../../layout-beta/index.html', import.meta.url), 'utf8');
+  assert.equal(layoutBeta.includes('href="/club/">Club'), false);
 });
 
 test('old instant-quote URLs redirect permanently to /quote-tool/ without a destination query', () => {

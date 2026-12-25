@@ -3,23 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Home Club: Free Planning Community | Tym</title>
-<meta name="description" content="A free online community on Skool for homeowners planning music, TV, theater, lighting, and Wi-Fi. Ask questions, share plans, and take our video courses.">
+<title>Smart Home Club: Join Free on Skool | SmartHome Brothers by TYM</title>
+<meta name="description" content="Join the Smart Home Club for free. Weekly live Q&amp;A, regular tech updates from Greg and Matt, and other homeowners to talk projects with.">
 <link rel="canonical" href="https://tymhomes.com/club/">
-<meta property="og:title" content="Smart Home Club: Free Planning Community | Tym">
-<meta property="og:description" content="A free online community on Skool for homeowners planning music, TV, theater, lighting, and Wi-Fi. Ask questions, share plans, and take our video courses.">
+<meta property="og:title" content="Smart Home Club: Join Free on Skool | SmartHome Brothers by TYM">
+<meta property="og:description" content="Join the Smart Home Club for free. Weekly live Q&amp;A, regular tech updates from Greg and Matt, and other homeowners to talk projects with.">
 <meta property="og:url" content="https://tymhomes.com/club/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tymhomes.com/images/club-hero.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" as="image" href="/images/MattandGreg.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=228c347">
-<link rel="stylesheet" href="/assets/redesign.css?v=228c347">
-<link rel="stylesheet" href="/assets/home.css?v=228c347">
-<link rel="stylesheet" href="/assets/sale-demo.css?v=228c347">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/home-apple.css?v=clubapple1">
+<link rel="stylesheet" href="/assets/club-apple.css?v=clubapple1">
 
 <!-- Meta Pixel Code -->
 <script>
@@ -53,10 +52,8 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
 posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only'});
 </script>
 <!-- End PostHog -->
-<link rel="stylesheet" href="/assets/chrome-apple.css?v=learnapple1">
 </head>
-<body class="apple-chrome hp pg">
-
+<body>
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a href="/" class="logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
@@ -65,6 +62,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <li><a href="/smart-home/">Smart Home</a></li>
       <li><a href="/design-service/">Work With Us</a></li>
       <li><a href="/learn/">Learn</a></li>
+      <li><a href="/club/" aria-current="page">Club</a></li>
     </ul>
     <div class="nav-end">
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
@@ -75,44 +73,82 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 </header>
 
 <main>
-<section class="pg-sec warm" aria-labelledby="cl-h">
-  <div class="section-wrap club-hero">
+<section class="club-hero" aria-labelledby="cl-h">
+  <div class="wrap club-hero-grid">
     <div>
-      <p class="kicker">Smart Home Club · Free community</p>
-      <h1 id="cl-h">Plan your smart home and theater with people doing the same.</h1>
-      <p class="lede" style="color:#103747">The Smart Home Club is a free online community for homeowners planning the tech in their homes: music, TV, theater, lighting, and Wi-Fi.</p>
-      <div style="margin-top:26px"><a class="hp-btn hp-btn-solid" href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Join the free Smart Home Club</a></div>
-      <p class="fine">Free to join. Hosted on Skool.</p>
+      <p class="eyebrow">Smart Home Club · Free on Skool</p>
+      <h1 id="cl-h">Join the Smart Home Club for free.</h1>
+      <p class="sub">Join our weekly live Q&amp;A, get regular updates on tech from Greg and Matt, and talk with other homeowners about their projects.</p>
+      <a class="club-cta" href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Join Free on Skool</a>
+      <p class="club-fine">Free to join and free to stay.</p>
     </div>
-    <img src="/images/MattandGreg.webp" alt="Matt and Greg Montgomery" width="1284" height="1274">
+    <figure class="club-hero-photo">
+      <img src="/images/MattandGreg.webp" alt="Matt and Greg Montgomery with boxes of outdoor speakers" width="1284" height="1274" fetchpriority="high">
+    </figure>
   </div>
 </section>
-<section class="pg-sec white" aria-labelledby="in-h">
-  <div class="section-wrap">
-    <p class="kicker">What’s inside</p>
-    <h2 id="in-h">Everything in one place while you plan.</h2>
-    <p class="sub-lede">Join to read, ask, and compare notes with other homeowners at every stage, from first ideas to final wiring.</p>
-    <ul class="inside" role="list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg><h3>Community</h3><p>Homeowners planning smart home and home theater tech, sharing questions, plans, and what worked.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h10l4 4v13H5z"/><path d="M15 3.5v4h4M8.5 12h7M8.5 15.5h7"/></svg><h3>Design notes</h3><p>Practical notes on room layout, speaker placement, screens, lighting, and networks.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><h3>Guides</h3><p>Step-by-step planning guides you can follow before you buy anything or pull a single wire.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg><h3>Video courses &amp; YouTube</h3><p>Our full video courses are hosted inside the club, plus walkthroughs from our YouTube channel, <a href="https://www.youtube.com/@SmartHomeBrothers" target="_blank" rel="noopener">@SmartHomeBrothers</a>.</p></li></ul>
-  </div>
-</section>
-<section class="pg-sec gray" aria-labelledby="hw-h">
-  <div class="section-wrap">
-    <p class="kicker">How it works</p>
-    <h2 id="hw-h">Three steps, all free.</h2>
-    <ol class="steps">
-      <li><h3>Join on Skool</h3><p>Click Join and create a free Skool account, or sign in if you have one.</p></li>
-      <li><h3>Say what you’re planning</h3><p>A new build, a remodel, or one room. Share your stage and your questions.</p></li>
-      <li><h3>Learn and compare notes</h3><p>Take the video courses, read the guides, and see what other homeowners did.</p></li>
-    </ol>
-    <div class="offer" style="margin-top:48px;padding-top:40px;border-top:1px solid rgba(18,18,18,.12)">
-      <div><p class="kicker">Free YourTech quote</p><h2 style="font-size:clamp(28px,4vw,40px)">Want a price range for your project?</h2><p style="color:rgba(18,18,18,.78)">Answer a few questions about your home and get a price range for music, TV, theater, lighting, and Wi-Fi in seconds. Free, nationwide.</p></div>
-      <div class="offer-actions"><a class="hp-btn hp-btn-solid" href="/quote-tool/">Get My Instant Quote</a><a class="tl" href="/layout/">Or plan it on your floor plan · $29</a></div>
+
+<section class="inside" aria-labelledby="in-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">What’s inside</p>
+      <h2 class="sec-h" id="in-h">What you get in the club.</h2>
+    </div>
+    <div class="inside-grid">
+      <article class="inside-card">
+        <h3>Weekly live Q&amp;A</h3>
+        <p>Bring your project questions and get honest, unbiased answers live.</p>
+      </article>
+      <article class="inside-card">
+        <h3>Regular tech updates from Greg and Matt</h3>
+        <p>What’s worth buying, what’s changing, and what to skip, straight from two brothers who have been doing this since 2009.</p>
+      </article>
+      <article class="inside-card">
+        <h3>Talk with other homeowners</h3>
+        <p>Swap notes, see real setups, and learn from people building or upgrading their own homes.</p>
+      </article>
     </div>
   </div>
 </section>
-<section class="pg-sec white" id="questions">
-  <div class="hp-wrap faq"><p class="kicker">FAQ</p><h2>Common questions.</h2><details open><summary>Is the Smart Home Club really free?</summary><p>Yes. It’s free to join and free to stay.</p></details><details><summary>Who is it for?</summary><p>Homeowners planning the tech in their homes, at any stage. Builders are welcome too.</p></details><details><summary>Do I need a Skool account?</summary><p>Yes, a free one. You can create it when you click Join.</p></details><details><summary>Do I have to talk to a salesperson?</summary><p>No. If you want to talk through your plans, book a $150 30-minute Design Call <a href="https://calendly.com/smartdesigns/design-service-call" target="_blank" rel="noopener">here</a>.</p></details></div>
-  
+
+<section class="hosts" aria-labelledby="ho-h">
+  <p class="eyebrow">Hosted by Matt and Greg · Since 2009</p>
+  <h2 id="ho-h">Ask the brothers who plan this every day.</h2>
+  <p class="body">The Montgomery brothers started Tym in 2009. Today Matt and Greg lead the company. In the club, they answer your questions and share what they’re seeing in smart homes and theaters.</p>
+  <a class="club-cta" href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Join Free on Skool</a>
+  <p class="club-fine">Free to join and free to stay.</p>
+</section>
+
+<section class="follow" aria-labelledby="fo-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Also follow us</p>
+      <h2 class="sec-h" id="fo-h">See more from Smart Home Brothers.</h2>
+      <p class="sec-sub">Home tours, project clips, and quick tips on our other channels.</p>
+    </div>
+    <div class="follow-grid">
+      <a class="follow-card" href="https://www.youtube.com/@SmartHomeBrothers" target="_blank" rel="noopener">
+        <span class="net">YouTube</span>
+        <span class="handle">@SmartHomeBrothers</span>
+        <p>Full home tours, honest reviews, and cost breakdowns.</p>
+      </a>
+      <a class="follow-card" href="https://www.instagram.com/smarthomebrothers/" target="_blank" rel="noopener">
+        <span class="net">Instagram</span>
+        <span class="handle">@smarthomebrothers</span>
+        <p>Project highlights and behind-the-scenes clips.</p>
+      </a>
+      <a class="follow-card" href="https://www.tiktok.com/@smarthomebrothers" target="_blank" rel="noopener">
+        <span class="net">TikTok</span>
+        <span class="handle">@smarthomebrothers</span>
+        <p>Quick smart home and theater tips.</p>
+      </a>
+      <a class="follow-card" href="https://x.com/Smart_Home_Bros" target="_blank" rel="noopener">
+        <span class="net">X</span>
+        <span class="handle">@Smart_Home_Bros</span>
+        <p>Daily takes, Q&amp;A, and quick threads.</p>
+      </a>
+    </div>
+  </div>
 </section>
 </main>
 
@@ -153,7 +189,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <div class="footer-heading">Company</div>
         <ul>
           <li><a href="/about/">About</a></li>
-          <li><a href="/club/">Community</a></li>
+          <li><a href="/club/">Club</a></li>
           <li><a href="/faq/">FAQ</a></li>
         </ul>
       </div>
@@ -162,7 +198,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </footer>
 
-<script src="/assets/hp.js?v=learnapple1"></script>
-<script src="/assets/chrome-apple.js?v=learnapple1"></script>
+<script src="/assets/hp.js?v=clubapple1"></script>
+<script src="/assets/chrome-apple.js?v=clubapple1"></script>
 </body>
 </html>
