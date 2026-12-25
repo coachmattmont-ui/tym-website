@@ -1,9 +1,7 @@
 # Tym — Cloudflare Pages redirects (old WordPress URLs -> new site)
 # Format: /old-path  /new-path  301   (301 = permanent, passes SEO value)
 # Destinations below have no query string, so Cloudflare keeps the incoming one.
-
-# --- www duplicate host -> bare domain ---
-https://www.tymhomes.com/* https://tymhomes.com/:splat 301
+# Static rules come first. Splats and the www host rule are at the bottom.
 
 # --- Instant quote moved from /qualify/ (emails, ads, and posts still use the old URL) ---
 /qualify                                                    /quote-tool/  301
@@ -33,14 +31,17 @@ https://www.tymhomes.com/* https://tymhomes.com/:splat 301
 /news/                                                      /guides/  301
 /thank-you/purchasing-ebook/                                /guides/  301
 /blog/                                                      /guides/  301
-/blog/*                                                     /guides/  301
 
 # --- Old prewire PDF (still linked from YouTube) -> new hosted Quick Guide ---
 /wp-content/uploads/2018/01/TYM-Prewire-Quick-Guide-3-D.pdf  /downloads/prewire-quick-guide.pdf  301
 
 # --- Award / project / portfolio pages -> homepage (theater offer, most relevant) ---
 /portfolio/                                                 /  301
-/project/*                                                  /  301
+# Holladay Cinema project -> theater page (must stay ABOVE /project/*)
+# Both trailing-slash and non-trailing-slash sources; Cloudflare Pages matches them separately.
+/project/home-theater-of-the-year-consumer-technology-association-ces-2018/  /theater/  301
+/project/home-theater-of-the-year-consumer-technology-association-ces-2018  /theater/  301
+
 /tym-receives-award-for-home-theater-design-from-the-consumer-technology-association-at-ces-2018/  /  301
 
 # --- Older deep pages folded into the parent service pages ---
@@ -64,10 +65,275 @@ https://www.tymhomes.com/* https://tymhomes.com/:splat 301
 /smart-home-automation/media-distribution/                 /  301
 /divi_bars/tym-u/                                           /  301
 
-# Splats stay with the other dynamic rules, after every static redirect.
-# Each one covers /index.html and any extra path under the old URL.
+# --- Phase 1: dead old URLs (prepared Dec 25, 2026) ---
+# 125 rules to live destinations. The 5 Atmos-destination rules are held for Phase 2,
+# when /home-theater-surround-sound/dolby-atmos/ is restored.
+# Cloudflare Pages matches /old-path/ and /old-path as different sources, so each
+# directory-style URL has both variants. File paths (.jpg/.pdf) are exact.
+# Holladay Cinema is listed above the /project/* rule so it wins over the splat.
+
+# Theater, surround, seating, projector, and project URLs -> /theater/
+/barbie-themed-home-theater-design/  /theater/  301
+/barbie-themed-home-theater-design  /theater/  301
+/events/tree-haven-homes-2016-salt-lake-parade-of-homes/  /theater/  301
+/events/tree-haven-homes-2016-salt-lake-parade-of-homes  /theater/  301
+/home-theater-projector-screens/  /theater/  301
+/home-theater-projector-screens  /theater/  301
+/home-theater-projectors/epson-projectors/  /theater/  301
+/home-theater-projectors/epson-projectors  /theater/  301
+/home-theater-projectors/jvc-projectors/  /theater/  301
+/home-theater-projectors/jvc-projectors  /theater/  301
+/home-theater-projectors/wolf-cinema-projectors/  /theater/  301
+/home-theater-projectors/wolf-cinema-projectors  /theater/  301
+/home-theater-seating/  /theater/  301
+/home-theater-seating  /theater/  301
+/home-theater-specials/  /theater/  301
+/home-theater-specials  /theater/  301
+/home-theater-surround-sound/av-receivers-amplifiers/  /theater/  301
+/home-theater-surround-sound/av-receivers-amplifiers  /theater/  301
+/home-theater-surround-sound/speakers/  /theater/  301
+/home-theater-surround-sound/speakers  /theater/  301
+/home-theater-surround-sound/tv-surround-sound/  /theater/  301
+/home-theater-surround-sound/tv-surround-sound  /theater/  301
+/home-theater/  /theater/  301
+/home-theater  /theater/  301
+/home-theater/4k-ultra-hd-blu-rays/  /theater/  301
+/home-theater/4k-ultra-hd-blu-rays  /theater/  301
+/need-a-holiday-gift-idea-try-a-home-theater/  /theater/  301
+/need-a-holiday-gift-idea-try-a-home-theater  /theater/  301
+/parade-of-homes/2015-northern-wasatch-parade-of-homes/  /theater/  301
+/parade-of-homes/2015-northern-wasatch-parade-of-homes  /theater/  301
+/parade-of-homes/2015-salt-lake-parade-of-homes/  /theater/  301
+/parade-of-homes/2015-salt-lake-parade-of-homes  /theater/  301
+/parade-of-homes/2015-utah-valley-parade-of-homes/  /theater/  301
+/parade-of-homes/2015-utah-valley-parade-of-homes  /theater/  301
+/project_category/parade-of-homes/  /theater/  301
+/project_category/parade-of-homes  /theater/  301
+/project_category/utah/  /theater/  301
+/project_category/utah  /theater/  301
+/project_tag/electronic-house/  /theater/  301
+/project_tag/electronic-house  /theater/  301
+/project_tag/home-theater/  /theater/  301
+/project_tag/home-theater  /theater/  301
+/project_tag/media-room/  /theater/  301
+/project_tag/media-room  /theater/  301
+/project_tag/parade-of-homes/  /theater/  301
+/project_tag/parade-of-homes  /theater/  301
+/project_tag/star-ceiling/  /theater/  301
+/project_tag/star-ceiling  /theater/  301
+/project_tag/thx-certification/  /theater/  301
+/project_tag/thx-certification  /theater/  301
+/project_tag/tree-haven-homes/  /theater/  301
+/project_tag/tree-haven-homes  /theater/  301
+/seating-matters-in-a-home-theater/  /theater/  301
+/seating-matters-in-a-home-theater  /theater/  301
+/secondary-surround-sound-systems/  /theater/  301
+/secondary-surround-sound-systems  /theater/  301
+/sony-unveils-new-4k-home-theater-projectors/  /theater/  301
+/sony-unveils-new-4k-home-theater-projectors  /theater/  301
+/sonys-new-vpl-vw675es-4k-hdr-home-theater-projector/  /theater/  301
+/sonys-new-vpl-vw675es-4k-hdr-home-theater-projector  /theater/  301
+/what-to-look-for-in-home-theater-seating/  /theater/  301
+/what-to-look-for-in-home-theater-seating  /theater/  301
+/your-home-theater-will-sound-better-with-the-right-acoustics/  /theater/  301
+/your-home-theater-will-sound-better-with-the-right-acoustics  /theater/  301
+
+# Old blog, guide, cost, and comparison URLs -> /guides/ (Phase 4 candidates parked here)
+/audio-zones-vs-rooms/  /guides/  301
+/audio-zones-vs-rooms  /guides/  301
+/best-new-home-tech-at-cedia-expo-2023-updating/  /guides/  301
+/best-new-home-tech-at-cedia-expo-2023-updating  /guides/  301
+/best-outdoor-wireless-speaker-magna-oasis/  /guides/  301
+/best-outdoor-wireless-speaker-magna-oasis  /guides/  301
+/buying-a-home-security-system-contract-or-no-contract/  /guides/  301
+/buying-a-home-security-system-contract-or-no-contract  /guides/  301
+/can-you-install-a-smart-home-in-an-existing-home/  /guides/  301
+/can-you-install-a-smart-home-in-an-existing-home  /guides/  301
+/cedia-2015-photo-album-no-2-cedia15/  /guides/  301
+/cedia-2015-photo-album-no-2-cedia15  /guides/  301
+/cedia-2017-photo-album-no-1-cedia17/  /guides/  301
+/cedia-2017-photo-album-no-1-cedia17  /guides/  301
+/cedia-2017-photo-album-no-2-cedia17/  /guides/  301
+/cedia-2017-photo-album-no-2-cedia17  /guides/  301
+/ces-2015-gallery-vol-1/  /guides/  301
+/ces-2015-gallery-vol-1  /guides/  301
+/ces-2015-photo-album-vol-2/  /guides/  301
+/ces-2015-photo-album-vol-2  /guides/  301
+/ces-2016-photo-album-no-2/  /guides/  301
+/ces-2016-photo-album-no-2  /guides/  301
+/connecting-smart-home-devices/  /guides/  301
+/connecting-smart-home-devices  /guides/  301
+/control4-vs-savant-which-is-better/  /guides/  301
+/control4-vs-savant-which-is-better  /guides/  301
+/designing-the-perfect-home-security-system/  /guides/  301
+/designing-the-perfect-home-security-system  /guides/  301
+/distributed-audio-for-your-business/  /guides/  301
+/distributed-audio-for-your-business  /guides/  301
+/diy-security-solutions-rely-vs-gocontrol/  /guides/  301
+/diy-security-solutions-rely-vs-gocontrol  /guides/  301
+/does-your-smart-home-require-a-dealer-tym/  /guides/  301
+/does-your-smart-home-require-a-dealer-tym  /guides/  301
+/ebook-special/  /guides/  301
+/ebook-special  /guides/  301
+/got-allergies-get-a-central-vacuum/  /guides/  301
+/got-allergies-get-a-central-vacuum  /guides/  301
+/home-audio-systems/  /guides/  301
+/home-audio-systems  /guides/  301
+/home-security-systems/diy-home-security/  /guides/  301
+/home-security-systems/diy-home-security  /guides/  301
+/home-security-systems/security-packages/  /guides/  301
+/home-security-systems/security-packages  /guides/  301
+/homegrown-home-audio-try-it/  /guides/  301
+/homegrown-home-audio-try-it  /guides/  301
+/how-much-does-a-media-rack-cost/  /guides/  301
+/how-much-does-a-media-rack-cost  /guides/  301
+/how-much-does-a-smart-home-system-cost/  /guides/  301
+/how-much-does-a-smart-home-system-cost  /guides/  301
+/how-much-does-control4-audio-cost/  /guides/  301
+/how-much-does-control4-audio-cost  /guides/  301
+/how-much-does-savant-audio-cost/  /guides/  301
+/how-much-does-savant-audio-cost  /guides/  301
+/how-security-monitoring-works/  /guides/  301
+/how-security-monitoring-works  /guides/  301
+/how-to-add-amazon-alexa-to-a-control4-system/  /guides/  301
+/how-to-add-amazon-alexa-to-a-control4-system  /guides/  301
+/how-to-prewire-everything-else/  /guides/  301
+/how-to-prewire-everything-else  /guides/  301
+/how-to-prewire-home-security/  /guides/  301
+/how-to-prewire-home-security  /guides/  301
+/how-to-prewire-surveillance-cameras/  /guides/  301
+/how-to-prewire-surveillance-cameras  /guides/  301
+/how-to-prewire-video-distribution/  /guides/  301
+/how-to-prewire-video-distribution  /guides/  301
+/how-to-prewire-your-smart-home-ebook/  /guides/  301
+/how-to-prewire-your-smart-home-ebook  /guides/  301
+/integration-vs-licensing-whats-the-difference/  /guides/  301
+/integration-vs-licensing-whats-the-difference  /guides/  301
+/is-wired-better-than-wireless/  /guides/  301
+/is-wired-better-than-wireless  /guides/  301
+/nab-show-2015-vol-2/  /guides/  301
+/nab-show-2015-vol-2  /guides/  301
+/nest-thermostat-gets-3-new-colors/  /guides/  301
+/nest-thermostat-gets-3-new-colors  /guides/  301
+/new-home-automation-products-debuted-at-ces-2016/  /guides/  301
+/new-home-automation-products-debuted-at-ces-2016  /guides/  301
+/paradigm-persona-hi-fi-audio-loudspeaker-vip-listening-event/  /guides/  301
+/paradigm-persona-hi-fi-audio-loudspeaker-vip-listening-event  /guides/  301
+/podcast-001-why-control4s-new-ea-controllers-are-game-changers/  /guides/  301
+/podcast-001-why-control4s-new-ea-controllers-are-game-changers  /guides/  301
+/podcast-002-4k-content/  /guides/  301
+/podcast-002-4k-content  /guides/  301
+/podcast-wireless-vs-hardwired-networks/  /guides/  301
+/podcast-wireless-vs-hardwired-networks  /guides/  301
+/privacy-policy-2/  /guides/  301
+/privacy-policy-2  /guides/  301
+/samsungs-the-frame-brings-digital-art-into-the-home/  /guides/  301
+/samsungs-the-frame-brings-digital-art-into-the-home  /guides/  301
+/savant-experience-center-in-soho-new-york-city/  /guides/  301
+/savant-experience-center-in-soho-new-york-city  /guides/  301
+/self-monitoring-your-home-security-system/  /guides/  301
+/self-monitoring-your-home-security-system  /guides/  301
+/should-you-buy-video-distribution-tym/  /guides/  301
+/should-you-buy-video-distribution-tym  /guides/  301
+/smart-home-automation/central-vacuum/  /guides/  301
+/smart-home-automation/central-vacuum  /guides/  301
+/smart-home-automation/hai/  /guides/  301
+/smart-home-automation/hai  /guides/  301
+/smart-home-basics-ip-control/  /guides/  301
+/smart-home-basics-ip-control  /guides/  301
+/smart-home-basics-serial-connections/  /guides/  301
+/smart-home-basics-serial-connections  /guides/  301
+/smart-home-basics-video-distribution/  /guides/  301
+/smart-home-basics-video-distribution  /guides/  301
+/smarthome-basics-audio-distribution/  /guides/  301
+/smarthome-basics-audio-distribution  /guides/  301
+/sonos-vs-play-fi-which-is-better/  /guides/  301
+/sonos-vs-play-fi-which-is-better  /guides/  301
+/system-vs-user-focused-design-why-it-matters/  /guides/  301
+/system-vs-user-focused-design-why-it-matters  /guides/  301
+/terms-conditions/  /guides/  301
+/terms-conditions  /guides/  301
+/the-challenge-using-apples-airplay-for-music-streaming/  /guides/  301
+/the-challenge-using-apples-airplay-for-music-streaming  /guides/  301
+/top-3-reasons-why-i-love-my-smart-home/  /guides/  301
+/top-3-reasons-why-i-love-my-smart-home  /guides/  301
+/top-7-smart-home-problems-and-solutions/  /guides/  301
+/top-7-smart-home-problems-and-solutions  /guides/  301
+/using-amazon-alexa-in-my-control4-smart-home/  /guides/  301
+/using-amazon-alexa-in-my-control4-smart-home  /guides/  301
+/video-distribution-or-tv-control-whats-the-difference/  /guides/  301
+/video-distribution-or-tv-control-whats-the-difference  /guides/  301
+/want-to-prewire-your-own-home-we-can-help/  /guides/  301
+/want-to-prewire-your-own-home-we-can-help  /guides/  301
+/what-is-a-smart-home/  /guides/  301
+/what-is-a-smart-home  /guides/  301
+/what-is-audio-downmixing/  /guides/  301
+/what-is-audio-downmixing  /guides/  301
+/what-is-entertainment-control/  /guides/  301
+/what-is-entertainment-control  /guides/  301
+/what-is-video-distribution/  /guides/  301
+/what-is-video-distribution  /guides/  301
+/which-security-system-is-best-for-your-smart-home-tym/  /guides/  301
+/which-security-system-is-best-for-your-smart-home-tym  /guides/  301
+/which-smart-home-system-is-best-for-home-builders/  /guides/  301
+/which-smart-home-system-is-best-for-home-builders  /guides/  301
+/why-its-best-to-keep-home-audio-and-surround-systems-separate/  /guides/  301
+/why-its-best-to-keep-home-audio-and-surround-systems-separate  /guides/  301
+/wireless-vs-hardwired-security-systems/  /guides/  301
+/wireless-vs-hardwired-security-systems  /guides/  301
+/wisa/  /guides/  301
+/wisa  /guides/  301
+/wp-content/uploads/2015/01/Home-Pre-Wire-Salt-Lake-City-Utah-01.jpg  /guides/  301
+/wp-content/uploads/2016/03/List-of-4K-UHD-Blu-Rays-02.jpg  /guides/  301
+/wp-content/uploads/2016/04/Self-Monitoring-Your-Home-Security-System-Salt-Lake-City-01.jpg  /guides/  301
+/wp-content/uploads/2017/02/TYM-Octane-Turbo-XL700-Brochure-2016-01.pdf  /guides/  301
+/wp-content/uploads/2018/01/Best-Home-Theatre-Utah-01-1.jpg  /guides/  301
+/wp-content/uploads/2018/03/How-Much-Does-Control4-Audio-Cost-1080x628.jpg  /guides/  301
+/wp-content/uploads/2018/09/Utah-Home-Security-Systems-TYM-Preferred-Package.jpg  /guides/  301
+/wp-content/uploads/2023/11/Best_outdoor_speaker_Magna_oasis_tymhomes-com-1080x675.jpg  /guides/  301
+
+# Old system pages -> /smart-home/
+/project_tag/home-automation/  /smart-home/  301
+/project_tag/home-automation  /smart-home/  301
+/project_tag/savant/  /smart-home/  301
+/project_tag/savant  /smart-home/  301
+/smart-home-automation/control4-systems/  /smart-home/  301
+/smart-home-automation/control4-systems  /smart-home/  301
+/smart-home-automation/savant/  /smart-home/  301
+/smart-home-automation/savant  /smart-home/  301
+
+# Old awards, team, and company pages -> /about/
+/about-us/awards/  /about/  301
+/about-us/awards  /about/  301
+/brad-montgomery-joins-judges-panel-for-consumer-technology-association-cta-mark-of-excellence-awards-ces-2023/  /about/  301
+/brad-montgomery-joins-judges-panel-for-consumer-technology-association-cta-mark-of-excellence-awards-ces-2023  /about/  301
+/project_tag/awards/  /about/  301
+/project_tag/awards  /about/  301
+/team/  /about/  301
+/team  /about/  301
+/tym-receives-awards-from-cta-at-ces-2017-las-vegas-nevada/  /about/  301
+/tym-receives-awards-from-cta-at-ces-2017-las-vegas-nevada  /about/  301
+
+# Old design pages -> /design-service/
+/new-design/  /design-service/  301
+/new-design  /design-service/  301
+/what-do-we-charge-for-labor-and-programming/  /design-service/  301
+/what-do-we-charge-for-labor-and-programming  /design-service/  301
+
+# Old contact page -> homepage
+/contact/  /  301
+/contact  /  301
+
+# Splats stay last. Cloudflare counts every rule after the first splat as dynamic
+# and drops the rest of the file after 100 of those, so static rules stay above.
+# Holladay Cinema exact rules above still win over /project/*.
+# Each splat covers /index.html and any extra path under the old URL.
+https://www.tymhomes.com/*                                  https://tymhomes.com/:splat  301
+/blog/*                                                     /guides/  301
+/project/*                                                  /  301
 /qualify/*                                                  /quote-tool/  301
 /qualify-theater/*                                          /theater-quote/  301
+
 
 # --- Optional safety net: uncomment to send ANY unmatched old URL to the guides page ---
 # /*   /guides/   301
