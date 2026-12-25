@@ -194,8 +194,30 @@ test('both homepage files keep the approved homepage', () => {
   assert.match(headers, /\/assets\/\*\.css[\s\S]*max-age=60/);
   assert.match(headers, /\/assets\/\*\.js[\s\S]*max-age=60/);
   const theater = fs.readFileSync(new URL('../../theater/index.html', import.meta.url), 'utf8');
-  assert.match(theater, /\/assets\/home\.css\?v=/);
-  assert.equal(theater.includes('/assets/home-apple.css'), false);
+  const smartHome = fs.readFileSync(new URL('../../smart-home/index.html', import.meta.url), 'utf8');
+  for (const html of [theater, smartHome]) {
+    assert.match(html, /\/assets\/home-apple\.css\?v=/);
+    assert.match(html, /\/assets\/service-apple\.css\?v=/);
+    assert.equal(html.includes('/assets/home.css'), false);
+    assert.equal(html.includes('/assets/site.css'), false);
+    assert.equal(html.includes('/assets/redesign.css'), false);
+    assert.equal(html.includes('noindex'), false);
+    assert.equal(/\bCAD\b/.test(html), false);
+    assert.match(html, /https:\/\/calendly\.com\/smartdesigns\/design-service-call/);
+    assert.match(html, /Book a Design Call - \$150/);
+    assert.match(html, /G-C44FWQVXVS/);
+    assert.match(html, /522485526738484/);
+    assert.match(html, /phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr/);
+    assert.match(html, /\/assets\/hp\.js\?v=/);
+  }
+  assert.match(theater, /<title>Home Theater Design and Packages \| SmartHome Brothers by TYM<\/title>/);
+  assert.match(theater, /rel="canonical" href="\/theater\/"/);
+  assert.match(theater, /images\/theater-hero\.webp/);
+  assert.match(theater, /Need full wiring plans for your builder\?/);
+  assert.match(smartHome, /<title>Smart Home Design: Control, Lighting, Security \| SmartHome Brothers by TYM<\/title>/);
+  assert.match(smartHome, /rel="canonical" href="\/smart-home\/"/);
+  assert.match(smartHome, /images\/bocaraton\.webp/);
+  assert.equal(/Josh\.ai[^<]{0,40}\$/.test(smartHome), false);
 });
 
 test('old instant-quote URLs redirect permanently to /quote-tool/ without a destination query', () => {

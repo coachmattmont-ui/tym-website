@@ -1,0 +1,162 @@
+/* Apple-style Theater and Smart Home pages. Load after home-apple.css. */
+
+/* Active nav item */
+.nav-menu a[aria-current="page"]{color:#fff;font-weight:500}
+
+/* Hero tweaks */
+.hero-eyebrow{font-size:15px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.86);margin:0 0 18px;text-shadow:0 1px 18px rgba(0,0,0,.4)}
+.hero-theater .hero-photo{
+  object-fit:cover;
+  object-position:50% 48%;
+  /* Crop the source letterbox bars (≈112px top / ≈147px bottom of 1869). */
+  object-view-box:inset(6.4% 0 8.1% 0);
+}
+.hero-theater .hero-shade{background:
+  radial-gradient(ellipse 62% 58% at 50% 50%,rgba(4,6,24,.58) 0%,rgba(4,6,24,.40) 55%,rgba(4,6,24,.22) 100%),
+  linear-gradient(180deg,rgba(4,6,24,.50) 0%,rgba(4,6,24,.10) 30%,rgba(4,6,24,.12) 70%,rgba(4,6,24,.46) 100%)}
+.hero h1{max-width:17em}
+br.d-only{display:inline}
+
+/* Shared section heads */
+.center{text-align:center}
+.sec-head{margin:0 0 56px}
+.sec-head .eyebrow{margin-bottom:14px}
+.sec-h{font-size:clamp(34px,3.8vw,52px);font-weight:600;line-height:1.1;letter-spacing:-0.03em;color:#1D1D1F}
+.sec-sub{margin-top:16px;font-size:21px;line-height:1.4;letter-spacing:-0.012em;color:#6E6E73}
+.gets .sec-h{margin-bottom:64px}
+
+/* Theater: what you get */
+.gets{background:#fff;padding:112px 0 120px}
+.gets-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.get{text-align:center;padding:0 12px}
+.get svg,.sys-grid svg{width:48px;height:48px;color:#1D1D1F;margin:0 auto 22px;display:block}
+.get h3{font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-0.018em;color:#1D1D1F}
+.get p{margin-top:10px;font-size:17px;line-height:1.47;color:#6E6E73;max-width:22em;margin-left:auto;margin-right:auto}
+
+/* Downsell band */
+.downsell{background:#F5F5F7;padding:112px 0 120px}
+.split-card{
+  display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch;overflow:hidden;
+  background:#fff;border-radius:24px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06);
+  outline:1px solid rgba(0,0,0,.05);outline-offset:-1px;
+}
+.split-media{position:relative;display:block;overflow:hidden;background:#0b0d2a;min-height:420px}
+.split-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pkg-card .split-media img{
+  object-position:50% 48%;
+  object-view-box:inset(6.4% 0 8.1% 0);
+}
+.split-copy{padding:64px 56px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.split-copy .eyebrow{margin-bottom:12px}
+.split-copy h3{font-size:clamp(26px,2.4vw,34px);font-weight:600;line-height:1.15;letter-spacing:-0.025em;color:#1D1D1F}
+.split-h{font-size:clamp(30px,3vw,44px);font-weight:600;line-height:1.1;letter-spacing:-0.03em;color:#1D1D1F}
+.split-body{margin-top:16px;font-size:19px;line-height:1.5;letter-spacing:-0.012em;color:#6E6E73;max-width:26em}
+.price{margin-top:28px;font-size:32px;font-weight:600;letter-spacing:-0.02em;color:#1D1D1F;line-height:1}
+.price span{font-size:13px;font-weight:600;letter-spacing:.06em;color:#6E6E73;margin-left:6px;position:relative;top:-2px}
+.price-note{margin-top:8px;font-size:14px;color:#6E6E73}
+.split-acts{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.pill-dark{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#1D1D1F;color:#fff;border-radius:980px;
+  font-size:17px;font-weight:500;letter-spacing:-0.01em;line-height:1;
+  padding:16px 28px;text-decoration:none;transition:background .2s ease,transform .2s ease;
+}
+.pill-dark:hover{background:#000;transform:scale(1.02)}
+.text-link{display:inline-flex;align-items:center;gap:4px;font-size:19px;color:#0066CC;text-decoration:none;letter-spacing:-0.012em}
+.text-link:hover{text-decoration:underline;text-underline-offset:3px}
+.text-link span{font-size:22px;line-height:1;position:relative;top:-1px}
+
+/* Smart home layout card: iPad on black blends into a dark panel */
+.layout-card{grid-template-columns:1fr 1fr}
+.layout-card .split-copy{padding:72px 64px}
+.layout-card .split-acts{margin-top:36px}
+.split-media.ipad{background:#000;display:flex;align-items:center;justify-content:center;padding:40px}
+.split-media.ipad img{position:static;width:100%;height:auto;object-fit:contain}
+
+/* Systems grid */
+.systems{background:#fff;padding:112px 0 120px}
+.sys-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.sys-grid li{
+  background:#F5F5F7;border-radius:24px;padding:44px 28px 40px;text-align:center;
+}
+.sys-grid h3{font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-0.018em;color:#1D1D1F}
+.sys-grid p{margin-top:8px;font-size:17px;line-height:1.4;color:#6E6E73}
+
+/* Next step band */
+.next{background:#fff;padding:104px 0 112px}
+.next.gray{background:#F5F5F7}
+.next-h{font-size:clamp(26px,2.6vw,36px);font-weight:600;line-height:1.2;letter-spacing:-0.025em;color:#1D1D1F;margin:0 auto 20px;max-width:24em;text-wrap:balance}
+
+@media (max-width:1023px){
+  .split-copy{padding:48px 40px}
+  .layout-card .split-copy{padding:48px 40px}
+  .gets-grid{gap:32px}
+}
+
+@media (max-width:833px){
+  .split-card,.layout-card{grid-template-columns:1fr}
+  .split-media{min-height:0;aspect-ratio:3/2}
+  .pkg-card .split-media{order:-1}
+  .layout-card .split-media{order:-1;aspect-ratio:4/3}
+  .sys-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+}
+
+@media (max-width:759px){
+  br.d-only{display:none}
+  .hero-eyebrow{font-size:14px;margin-bottom:14px}
+  .hero-theater .hero-photo{
+    object-position:50% 50%;
+    /* Mobile cover shows the full photo height, so crop more of the upper wall. */
+    object-view-box:inset(11% 0 5.5% 0);
+  }
+  .hero-theater .hero-shade{background:
+    linear-gradient(180deg,rgba(4,6,24,.50) 0%,rgba(4,6,24,.22) 28%,rgba(4,6,24,.58) 58%,rgba(4,6,24,.88) 100%)}
+  .hero h1{font-size:34px}
+
+  .gets{padding:72px 0 76px}
+  .gets .sec-h{margin-bottom:44px}
+  .gets-grid{grid-template-columns:1fr;gap:44px}
+  .get svg,.sys-grid svg{margin-bottom:16px}
+
+  .downsell{padding:72px 0 76px}
+  .sec-head{margin-bottom:36px}
+  .sec-sub{font-size:19px}
+  .split-copy,.layout-card .split-copy{padding:36px 28px 40px}
+  .split-body{font-size:17px}
+  .split-acts{margin-top:28px;gap:16px 22px}
+  .text-link{font-size:17px}
+  .layout-card .split-acts{margin-top:28px}
+  .split-media.ipad{padding:24px}
+
+  .systems{padding:72px 0 76px}
+  .sys-grid li{padding:32px 16px 30px;border-radius:20px}
+  .sys-grid h3{font-size:18px}
+  .sys-grid p{font-size:15px}
+  .sys-grid svg{width:40px;height:40px}
+
+  .next{padding:68px 0 72px}
+}
+
+/* Wider hero copy so the smart home headline stays on 3 lines on desktop */
+.hero-copy{max-width:1200px}
+.hero h1{max-width:none}
+
+@media (max-width:759px){
+  .hero h1{font-size:28px}
+  /* Stronger mobile shade: the smart home photo is light stone behind the headline */
+  .hero-smart .hero-shade{background:
+    linear-gradient(180deg,rgba(6,9,14,.50) 0%,rgba(6,9,14,.40) 30%,rgba(6,9,14,.62) 60%,rgba(6,9,14,.86) 100%)}
+}
+@media (max-width:359px){
+  .hero h1{font-size:26px}
+}
+
+/* Fallback crop if object-view-box is unavailable: zoom past the letterbox. */
+@supports not (object-view-box: inset(1%)){
+  .hero-theater .hero-photo,
+  .pkg-card .split-media img{
+    transform:scale(1.18);
+    transform-origin:50% 48%;
+  }
+}
