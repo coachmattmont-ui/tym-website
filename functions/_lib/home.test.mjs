@@ -388,6 +388,7 @@ test('both homepage files keep the approved homepage', () => {
   assert.match(aboutCss, /\.about-hero-photo img\{[^}]*aspect-ratio:5\/4[^}]*object-position:50% 22%/);
   assert.match(aboutCss, /\.believe-grid,\.start-grid\{display:grid;grid-template-columns:repeat\(3,1fr\)/);
   assert.match(aboutCss, /\.team-card\{[^}]*grid-template-columns:180px 1fr/);
+  assert.match(aboutCss, /\.team-photo\{[^}]*overflow:hidden/);
 });
 
 test('old instant-quote URLs redirect permanently to /quote-tool/ without a destination query', () => {
