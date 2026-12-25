@@ -2,6 +2,9 @@
 # Format: /old-path  /new-path  301   (301 = permanent, passes SEO value)
 # Destinations below have no query string, so Cloudflare keeps the incoming one.
 
+# --- www duplicate host -> bare domain ---
+https://www.tymhomes.com/* https://tymhomes.com/:splat 301
+
 # --- Instant quote moved from /qualify/ (emails, ads, and posts still use the old URL) ---
 /qualify                                                    /quote-tool/  301
 /qualify/                                                   /quote-tool/  301

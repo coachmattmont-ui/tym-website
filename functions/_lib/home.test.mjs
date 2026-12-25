@@ -161,8 +161,7 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /images\/store-products\.webp/);
     assert.match(html, /rel="preload"/);
     assert.match(html, /<title>Plan Your Smart Home \| SmartHome Brothers by TYM<\/title>/);
-    assert.match(html, /rel="canonical" href="\/"/);
-    assert.equal(html.includes('noindex'), false);
+    assert.match(html, /rel="canonical" href="https:\/\/tymhomes.com\/"/);
     assert.equal(html.includes('Simple homepage mockup'), false);
     assert.equal(html.includes('dealer cost'), false);
     assert.equal(/three brothers/i.test(html), false);
@@ -187,6 +186,8 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /522485526738484/);
     assert.match(html, /phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr/);
   }
+  assert.equal(b.includes('noindex'), false);
+  assert.match(a, /name="robots" content="noindex, follow"/);
   const tool = fs.readFileSync(new URL('../../layout-beta/index.html', import.meta.url), 'utf8');
   assert.match(tool, /<title>Layout Tool \| SmartHome Brothers<\/title>/);
   assert.equal(tool.includes('Layout Tool — Beta'), false);
@@ -216,17 +217,18 @@ test('both homepage files keep the approved homepage', () => {
     assert.equal(html.includes('Design Help'), false);
     assert.equal(html.includes('/design-service/#pricing'), false);
   }
-  assert.match(theater, /<title>Home Theater Design and Packages \| SmartHome Brothers by TYM<\/title>/);
-  assert.match(theater, /rel="canonical" href="\/theater\/"/);
+  assert.match(theater, /<title>Home Theater Design and Packages \| Tym<\/title>/);
+  assert.match(theater, /rel="canonical" href="https:\/\/tymhomes.com\/theater\/"/);
   assert.match(theater, /images\/theater-hero\.webp/);
   assert.match(theater, /Need full wiring plans for your builder\?/);
-  assert.match(smartHome, /<title>Smart Home Design: Control, Lighting, Security \| SmartHome Brothers by TYM<\/title>/);
-  assert.match(smartHome, /rel="canonical" href="\/smart-home\/"/);
+  assert.match(smartHome, /<title>Smart Home Design: Control and Lighting \| Tym<\/title>/);
+  assert.match(smartHome, /rel="canonical" href="https:\/\/tymhomes.com\/smart-home\/"/);
   assert.match(smartHome, /images\/bocaraton\.webp/);
   assert.equal(/Josh\.ai[^<]{0,40}\$/.test(smartHome), false);
   const workWithUs = fs.readFileSync(new URL('../../design-service/index.html', import.meta.url), 'utf8');
-  assert.match(workWithUs, /<title>Design Help: Smart Home Design Service and Consulting Prices \| SmartHome Brothers by TYM<\/title>/);
-  assert.match(workWithUs, /rel="canonical" href="\/design-service\/"/);
+  assert.match(workWithUs, /<title>Work With Us: Design and Consulting \| Tym<\/title>/);
+  assert.match(workWithUs, /rel="canonical" href="https:\/\/tymhomes.com\/design-service\/"/);
+  assert.match(workWithUs, /id="pricing"/);
   assert.match(workWithUs, /\/assets\/home-apple\.css\?v=/);
   assert.match(workWithUs, /\/assets\/service-apple\.css\?v=/);
   assert.equal(workWithUs.includes('/assets/home.css'), false);
