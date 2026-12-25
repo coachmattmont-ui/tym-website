@@ -3,3 +3,6 @@
 
 /assets/*.js
   Cache-Control: public, max-age=60, must-revalidate
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8

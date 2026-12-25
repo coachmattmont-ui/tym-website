@@ -1,0 +1,215 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const LD_RE = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+const SAME_AS = [
+  'https://www.youtube.com/@SmartHomeBrothers',
+  'https://www.instagram.com/smarthomebrothers/',
+  'https://www.tiktok.com/@smarthomebrothers',
+  'https://x.com/Smart_Home_Bros',
+  'https://www.skool.com/smarthomeclub/about'
+];
+const FORBIDDEN = [
+  /\bCAD\b/i,
+  /CAD drawings/i,
+  /15\+\s*years/i,
+  /3 brothers/i,
+  /three brothers/i
+];
+
+function read(rel) {
+  return fs.readFileSync(path.join(ROOT, rel), 'utf8');
+}
+
+function htmlFiles(dir = ROOT, acc = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name === '.git') continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) htmlFiles(full, acc);
+    else if (entry.name.endsWith('.html')) acc.push(full);
+  }
+  return acc;
+}
+
+function jsonLdBlocks(html) {
+  return [...html.matchAll(LD_RE)].map((match) => match[1]);
+}
+
+function parseJsonLd(html, label) {
+  return jsonLdBlocks(html).map((raw, index) => {
+    try {
+      return JSON.parse(raw);
+    } catch (error) {
+      throw new Error(`${label} JSON-LD block ${index} is not valid JSON: ${error.message}`);
+    }
+  });
+}
+
+function walk(value, visit) {
+  if (Array.isArray(value)) {
+    value.forEach((item) => walk(item, visit));
+    return;
+  }
+  if (value && typeof value === 'object') {
+    visit(value);
+    Object.values(value).forEach((item) => walk(item, visit));
+  }
+}
+
+function typesOf(node) {
+  const type = node['@type'];
+  return Array.isArray(type) ? type : type ? [type] : [];
+}
+
+function findByType(docs, type) {
+  const found = [];
+  docs.forEach((doc) => walk(doc, (node) => {
+    if (typesOf(node).includes(type)) found.push(node);
+  }));
+  return found;
+}
+
+function areaServedText(value) {
+  if (!value) return '';
+  if (typeof value === 'string') return value;
+  if (Array.isArray(value)) return value.map(areaServedText).join(' ');
+  return [value.name, value['@id'], value.addressCountry].filter(Boolean).join(' ');
+}
+
+test('llms.txt is present and states the current brand, offers, and channels', () => {
+  const text = read('llms.txt');
+  assert.match(text, /^# Tym, LLC \/ SmartHome Brothers by TYM/m);
+  assert.match(text, /design@tymhomes\.com/);
+  assert.match(text, /\(801\) 783-1958/);
+  assert.match(text, /https:\/\/tymhomes\.com\//);
+  assert.match(text, /since 2009/);
+  assert.match(text, /Matt Montgomery and Greg Montgomery/);
+  assert.match(text, /https:\/\/tymhomes\.com\/quote-tool\//);
+  assert.match(text, /https:\/\/tymhomes\.com\/guides\//);
+  assert.match(text, /https:\/\/tymhomes\.com\/free-bundle\//);
+  assert.match(text, /https:\/\/tymhomes\.com\/learn\//);
+  assert.match(text, /https:\/\/tymhomes\.com\/club\//);
+  assert.match(text, /https:\/\/www\.skool\.com\/smarthomeclub\/about/);
+  assert.match(text, /https:\/\/tymhomes\.com\/layout\//);
+  assert.match(text, /\$29/);
+  assert.match(text, /smart home planning only/i);
+  assert.match(text, /https:\/\/calendly\.com\/smartdesigns\/design-service-call/);
+  assert.match(text, /\$150/);
+  assert.match(text, /https:\/\/tymhomes\.com\/design-service\//);
+  assert.match(text, /\$10,000/);
+  assert.match(text, /40 hours/);
+  assert.match(text, /\$250\/hr/);
+  assert.match(text, /Design \+ Equipment/);
+  assert.match(text, /Select Turnkey Installations/);
+  assert.match(text, /\$197\/hr/);
+  assert.match(text, /https:\/\/tymhomes\.com\/theater\//);
+  assert.match(text, /https:\/\/tymhomes\.com\/smart-home\//);
+  assert.match(text, /https:\/\/tymhomes\.com\/about\//);
+  assert.match(text, /https:\/\/tymhomes\.com\/faq\//);
+  SAME_AS.forEach((url) => assert.match(text, new RegExp(url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))));
+  FORBIDDEN.forEach((pattern) => assert.equal(pattern.test(text), false, `llms.txt matched ${pattern}`));
+  assert.equal(/theater layout/i.test(text), false);
+  assert.equal(/Josh\.ai prices?/i.test(text), false);
+  assert.equal(/\$150\/hr/.test(text), false);
+});
+
+test('every JSON-LD block on the site parses as strict JSON', () => {
+  const files = htmlFiles();
+  assert.ok(files.length > 0);
+  let blocks = 0;
+  for (const file of files) {
+    const rel = path.relative(ROOT, file);
+    const parsed = parseJsonLd(fs.readFileSync(file, 'utf8'), rel);
+    blocks += parsed.length;
+    parsed.forEach((doc) => {
+      assert.equal(typeof doc, 'object');
+      assert.ok(doc['@context'] || doc['@graph'], `${rel} JSON-LD is missing @context`);
+    });
+  }
+  assert.ok(blocks >= 12, `expected JSON-LD on the SEO pages, found ${blocks} blocks`);
+});
+
+test('homepage variants publish Organization sameAs and business facts', () => {
+  for (const file of ['index.html', 'home-a.html']) {
+    const docs = parseJsonLd(read(file), file);
+    const orgs = findByType(docs, 'Organization');
+    const businesses = findByType(docs, 'HomeAndConstructionBusiness');
+    assert.ok(orgs.length >= 1, `${file} is missing Organization`);
+    assert.ok(businesses.length >= 1, `${file} is missing HomeAndConstructionBusiness`);
+    [...orgs, ...businesses].forEach((node) => {
+      assert.equal(node.foundingDate, '2009');
+      assert.equal(node.telephone, '+1-801-783-1958');
+      assert.equal(node.email, 'design@tymhomes.com');
+      const area = areaServedText(node.areaServed);
+      assert.match(area, /United States|US/);
+      SAME_AS.forEach((url) => assert.ok((node.sameAs || []).includes(url), `${file} missing sameAs ${url}`));
+    });
+    assert.equal(orgs[0]['@id'], 'https://tymhomes.com/#organization');
+  }
+});
+
+test('service, about, club, and learn pages publish the requested JSON-LD', () => {
+  const theater = parseJsonLd(read('theater/index.html'), 'theater');
+  const theaterService = findByType(theater, 'Service')[0];
+  assert.equal(theaterService.name, 'Home Theater Design & Consulting');
+  assert.equal(theaterService.url, 'https://tymhomes.com/theater/');
+  assert.equal(theaterService.areaServed, 'US');
+  assert.equal(theaterService.provider['@id'], 'https://tymhomes.com/#organization');
+
+  const smart = parseJsonLd(read('smart-home/index.html'), 'smart-home');
+  const smartService = findByType(smart, 'Service')[0];
+  assert.equal(smartService.name, 'Smart Home & Lighting Design');
+  assert.equal(smartService.url, 'https://tymhomes.com/smart-home/');
+  assert.equal(smartService.areaServed, 'US');
+  assert.equal(smartService.provider['@id'], 'https://tymhomes.com/#organization');
+
+  const design = parseJsonLd(read('design-service/index.html'), 'design-service');
+  const designService = findByType(design, 'Service')[0];
+  assert.equal(designService.url, 'https://tymhomes.com/design-service/');
+  assert.equal(designService.provider['@id'], 'https://tymhomes.com/#organization');
+  assert.ok(designService.hasOfferCatalog);
+  const offerNames = [];
+  walk(designService, (node) => {
+    if (typesOf(node).includes('Offer') && node.name) offerNames.push(node.name);
+  });
+  ['30-Minute Design Call', 'Private Consulting', 'Design + Equipment', 'Select Turnkey Installations']
+    .forEach((name) => assert.ok(offerNames.includes(name), `design-service missing offer ${name}`));
+  const prices = [];
+  walk(designService, (node) => {
+    if (node.price) prices.push(String(node.price));
+  });
+  assert.ok(prices.includes('150'));
+  assert.ok(prices.includes('10000'));
+
+  const about = parseJsonLd(read('about/index.html'), 'about');
+  assert.ok(findByType(about, 'AboutPage').length >= 1);
+  const people = findByType(about, 'Person').map((person) => person.name);
+  assert.ok(people.includes('Matt Montgomery'));
+  assert.ok(people.includes('Greg Montgomery'));
+  const aboutRaw = jsonLdBlocks(read('about/index.html')).join('\n');
+  FORBIDDEN.forEach((pattern) => assert.equal(pattern.test(aboutRaw), false));
+
+  const club = parseJsonLd(read('club/index.html'), 'club');
+  const clubPage = findByType(club, 'WebPage')[0];
+  assert.equal(clubPage.url, 'https://tymhomes.com/club/');
+  assert.equal(clubPage.sameAs, 'https://www.skool.com/smarthomeclub/about');
+  const clubRaw = JSON.stringify(clubPage);
+  assert.match(clubRaw, /https:\/\/www\.skool\.com\/smarthomeclub\/about/);
+  assert.match(clubRaw, /"price":"0"/);
+
+  const learn = parseJsonLd(read('learn/index.html'), 'learn');
+  assert.ok(findByType(learn, 'CollectionPage').length >= 1);
+  const learnRaw = JSON.stringify(learn);
+  assert.match(learnRaw, /https:\/\/tymhomes\.com\/learn\/whats-next-for-tym\//);
+  assert.match(learnRaw, /https:\/\/tymhomes\.com\/learn\/awol-ust-projector-cost\//);
+  assert.equal(/Coming soon/i.test(learnRaw), false);
+  assert.equal(/microled-vs-projector/i.test(learnRaw), false);
+});
+
+test('robots.txt still disallows the layout beta path', () => {
+  assert.match(read('robots.txt'), /Disallow: \/layout-beta\//);
+});
