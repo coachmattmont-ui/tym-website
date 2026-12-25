@@ -208,6 +208,13 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   assert.match(learnRaw, /https:\/\/tymhomes\.com\/learn\/awol-ust-projector-cost\//);
   assert.equal(/Coming soon/i.test(learnRaw), false);
   assert.equal(/microled-vs-projector/i.test(learnRaw), false);
+
+  const guides = parseJsonLd(read('guides/index.html'), 'guides');
+  assert.ok(findByType(guides, 'CollectionPage').length >= 1);
+  const guidesRaw = JSON.stringify(guides);
+  assert.match(guidesRaw, /https:\/\/tymhomes\.com\/downloads\/wire-your-smart-home\.pdf/);
+  assert.match(guidesRaw, /https:\/\/tymhomes\.com\/downloads\/home-theater-guide\.pdf/);
+  assert.match(guidesRaw, /https:\/\/tymhomes\.com\/downloads\/prewire-quick-guide\.pdf/);
 });
 
 test('robots.txt still disallows the layout beta path', () => {

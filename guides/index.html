@@ -15,11 +15,9 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=228c347">
-<link rel="stylesheet" href="/assets/redesign.css?v=228c347">
-<link rel="stylesheet" href="/assets/home.css?v=228c347">
-<link rel="stylesheet" href="/assets/sale-demo.css?v=228c347">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/home-apple.css?v=guidesapple1">
+<link rel="stylesheet" href="/assets/guides-apple.css?v=guidesapple1">
 
 <!-- Meta Pixel Code -->
 <script>
@@ -53,10 +51,70 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
 posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only'});
 </script>
 <!-- End PostHog -->
-<link rel="stylesheet" href="/assets/chrome-apple.css?v=learnapple1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://tymhomes.com/guides/#collection",
+  "name": "Free Smart Home and Theater Guides",
+  "url": "https://tymhomes.com/guides/",
+  "description": "Free downloadable guides on prewiring a smart home, planning a home theater, and low-voltage wiring. From Tym, designing homes since 2009.",
+  "isPartOf": { "@id": "https://tymhomes.com/#organization" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": "Free downloadable guides",
+    "numberOfItems": 3,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://tymhomes.com/downloads/wire-your-smart-home.pdf",
+        "name": "How To Prewire Your Smart Home"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://tymhomes.com/downloads/home-theater-guide.pdf",
+        "name": "Home Theater Pro Tips"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://tymhomes.com/downloads/prewire-quick-guide.pdf",
+        "name": "Prewire Quick Guide"
+      }
+    ]
+  },
+  "hasPart": [
+    {
+      "@type": "DigitalDocument",
+      "name": "How To Prewire Your Smart Home",
+      "url": "https://tymhomes.com/downloads/wire-your-smart-home.pdf",
+      "encodingFormat": "application/pdf",
+      "isAccessibleForFree": true,
+      "image": "https://tymhomes.com/images/guides/how-to-prewire.webp"
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "Home Theater Pro Tips",
+      "url": "https://tymhomes.com/downloads/home-theater-guide.pdf",
+      "encodingFormat": "application/pdf",
+      "isAccessibleForFree": true,
+      "image": "https://tymhomes.com/images/guides/home-theater-pro-tips.webp"
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "Prewire Quick Guide",
+      "url": "https://tymhomes.com/downloads/prewire-quick-guide.pdf",
+      "encodingFormat": "application/pdf",
+      "isAccessibleForFree": true,
+      "image": "https://tymhomes.com/images/guides/prewire-quick-guide.webp"
+    }
+  ]
+}
+</script>
 </head>
-<body class="apple-chrome hp pg">
-
+<body>
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a href="/" class="logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
@@ -76,57 +134,70 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 </header>
 
 <main>
-<section class="pg-sec white" aria-labelledby="g-h">
-  <div class="section-wrap">
-    <p class="kicker">Free guides</p>
-    <h1 id="g-h">Everything we know, for free.</h1>
-    <p class="lede">Since 2009 we’ve planned smart homes and theaters for homeowners and builders. These guides cover the decisions, specs, and mistakes to avoid.</p>
-    <p class="oldnote">Looking for an old Tym blog post? We rolled the original blog into these guides, updated and in one place. For our newer articles, see <a href="/learn/">Learn</a>.</p>
-  </div>
+<section class="guides-hero" aria-labelledby="g-h">
+  <p class="eyebrow">Free Guides</p>
+  <h1 id="g-h">Free smart home and theater guides.</h1>
+  <p class="sub">Found us from an older post or video? Every guide is right here — free to download, no email needed.</p>
 </section>
-<section class="pg-sec gray" aria-labelledby="gl-h">
-  <div class="section-wrap">
-    <p class="kicker">Download now</p>
-    <h2 id="gl-h">Three guides, no email needed.</h2>
-    <div class="gd"><div class="g"><div class="cv"><img src="/images/guides/how-to-prewire.webp" alt="How To Prewire Your Smart Home, a guide by Matt Montgomery" loading="lazy"></div><div class="b"><p class="tag">Prewire</p><h3>How To Prewire Your Smart Home</h3><p>The complete prewire playbook: what to run, where, and why, so your walls are ready for anything you add down the road.</p><a class="hp-btn hp-btn-ghost" href="/downloads/wire-your-smart-home.pdf" download>Download the PDF</a></div></div><div class="g"><div class="cv"><img src="/images/guides/home-theater-pro-tips.webp" alt="Home Theater Pro Tips, a reference for designing your home theater" loading="lazy"></div><div class="b"><p class="tag">Home Theater</p><h3>Home Theater Pro Tips</h3><p>Screens vs. projectors vs. MicroLED, seating geometry, Atmos placement, and how a proper theater gets planned before the walls go up.</p><a class="hp-btn hp-btn-ghost" href="/downloads/home-theater-guide.pdf" download>Download the PDF</a></div></div><div class="g"><div class="cv"><img src="/images/guides/prewire-quick-guide.webp" alt="Prewire Quick Guide 2025, a printable low-voltage wiring reference" loading="lazy"></div><div class="b"><p class="tag">Fan favorite</p><h3>Prewire Quick Guide</h3><p>The one everyone asks for: a fast, printable low-voltage wiring reference. Good to hand your builder or electrician.</p><a class="hp-btn hp-btn-ghost" href="/downloads/prewire-quick-guide.pdf" download>Download the PDF</a></div></div></div>
-  </div>
-</section>
-<section class="pg-sec warm" aria-labelledby="em-h">
-  <div class="section-wrap emailc">
-    <div>
-      <p class="kicker">Get them by email</p>
-      <h2 id="em-h">Want them emailed to you?</h2>
-      <p style="font-size:17px;line-height:1.55;color:#103747;margin:0;max-width:34em">Drop your email and we’ll send all three guides so they’re saved in your inbox, plus the occasional theater tip. Unsubscribe anytime.</p>
+
+<section class="guides-list" aria-labelledby="gl-h">
+  <div class="wrap">
+    <h2 id="gl-h" class="visually-hidden">Download the guides</h2>
+    <div class="guides-grid">
+      <article class="guide-card">
+        <div class="guide-cover">
+          <img src="/images/guides/how-to-prewire.webp" alt="How To Prewire Your Smart Home, a guide by Matt Montgomery" width="1024" height="768">
+        </div>
+        <div class="guide-body">
+          <p class="guide-tag">Prewire</p>
+          <h3>How To Prewire Your Smart Home</h3>
+          <p class="guide-desc">The complete prewire playbook: what to run, where, and why, so your walls are ready for anything you add down the road.</p>
+          <a class="guide-cta" href="/downloads/wire-your-smart-home.pdf" download>Download PDF</a>
+        </div>
+      </article>
+      <article class="guide-card">
+        <div class="guide-cover">
+          <img src="/images/guides/home-theater-pro-tips.webp" alt="Home Theater Pro Tips, a reference for designing your home theater" width="612" height="792" loading="lazy">
+        </div>
+        <div class="guide-body">
+          <p class="guide-tag">Home Theater</p>
+          <h3>Home Theater Pro Tips</h3>
+          <p class="guide-desc">Screens vs. projectors vs. MicroLED, seating geometry, Atmos placement, and how a proper theater gets planned before the walls go up.</p>
+          <a class="guide-cta" href="/downloads/home-theater-guide.pdf" download>Download PDF</a>
+        </div>
+      </article>
+      <article class="guide-card">
+        <div class="guide-cover">
+          <img src="/images/guides/prewire-quick-guide.webp" alt="Prewire Quick Guide 2025, a printable low-voltage wiring reference" width="612" height="792" loading="lazy">
+        </div>
+        <div class="guide-body">
+          <p class="guide-tag">Fan favorite</p>
+          <h3>Prewire Quick Guide</h3>
+          <p class="guide-desc">The one everyone asks for: a fast, printable low-voltage wiring reference. Good to hand your builder or electrician.</p>
+          <a class="guide-cta" href="/downloads/prewire-quick-guide.pdf" download>Download PDF</a>
+        </div>
+      </article>
     </div>
-    <div>
-      <form id="guides-form" novalidate>
-        <input type="text" name="first_name" placeholder="First name" autocomplete="given-name" aria-label="First name" required>
-        <input type="email" name="email_address" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
-        <button type="submit" class="hp-btn hp-btn-solid" id="submit-btn">Email me the guides</button>
-      </form>
-      <p class="fine2" style="text-align:left;color:#103747">We respect your inbox. No spam, ever.</p>
-    </div>
-  </div>
-  
-</section>
-<section class="pg-sec gray" id="after" hidden aria-labelledby="af-h">
-  <div class="section-wrap">
-    <h2 id="af-h">You’re in. Here are your three guides.</h2>
-    <ul class="dls" role="list"><li><a href="/downloads/wire-your-smart-home.pdf" download>How To Prewire Your Smart Home</a></li><li><a href="/downloads/home-theater-guide.pdf" download>Home Theater Pro Tips</a></li><li><a href="/downloads/prewire-quick-guide.pdf" download>Prewire Quick Guide</a></li></ul>
   </div>
 </section>
-<section class="pg-sec white" aria-labelledby="cta-h">
-  <div class="section-wrap offer">
-    <div>
-      <p class="kicker">Planning for real?</p>
-      <h2 id="cta-h">Ready to plan your theater or media room?</h2>
-      <p>The guides are a good start. If you’re building, get a free price range in a few taps, then put it on your own floor plan.</p>
-      <p class="cline">Questions? Email <a href="mailto:design@tymhomes.com">design@tymhomes.com</a> or call <a href="tel:+18017831958">(801) 783-1958</a>.</p>
+
+<section class="next" aria-labelledby="nx-h">
+  <div class="wrap">
+    <div class="next-head">
+      <p class="eyebrow">Want more help?</p>
+      <h2 id="nx-h">Two free ways to keep going.</h2>
     </div>
-    <div class="offer-actions">
-      <a class="hp-btn hp-btn-solid" href="/quote-tool/">Get My Instant Quote</a>
-      <a class="tl" href="/layout/">Or start My Layout · $29</a>
-      <a class="tl" href="/packages/aetherion-max/">See the $9,997 Theater Package</a>
+    <div class="next-grid">
+      <article class="next-card">
+        <h3>Smart Home Club</h3>
+        <p>Join our weekly live Q&amp;A, get regular tech updates from Greg and Matt, and talk with other homeowners about their projects.</p>
+        <a class="text-link" href="/club/">Join the Free Club ›</a>
+      </article>
+      <article class="next-card">
+        <h3>Instant Quote Tool</h3>
+        <p>Answer a few quick questions about your home or theater and see a realistic budget range in a couple of minutes.</p>
+        <a class="text-link" href="/quote-tool/">Try the Free Quote Tool ›</a>
+      </article>
     </div>
   </div>
 </section>
@@ -178,38 +249,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </footer>
 
-<script>
-const KIT_FORM_ID = '10294616';
-document.getElementById('guides-form').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  const btn = document.getElementById('submit-btn');
-  const firstName = this.querySelector('input[name="first_name"]').value.trim();
-  const email = this.querySelector('input[name="email_address"]').value.trim();
-  if (!firstName || !email) return;
-  btn.disabled = true;
-  btn.textContent = 'One moment…';
-  if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: 'Free Guides' }); }
-  const body = new URLSearchParams({
-    'email_address': email,
-    'fields[first_name]': firstName
-  }).toString();
-  try {
-    await fetch('https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions', {
-      method: 'POST', mode: 'no-cors',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body
-    });
-  } catch (err) { console.error('Kit submission error:', err); }
-  this.hidden = true;
-  const fine = this.parentElement && this.parentElement.querySelector('.fine2');
-  if (fine) fine.hidden = true;
-  const after = document.getElementById('after');
-  after.hidden = false;
-  after.classList.add('is-on');
-  after.scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
-</script>
-<script src="/assets/hp.js?v=learnapple1"></script>
-<script src="/assets/chrome-apple.js?v=learnapple1"></script>
+<script src="/assets/hp.js?v=guidesapple1"></script>
+<script src="/assets/chrome-apple.js?v=guidesapple1"></script>
 </body>
 </html>

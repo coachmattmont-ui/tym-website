@@ -363,7 +363,9 @@ test('form ids match the pages that post to Kit', () => {
   assert.match(theater, /KIT_FORM_QUALIFIED = '9802203'/);
   assert.match(theater, /KIT_FORM_WARMUP\s+= '9802227'/);
   assert.match(quote, /KIT_FORM_ID = '10094626'/);
-  assert.match(guides, /KIT_FORM_ID = '10294616'/);
+  assert.equal(guides.includes('KIT_FORM_ID'), false);
+  assert.equal(guides.includes('10294616'), false);
+  assert.equal(guides.includes('guides-form'), false);
   assert.match(bundle, /app\.kit\.com\/forms\/9445280\/subscriptions/);
   assert.match(order, /KIT_FORM_ORDER = '9860945'/);
   assert.match(notAFit, /KIT_FORM_WARMUP = '9802227'/);
