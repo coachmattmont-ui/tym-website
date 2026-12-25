@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home-apple.css?v=228c347">
-<link rel="stylesheet" href="/assets/service-apple.css?v=228c347">
+<link rel="stylesheet" href="/assets/home-apple.css?v=learnapple1">
+<link rel="stylesheet" href="/assets/service-apple.css?v=learnapple1">
 
 <!-- Meta Pixel Code -->
 <script>
@@ -57,9 +57,11 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <li><a href="/design-service/" aria-current="page">Work With Us</a></li>
       <li><a href="/learn/">Learn</a></li>
     </ul>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
-      <span></span><span></span>
-    </button>
+    <div class="nav-end">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 <main>
@@ -175,17 +177,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </footer>
 
-<script>
-(function(){
-  var t=document.getElementById('nav-toggle'), n=document.getElementById('nav'), m=document.getElementById('nav-menu');
-  t.addEventListener('click',function(){
-    var open=n.classList.toggle('open');
-    t.classList.toggle('open',open);
-    t.setAttribute('aria-expanded',open?'true':'false');
-  });
-  m.addEventListener('click',function(e){ if(e.target.tagName==='A'){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); } });
-})();
-</script>
-<script src="/assets/hp.js?v=228c347"></script>
+<script src="/assets/hp.js?v=learnapple1"></script>
+<script src="/assets/chrome-apple.js?v=learnapple1"></script>
 </body>
 </html>

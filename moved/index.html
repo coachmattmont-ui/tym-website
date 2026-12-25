@@ -145,30 +145,26 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
 posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only'});
 </script>
 <!-- End PostHog -->
+<link rel="stylesheet" href="/assets/chrome-apple.css?v=learnapple1">
 </head>
-<body class="page-moved">
+<body class="apple-chrome page-moved">
 
-<nav class="tym-nav" aria-label="Main">
-  <div class="wrap">
-    <a href="/" class="logo tym-logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
     <ul class="nav-menu" id="nav-menu">
-      <li class="nav-mobile-cta"><a href="/layout/">Start My Layout · $29</a></li>
-      <li><a href="/packages/aetherion-max/">Theater Package</a></li>
-      <li><a href="/design-service/">Custom Design</a></li>
+      <li><a href="/theater/">Theaters</a></li>
+      <li><a href="/smart-home/">Smart Home</a></li>
+      <li><a href="/design-service/">Work With Us</a></li>
       <li><a href="/learn/">Learn</a></li>
-      <li><a href="/club/">Club</a></li>
-      <li><a href="/about/">About</a></li>
     </ul>
-    <div class="nav-right">
-      <a href="/layout/" class="btn"><span class="cta-long">Start My Layout · $29</span><span class="cta-short">Layout · $29</span></a>
+    <div class="nav-end">
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span>
       </button>
     </div>
   </div>
-</nav>
+</header>
 
 <main>
   <div class="moved">
@@ -198,62 +194,52 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </main>
 
-<footer class="tym-footer">
-  <div class="tym-footer-wrap">
-    <div class="tym-footer-grid">
-      <div class="tym-footer-col1">
-        <a href="/" class="tym-footer-brand tym-footer-logo"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="156" height="44"></a>
-        <p class="tym-footer-tagline">Smart home &amp; theater design, Utah-based, delivered nationwide.</p>
-        <div class="tym-footer-contact">
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="156" height="44"></a>
+        <p class="tagline">Smart home &amp; theater design, Utah-based, delivered nationwide.</p>
+        <div class="contact">
           <a href="mailto:design@tymhomes.com">design@tymhomes.com</a>
           <a href="tel:+18017831958">(801) 783-1958</a>
         </div>
-        <div class="tym-footer-ctas">
-          <a href="/quote-tool/" class="tym-btn">Get My Instant Quote</a>
-        </div>
+        <a href="/quote-tool/" class="quote-btn">Get My Instant Quote</a>
       </div>
-      <div>
-        <div class="tym-footer-heading">Services</div>
+      <div class="footer-col">
+        <div class="footer-heading">Services</div>
         <ul>
           <li><a href="/quote-tool/">Instant Quote</a></li>
+          <li><a href="/layout/">Layout Tool · $29</a></li>
           <li><a href="/packages/aetherion-max/">Theater Package</a></li>
-          <li><a href="/design-service/">Custom Design</a></li>
+          <li><a href="/theater/">Theater Design</a></li>
+          <li><a href="/design-service/">Work With Us</a></li>
           <li><a href="/dealer/">For Dealers</a></li>
         </ul>
       </div>
-      <div>
-        <div class="tym-footer-heading">Learn</div>
+      <div class="footer-col">
+        <div class="footer-heading">Learn</div>
         <ul>
-          <li><a href="/learn/">Blog</a></li>
+          <li><a href="/learn/">Learn</a></li>
           <li><a href="/guides/">Free Guides</a></li>
           <li><a href="/free-bundle/">Free Wiring Bundle</a></li>
           <li><a href="https://www.youtube.com/@SmartHomeBrothers" target="_blank" rel="noopener">YouTube</a></li>
           <li><a href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Smart Home Club</a></li>
         </ul>
       </div>
-      <div>
-        <div class="tym-footer-heading">Company</div>
+      <div class="footer-col">
+        <div class="footer-heading">Company</div>
         <ul>
           <li><a href="/about/">About</a></li>
+          <li><a href="/club/">Community</a></li>
           <li><a href="/faq/">FAQ</a></li>
         </ul>
       </div>
     </div>
-    <div class="tym-footer-bottom">© 2026 Tym, LLC · SmartHome Brothers™</div>
+    <div class="footer-bottom">© 2026 Tym, LLC · SmartHome Brothers™</div>
   </div>
 </footer>
 
-<script>
-(function() {
-  var toggle = document.getElementById('nav-toggle');
-  var menu   = document.getElementById('nav-menu');
-  if (!toggle || !menu) return;
-  function closeMenu() { menu.classList.remove('open'); toggle.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
-  function openMenu()  { menu.classList.add('open'); toggle.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
-  toggle.addEventListener('click', function() { menu.classList.contains('open') ? closeMenu() : openMenu(); });
-  menu.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMenu); });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
-})();
-</script>
+<script src="/assets/chrome-apple.js?v=learnapple1"></script>
 </body>
 </html>

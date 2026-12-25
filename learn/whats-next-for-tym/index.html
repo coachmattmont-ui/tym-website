@@ -12,7 +12,11 @@
 <meta property="og:url" content="https://tymhomes.com/learn/whats-next-for-tym/">
 <meta property="og:image" content="https://tymhomes.com/images/learn/smarthome-brothers-back.jpg">
 <meta name="twitter:card" content="summary_large_image">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/home-apple.css?v=learnapple1">
+<link rel="stylesheet" href="/assets/blog-apple.css?v=learnapple1">
 
 <!-- Meta Pixel -->
 <script>
@@ -27,96 +31,6 @@ fbq('init','522485526738484');fbq('track','PageView');
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"We're Back — and This Time, Fun's the Priority","description":"After a few years off, the SmartHome Brothers are back — diving into AI and home tech, sharing what they learn, and designing a few media rooms along the way.","image":"https://tymhomes.com/images/learn/smarthome-brothers-back.jpg","datePublished":"2026-08-15","author":{"@type":"Person","name":"Matt Montgomery","worksFor":{"@type":"Organization","name":"Tym — SmartHome Brothers"}},"publisher":{"@type":"Organization","name":"Tym — SmartHome Brothers","url":"https://tymhomes.com","telephone":"+1-801-783-1958"}}
 </script>
-
-<style>
-  /* NAV — universal, sticky, with mobile hamburger */
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  :root{
-    --bg:var(--tym-bg);--surface:var(--tym-bg-card);--text:var(--tym-text);--body:var(--tym-text-soft);--sec:var(--tym-text-muted);--ter:rgba(18,18,18,.62);--faint:rgba(18,18,18,.55);
-    --line:var(--tym-border);--line2:var(--tym-border-strong);
-    --accent:#7D6232;--accent-tint:rgba(16,55,71,.08);--accent-bd:rgba(16,55,71,.22);
-    --gut:clamp(20px,5vw,40px);
-    --sans:var(--tym-font);
-    --serif:var(--tym-font);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:var(--accent);text-decoration:none;transition:color .18s ease,opacity .18s ease}
-  a:hover{color:var(--text)}
-  .serif-i{font-family:inherit;font-style:normal;font-weight:inherit;color:var(--tym-accent-strong)}
-
-  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:90}
-
-  header{position:sticky;top:0;z-index:80;height:60px;display:flex;align-items:center;background:#fff;border-bottom:1px solid var(--line)}
-  header .hwrap{max-width:1320px;margin:0 auto;padding:0 var(--gut);width:100%;display:flex;align-items:center;justify-content:space-between}
-  .brand{display:flex;align-items:baseline;gap:8px;color:var(--text)}
-  .brand b{font-size:15px;font-weight:600;letter-spacing:-0.01em}
-  .brand span{font-size:13px;color:var(--sec)}
-  
-  
-  
-  .pill-cta{height:32px;display:inline-flex;align-items:center;padding:0 18px;border-radius:0;background:transparent;color:#121212 !important;border:1px solid #121212;font-size:13.5px;font-weight:700;white-space:nowrap}
-  .pill-cta:hover{background:var(--accent)}
-  
-
-  .ahead{max-width:1000px;margin:0 auto;padding:clamp(56px,9vw,96px) var(--gut) 0}
-  .crumb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sec)}
-  .crumb a{color:var(--accent)}
-  h1{font-size:clamp(38px,7vw,62px);line-height:1.02;letter-spacing:-0.035em;font-weight:500;max-width:24ch;margin:18px 0 22px}
-  .dek{font-size:clamp(18px,2.4vw,21px);line-height:1.5;color:var(--sec);max-width:54ch}
-  .byline{display:flex;align-items:center;gap:12px;margin-top:30px}
-  .byline img{width:42px;height:42px;border-radius:999px;object-fit:cover;background:var(--surface)}
-  .byline .bn{font-size:13.5px;font-weight:500}
-  .byline .bm{font-size:13px;color:var(--ter)}
-
-  .hero{max-width:1240px;margin:clamp(32px,5vw,48px) auto 0;padding:0 var(--gut)}
-  .hero figure{border-radius:20px;overflow:hidden;aspect-ratio:2/1;background:var(--surface)}
-  .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
-  .hero figcaption{font-size:13px;color:var(--faint);margin-top:14px}
-
-  .body{max-width:680px;margin:0 auto;padding:clamp(48px,7vw,78px) var(--gut) 0}
-  .body p{font-size:18.5px;line-height:1.68;color:var(--body);margin-bottom:26px}
-  .body p.first{font-size:20px;line-height:1.6}
-  .body p.first::first-letter{font-family:var(--tym-font);font-style:normal;font-weight:700;font-size:58px;line-height:.8;color:var(--accent);float:left;margin:8px 12px 0 0}
-  .pullquote{margin:44px 0;border-left:2px solid var(--accent);padding-left:26px;font-family:var(--tym-font);font-style:normal;font-weight:500;font-size:26px;line-height:1.28;letter-spacing:-0.015em;color:var(--text)}
-
-  .cta{max-width:1000px;margin:clamp(56px,8vw,96px) auto 0;padding:0 var(--gut)}
-  .cta .inner{border-top:1px solid var(--line);padding-top:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
-  .cta h2{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-0.03em;font-weight:500;max-width:26ch}
-  .cta .cdek{font-size:16.5px;color:var(--sec);margin-top:12px;max-width:42ch}
-  .cta-pill{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;background:var(--accent);color:#fff !important;font-weight:600;font-size:16px;white-space:nowrap}
-  .cta-pill:hover{background:var(--text)}
-
-  
-  
-</style>
-<style>
-  /* Instant-quote CTA: long label on desktop, short on phones */
-  
-  
-  
-  
-</style>
-<link rel="stylesheet" href="/assets/site.css?v=228c347">
 <!-- PostHog -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -125,105 +39,125 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 <!-- End PostHog -->
 </head>
 <body>
-<div class="progress" id="progress"></div>
-
-<nav class="tym-nav" aria-label="Main">
-  <div class="wrap">
-    <a href="/" class="logo tym-logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
     <ul class="nav-menu" id="nav-menu">
-      <li class="nav-mobile-cta"><a href="/layout/" data-hp="hero">Start My Layout · $29</a></li>
       <li><a href="/theater/">Theaters</a></li>
       <li><a href="/smart-home/">Smart Home</a></li>
-      <li><a href="/design-service/#pricing">Design Help</a></li>
+      <li><a href="/design-service/">Work With Us</a></li>
       <li><a href="/learn/" aria-current="page">Learn</a></li>
     </ul>
-    <div class="nav-right">
-      <a href="/layout/" class="btn" data-hp="hero"><span class="cta-long">Start My Layout · $29</span><span class="cta-short">Layout · $29</span></a>
+    <div class="nav-end">
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span>
       </button>
     </div>
   </div>
-</nav>
+</header>
 
-<div class="ahead">
-  <div class="crumb"><a href="/learn/">Learn</a> / Studio Notes</div>
-  <h1>We took a few years off. Now we're <span class="serif-i">back</span>.</h1>
-  <p class="dek">Where we've been, why we paused, and what's next — simpler, more fun, and all about sharing with you.</p>
-  <div class="byline">
-    <img src="/images/Matt.webp" alt="Matt Montgomery">
-    <div>
-      <div class="bn">Matt Montgomery</div>
-      <div class="bm">Aug 15, 2026 · 2 min read</div>
+<main>
+<article>
+  <header class="art-head">
+    <a class="art-back" href="/learn/">‹ All articles</a>
+    <p class="eyebrow">Studio Notes</p>
+    <h1>We took a few years off. Now we're back.</h1>
+    <p class="dek">Where we've been, why we paused, and what's next — simpler, more fun, and all about sharing with you.</p>
+    <div class="art-byline">
+      <img src="/images/Matt.webp" alt="Matt Montgomery">
+      <div>
+        <div class="bn">Matt Montgomery</div>
+        <div class="bm">Aug 15, 2026 · 2 min read</div>
+      </div>
     </div>
+  </header>
+
+  <div class="art-hero">
+    <figure>
+      <img src="/images/learn/smarthome-brothers-back.webp" alt="The SmartHome Brothers standing outdoors with a stack of TruAudio landscape speaker boxes">
+      <figcaption>The SmartHome Brothers, back with a stack of TruAudio landscape speaker boxes.</figcaption>
+    </figure>
   </div>
-</div>
 
-<div class="hero">
-  <figure>
-    <img src="/images/learn/smarthome-brothers-back.webp" alt="The SmartHome Brothers standing outdoors with a stack of TruAudio landscape speaker boxes">
-  </figure>
-</div>
-
-<article class="body">
-  <p class="first">I took a few years off, and I'm diving back in, learning what's new, and sharing all of it with you. This should be fun — actually, fun is one of the priorities this time around.</p>
-
-  <p>A lot of you reached out asking where we've been. Honestly? We just burned out, for a lot of reasons. Much of it was self-inflicted, but not all. If you're really curious, you can read our latest post over on <a href="https://www.instagram.com/p/DcEqOiGg6Qx/" target="_blank" rel="noopener">Instagram here</a>.</p>
-
-  <div class="pullquote">Fun is one of the priorities this time around.</div>
-
-  <p>What's more interesting is that we're back — and really, <em>I'm</em> back. I'm intrigued with the intersection of AI and home tech, fascinated to see where it's all going, and genuinely excited to dive back in.</p>
-
-  <p>We've also simplified our approach a lot. If you're looking for the Design Service, just book a quick 15-minute call with me <a href="https://calendly.com/smartdesigns/quick-call-project-review" target="_blank" rel="noopener">right here</a>.</p>
-
-  <p>Wondering if we'll install your new system? We might — but honestly, we only plan to take on one or two installs a year now, and mostly for the fun.</p>
-
-  <p>The goal this time is simple: share what we learn with you, and design a few great media rooms along the way. Simple, hopefully helpful, and for sure fun.</p>
-
-  <p>Looking forward to seeing you here.</p>
+  <div class="art-body">
+    <p>I took a few years off, and I'm diving back in, learning what's new, and sharing all of it with you. This should be fun — actually, fun is one of the priorities this time around.</p>
+    <p>A lot of you reached out asking where we've been. Honestly? We just burned out, for a lot of reasons. Much of it was self-inflicted, but not all. If you're really curious, you can read our latest post over on <a href="https://www.instagram.com/p/DcEqOiGg6Qx/" target="_blank" rel="noopener">Instagram here</a>.</p>
+    <div class="pullquote">Fun is one of the priorities this time around.</div>
+    <p>What's more interesting is that we're back — and really, <em>I'm</em> back. I'm intrigued with the intersection of AI and home tech, fascinated to see where it's all going, and genuinely excited to dive back in.</p>
+    <p>We've also simplified our approach a lot. If you're looking for the Design Service, just book a quick 15-minute call with me <a href="https://calendly.com/smartdesigns/quick-call-project-review" target="_blank" rel="noopener">right here</a>.</p>
+    <p>Wondering if we'll install your new system? We might — but honestly, we only plan to take on one or two installs a year now, and mostly for the fun.</p>
+    <p>The goal this time is simple: share what we learn with you, and design a few great media rooms along the way. Simple, hopefully helpful, and for sure fun.</p>
+    <p>Looking forward to seeing you here.</p>
+  </div>
 </article>
 
-<section class="tym-post-cta" aria-label="Get a quote">
-  <div class="tym-post-cta-box">
-    <p class="tym-post-cta-eyebrow">YourTech by TYM</p>
-    <h2>See what your setup would cost.</h2>
-    <p>Answer a few quick taps and get an instant price range for your theater, music, TV, lighting and Wi‑Fi. Zero wait.</p>
-    <div class="tym-post-cta-actions">
-      <a class="tym-btn tym-btn-lg" href="/quote-tool/">Get My Instant Quote</a>
-      <a class="tym-post-cta-link" href="/packages/aetherion-max/">Or see the $9,997 Aetherion Max Theater Package →</a>
+<div class="author-bio">
+  <img src="/images/Matt.webp" alt="Matt Montgomery" loading="lazy">
+  <p><b>Matt Montgomery</b>, co-founder and design lead at Tym. The Montgomery brothers started Tym in 2009. Today Matt and Greg lead the company. <a href="/about/">Our story</a></p>
+</div>
+
+<section class="art-cta" aria-labelledby="cta-h">
+  <div class="card">
+    <h2 id="cta-h">Want help planning your own home?</h2>
+    <div class="acts">
+      <a class="text-link" href="/layout/">Build My Layout - $29 ›</a>
+      <a class="text-link" href="https://calendly.com/smartdesigns/design-service-call" target="_blank" rel="noopener">Book a Design Call - $150 ›</a>
     </div>
   </div>
 </section>
 
-<footer class="tym-footer">
-  <div class="tym-footer-wrap">
-    <div class="tym-footer-grid">
-      <div class="tym-footer-col1">
-        <a href="/" class="tym-footer-brand tym-footer-logo"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="156" height="44"></a>
-        <p class="tym-footer-tagline">Smart home &amp; theater design, Utah-based, delivered nationwide.</p>
-        <div class="tym-footer-contact">
+<section class="more-learn" aria-labelledby="more-h">
+  <div class="wrap">
+    <h2 id="more-h">More from Learn.</h2>
+    <div class="learn-grid">
+      <a class="learn-card" href="/learn/awol-ust-projector-cost/">
+        <div class="th"><img src="/images/theater-loft.webp" alt="AWOL ultra short throw projector media room setup" loading="lazy"></div>
+        <p class="meta">Media Rooms · Sep 7, 2026 · 6 min</p>
+        <h3>What does an AWOL ultra short throw projector cost?</h3>
+        <p>A big screen without construction: real 2026 prices for projector, floor-rise screen, surround, and cabinet.</p>
+      </a>
+      <div class="learn-card soon">
+        <div class="th"><span class="soon-pill">Coming soon</span><img src="/images/theater-open.webp" alt="Open-concept media room with seating" loading="lazy"></div>
+        <p class="meta">Media Rooms</p>
+        <h3>The no-construction home theater</h3>
+        <p>UST projector plus wireless sound in a room you already have.</p>
+      </div>
+      <div class="learn-card soon">
+        <div class="th"><span class="soon-pill">Coming soon</span><img src="/images/bocaraton.webp" alt="Custom dedicated home theater" loading="lazy"></div>
+        <p class="meta">Custom Theaters</p>
+        <h3>Media room vs dedicated theater</h3>
+        <p>Which one do you want? How to decide before you build.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="156" height="44"></a>
+        <p class="tagline">Smart home &amp; theater design, Utah-based, delivered nationwide.</p>
+        <div class="contact">
           <a href="mailto:design@tymhomes.com">design@tymhomes.com</a>
           <a href="tel:+18017831958">(801) 783-1958</a>
         </div>
-        <div class="tym-footer-ctas">
-          <a href="/quote-tool/" class="tym-btn">Get My Instant Quote</a>
-        </div>
+        <a href="/quote-tool/" class="quote-btn">Get My Instant Quote</a>
       </div>
-      <div>
-        <div class="tym-footer-heading">Services</div>
+      <div class="footer-col">
+        <div class="footer-heading">Services</div>
         <ul>
           <li><a href="/quote-tool/">Instant Quote</a></li>
           <li><a href="/layout/">Layout Tool · $29</a></li>
           <li><a href="/packages/aetherion-max/">Theater Package</a></li>
           <li><a href="/theater/">Theater Design</a></li>
-          <li><a href="/design-service/">Design Service</a></li>
+          <li><a href="/design-service/">Work With Us</a></li>
           <li><a href="/dealer/">For Dealers</a></li>
         </ul>
       </div>
-      <div>
-        <div class="tym-footer-heading">Learn</div>
+      <div class="footer-col">
+        <div class="footer-heading">Learn</div>
         <ul>
           <li><a href="/learn/">Learn</a></li>
           <li><a href="/guides/">Free Guides</a></li>
@@ -232,8 +166,8 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
           <li><a href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Smart Home Club</a></li>
         </ul>
       </div>
-      <div>
-        <div class="tym-footer-heading">Company</div>
+      <div class="footer-col">
+        <div class="footer-heading">Company</div>
         <ul>
           <li><a href="/about/">About</a></li>
           <li><a href="/club/">Community</a></li>
@@ -241,34 +175,11 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         </ul>
       </div>
     </div>
-    <div class="tym-footer-bottom">© 2026 Tym, LLC · SmartHome Brothers™</div>
+    <div class="footer-bottom">© 2026 Tym, LLC · SmartHome Brothers™</div>
   </div>
 </footer>
 
-<script>
-(function(){
-  var bar=document.getElementById("progress");
-  window.addEventListener("scroll",function(){
-    var h=document.documentElement.scrollHeight-window.innerHeight;
-    var p=h>0?(window.scrollY/h)*100:0;
-    bar.style.width=Math.min(p,100)+"%";
-  },{passive:true});
-})();
-</script>
-
-<script>
-// Universal nav — mobile hamburger toggle
-(function() {
-  var toggle = document.getElementById('nav-toggle');
-  var menu   = document.getElementById('nav-menu');
-  if (!toggle || !menu) return;
-  function closeMenu() { menu.classList.remove('open'); toggle.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
-  function openMenu()  { menu.classList.add('open'); toggle.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
-  toggle.addEventListener('click', function() { menu.classList.contains('open') ? closeMenu() : openMenu(); });
-  menu.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMenu); });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
-})();
-</script>
-
+<script src="/assets/chrome-apple.js?v=learnapple1"></script>
+<script src="/assets/hp.js?v=learnapple1"></script>
 </body>
 </html>

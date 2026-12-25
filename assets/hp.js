@@ -46,6 +46,7 @@
   });
 
   if (!document.body || !document.body.classList.contains('hp')) return;
+  if (document.getElementById('nav')) return;
   var toggle = document.getElementById('nav-toggle');
   var menu = document.getElementById('nav-menu');
   if (!toggle || !menu) return;
