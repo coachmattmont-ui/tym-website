@@ -10,425 +10,17 @@
 <meta property="og:description" content="Download the free Prewire Quick Guide and How To Wire Your Smart Home ebook. Plain-English wiring help for new builds and renovations.">
 <meta property="og:url" content="https://tymhomes.com/free-bundle/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://tymhomes.com/images/DesignSample.webp">
+<meta property="og:image" content="https://tymhomes.com/images/guides/how-to-prewire.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<style>
-  /* NAV — universal, sticky, with mobile hamburger */
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+<link rel="preload" as="image" href="/images/guides/how-to-prewire.webp" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/home-apple.css?v=bundleapple1">
+<link rel="stylesheet" href="/assets/chrome-apple.css?v=bundleapple1">
+<link rel="stylesheet" href="/assets/free-bundle-apple.css?v=bundleapple1">
 
-  :root {
-    --bg: #FFFFFF;
-    --bg-elev: #F3F3F3;
-    --bg-card: #FFFFFF;
-    --bg-soft: #F3F3F3;
-    --border: rgba(18,18,18,.12);
-    --border-strong: rgba(18,18,18,.22);
-    --text: #121212;
-    --text-muted: rgba(18,18,18,.75);
-    --text-soft: rgba(18,18,18,.75);
-    --accent: #103747;
-    --accent-soft: rgba(16,55,71,.1);
-    --accent-strong: #7D6232;
-    --success: #3ec48a;
-    --max-width: 1140px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: Lato, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
-
-  /* MINIMAL HEADER — no nav, this is a single-purpose page */
-  header {
-    padding: 22px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; }
-  .logo { font-weight: 700; font-size: 19px; letter-spacing: -0.01em; }
-  .logo span { color: var(--accent); }
-  .header-meta {
-    color: var(--text-muted);
-    font-size: 13px;
-  }
-
-  .btn {
-    display: inline-block;
-    background: var(--accent);
-    color: #ffffff;
-    padding: 13px 22px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 15px;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    font-family: inherit;
-  }
-  .btn:hover { background: var(--accent-strong); transform: translateY(-1px); }
-  .btn-lg { padding: 16px 28px; font-size: 16px; }
-  .btn-block { display: block; width: 100%; text-align: center; }
-
-  /* HERO */
-  .hero {
-    padding: 70px 0 60px;
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.08), transparent 60%),
-      var(--bg);
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 60px;
-    align-items: center;
-  }
-  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
-
-  .eyebrow {
-    display: inline-block;
-    background: var(--accent-soft);
-    color: var(--accent-strong);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    margin-bottom: 22px;
-    border: 1px solid var(--accent-soft);
-    text-transform: uppercase;
-  }
-
-  h1 {
-    font-size: clamp(34px, 4.5vw, 52px);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
-    margin-bottom: 22px;
-  }
-  h1 .accent { color: var(--accent); }
-
-  .hero-sub {
-    font-size: 19px;
-    color: var(--text-muted);
-    margin-bottom: 32px;
-    line-height: 1.55;
-  }
-
-  .hero-list {
-    list-style: none;
-    margin-bottom: 36px;
-  }
-  .hero-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    color: var(--text-soft);
-    font-size: 16px;
-    padding: 9px 0;
-  }
-  .hero-list li::before {
-    content: "✓";
-    color: var(--accent);
-    font-weight: 700;
-    flex-shrink: 0;
-    background: var(--accent-soft);
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    margin-top: 2px;
-  }
-
-  /* FORM CARD */
-  .form-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px 30px;
-    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.5);
-  }
-  .form-card h2 {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .form-card .form-sub {
-    color: var(--text-muted);
-    font-size: 14px;
-    margin-bottom: 22px;
-  }
-  .form-row { margin-bottom: 14px; }
-  .form-row label {
-    display: block;
-    color: var(--text-soft);
-    font-size: 13px;
-    font-weight: 500;
-    margin-bottom: 6px;
-  }
-  .form-row input {
-    width: 100%;
-    background: var(--bg);
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    padding: 14px 16px;
-    color: var(--text);
-    font-size: 15px;
-    font-family: inherit;
-    transition: border-color 0.15s ease;
-  }
-  .form-row input:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-  .form-fineprint {
-    color: var(--text-muted);
-    font-size: 12px;
-    text-align: center;
-    margin-top: 14px;
-  }
-
-  /* COVER MOCKUP — alternative visual instead of form */
-  .deliverable-preview {
-    background:
-      linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(11, 13, 16, 0.4)),
-      #2a3340;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 30px 24px;
-    margin-bottom: 22px;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 13px;
-  }
-  .deliverable-preview .preview-headline {
-    color: var(--text);
-    font-weight: 700;
-    font-size: 15px;
-    margin-bottom: 8px;
-  }
-
-  /* PRESS / TRUST STRIP */
-  .trust-strip {
-    padding: 36px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: var(--bg-elev);
-  }
-  .trust-label {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-  .trust-row {
-    display: flex;
-    gap: 36px;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    opacity: 0.7;
-  }
-  .trust-logo {
-    color: var(--text-soft);
-    font-weight: 600;
-    font-size: 13px;
-    letter-spacing: 0.02em;
-    padding: 6px 12px;
-    border: 1px solid var(--border-strong);
-    border-radius: 5px;
-  }
-
-  /* WHAT'S INSIDE */
-  .section { padding: 80px 0; }
-  .section + .section { border-top: 1px solid var(--border); }
-  .section-head { text-align: center; margin-bottom: 48px; }
-  .section-tag {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  h2 {
-    font-size: clamp(28px, 4vw, 38px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin-bottom: 14px;
-  }
-  .section-sub {
-    color: var(--text-muted);
-    font-size: 17px;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .inside-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    max-width: 920px;
-    margin: 0 auto;
-  }
-  @media (max-width: 700px) { .inside-grid { grid-template-columns: 1fr; } }
-  .inside-card {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px 24px;
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-  .inside-num {
-    background: var(--accent-soft);
-    color: var(--accent);
-    width: 36px; height: 36px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 15px;
-    flex-shrink: 0;
-  }
-  .inside-card h3 {
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-  .inside-card p {
-    color: var(--text-muted);
-    font-size: 14px;
-  }
-
-  /* AUTHOR / TRUST */
-  .author {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 48px;
-    align-items: center;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 40px;
-  }
-  @media (max-width: 800px) { .author { grid-template-columns: 1fr; gap: 28px; } }
-  .author-img {
-    background:
-      linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(11, 13, 16, 0.4)),
-      #2a3340;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    aspect-ratio: 1/1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    font-size: 13px;
-    text-align: center;
-    padding: 16px;
-    position: relative;
-    overflow: hidden;
-  }
-  .author-img img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .author h2 {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    margin-bottom: 12px;
-  }
-  .author p {
-    color: var(--text-soft);
-    font-size: 15px;
-    margin-bottom: 10px;
-  }
-
-  /* SECONDARY CTA */
-  .cta-band {
-    background: #F3F3F3;
-    border: 1px solid var(--accent-soft);
-    border-radius: 18px;
-    padding: 56px 40px;
-    text-align: center;
-  }
-  .cta-band h2 { margin-bottom: 14px; max-width: 600px; margin-left: auto; margin-right: auto; }
-  .cta-band p { color: var(--text-soft); font-size: 17px; margin-bottom: 28px; max-width: 540px; margin-left: auto; margin-right: auto; }
-  .cta-form {
-    display: flex;
-    gap: 10px;
-    max-width: 480px;
-    margin: 0 auto;
-  }
-  @media (max-width: 600px) { .cta-form { flex-direction: column; } }
-  .cta-form input {
-    flex: 1;
-    background: var(--bg);
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    padding: 14px 16px;
-    color: var(--text);
-    font-size: 15px;
-    font-family: inherit;
-  }
-  .cta-form input:focus { outline: none; border-color: var(--accent); }
-
-  /* FAQ */
-  .faq-list { max-width: 720px; margin: 0 auto; }
-  .faq-item {
-    border-bottom: 1px solid var(--border);
-    padding: 22px 0;
-  }
-  .faq-q {
-    font-weight: 600;
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .faq-a {
-    color: var(--text-muted);
-    font-size: 15px;
-  }
-
-  /* FOOTER */
-  
-  
-
-</style>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -455,25 +47,44 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   gtag('config', 'G-C44FWQVXVS');
 </script>
 <!-- End Google tag -->
-<style>
-  /* Instant-quote CTA: long label on desktop, short on phones */
-  
-  
-  
-  
-</style>
-<link rel="stylesheet" href="/assets/site.css?v=228c347">
 <!-- PostHog -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only'});
 </script>
 <!-- End PostHog -->
-<link rel="stylesheet" href="/assets/chrome-apple.css?v=learnapple1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://tymhomes.com/free-bundle/#webpage",
+  "name": "Free Smart Home Wiring Bundle",
+  "url": "https://tymhomes.com/free-bundle/",
+  "description": "Download the free Prewire Quick Guide and How To Wire Your Smart Home ebook. Plain-English wiring help for new builds and renovations.",
+  "isPartOf": { "@id": "https://tymhomes.com/#organization" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": "Free wiring bundle downloads",
+    "numberOfItems": 2,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Prewire Quick Guide",
+        "url": "https://tymhomes.com/downloads/prewire-quick-guide.pdf"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "How To Wire Your Smart Home",
+        "url": "https://tymhomes.com/downloads/wire-your-smart-home.pdf"
+      }
+    ]
+  }
+}
+</script>
 </head>
-<body class="apple-chrome">
-
-<!-- MINIMAL HEADER -->
+<body>
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a href="/" class="logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
@@ -492,170 +103,140 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </header>
 
-<!-- HERO + FORM -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">Free Bundle · Two Downloads</div>
-        <h1>How To Wire Your <span class="accent">Smart Home</span> — free guide + ebook.</h1>
-        <p class="hero-sub">Two free resources we put together for anyone planning a smart home build or renovation: the Prewire Quick Guide for the most common runs, and the full <em>How To Wire Your Smart Home</em> ebook. No upsell, no paywall.</p>
-        <ul class="hero-list">
-          <li>The Prewire Quick Guide — major runs by use case (TV, speakers, network, more)</li>
-          <li><em>How To Wire Your Smart Home</em> ebook — the long-form companion</li>
-          <li>Wire type, gauge, and use-case explanations in plain English</li>
-          <li>Useful for new construction, renovations, and retrofits</li>
-        </ul>
-      </div>
-
-      <div class="form-card">
-        <div class="deliverable-preview">
-          <div class="preview-headline">SMART HOME WIRING BUNDLE</div>
-          <div>Quick Guide + Ebook · The SmartHome Brothers™</div>
-        </div>
-        <h2>Get the free bundle</h2>
-        <div class="form-sub">Both PDFs sent to your inbox in under 60 seconds.</div>
-        <form action="https://app.kit.com/forms/9445280/subscriptions" method="post">
-          <div class="form-row">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email_address" placeholder="you@example.com" required>
-          </div>
-          <button type="submit" class="btn btn-block btn-lg">Send Me The Free Bundle →</button>
-          <div class="form-fineprint">No spam. Unsubscribe in one click. We hate that stuff too.</div>
-        </form>
-      </div>
+<main>
+<section class="fb-hero" aria-labelledby="fb-h">
+  <div class="wrap fb-hero-grid">
+    <div>
+      <p class="eyebrow">Free Bundle · Two Downloads</p>
+      <h1 id="fb-h">How To Wire Your Smart Home. Free guide + ebook.</h1>
+      <p class="sub">Two free resources we put together for anyone planning a smart home build or renovation: the Prewire Quick Guide for the most common runs, and the full How To Wire Your Smart Home ebook. No upsell, no paywall.</p>
+      <ul class="fb-checks" role="list">
+        <li>The Prewire Quick Guide for the most common runs</li>
+        <li>The full How To Wire Your Smart Home ebook</li>
+      </ul>
     </div>
-  </div>
-</section>
-
-<!-- TRUST STRIP -->
-<section class="trust-strip">
-  <div class="wrap">
-    <div class="trust-label">As Seen In</div>
-    <div class="trust-row">
-      <div class="trust-logo">KSL TV</div>
-      <div class="trust-logo">Residential Tech Today</div>
-      <div class="trust-logo">Technology Integrator</div>
-      <div class="trust-logo">Stereophile</div>
-      <div class="trust-logo">CE Pro</div>
-      <div class="trust-logo">Connected Design</div>
-    </div>
-  </div>
-</section>
-
-<!-- WHAT'S INSIDE -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">What's Inside</div>
-      <h2>Two resources, bundled into one free download.</h2>
-      <p class="section-sub">A quick reference for the most common runs, plus the long-form ebook for anyone who wants to go deeper.</p>
-    </div>
-    <div class="inside-grid">
-      <div class="inside-card">
-        <div class="inside-num">1</div>
-        <div>
-          <h3>The Prewire Quick Guide</h3>
-          <p>Major runs by use case — TV locations, speakers, network drops, cameras, lighting control. Skim it in 10 minutes.</p>
-        </div>
+    <div class="form-card">
+      <div class="form-covers">
+        <figure>
+          <img src="/images/guides/how-to-prewire.webp" alt="How To Wire Your Smart Home ebook cover" width="1024" height="768" fetchpriority="high">
+        </figure>
+        <figure>
+          <img src="/images/guides/prewire-quick-guide.webp" alt="Prewire Quick Guide cover" width="612" height="792">
+        </figure>
       </div>
-      <div class="inside-card">
-        <div class="inside-num">2</div>
-        <div>
-          <h3>How To Wire Your Smart Home (Ebook)</h3>
-          <p>The long-form companion — wire types, gauges, system explanations, and the principles behind every recommendation.</p>
-        </div>
-      </div>
-      <div class="inside-card">
-        <div class="inside-num">3</div>
-        <div>
-          <h3>Wire type cheat sheet</h3>
-          <p>Cat6A vs. Cat5e, 16/2 vs. 16/4 speaker, RG6 vs. fiber — when each applies and why.</p>
-        </div>
-      </div>
-      <div class="inside-card">
-        <div class="inside-num">4</div>
-        <div>
-          <h3>System-by-system breakdown</h3>
-          <p>Audio, video, network, lighting control, shades, cameras, access control, and Wi-Fi backbone.</p>
-        </div>
-      </div>
-      <div class="inside-card">
-        <div class="inside-num">5</div>
-        <div>
-          <h3>"Future you will thank past you"</h3>
-          <p>The low-cost runs that matter most when tech upgrades in 5 years.</p>
-        </div>
-      </div>
-      <div class="inside-card">
-        <div class="inside-num">6</div>
-        <div>
-          <h3>Common mistakes</h3>
-          <p>The prewire mistakes we see almost every week — and how to avoid them.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- AUTHOR -->
-<section class="section">
-  <div class="wrap">
-    <div class="author">
-      <div class="author-img">
-        <img src="/images/MattandGreg.webp" alt="Matt and Greg Montgomery — the SmartHome Brothers" loading="lazy">
-      </div>
-      <div>
-        <div class="section-tag">Written By</div>
-        <h2>The SmartHome Brothers™ — Matt &amp; Greg Montgomery.</h2>
-        <p>Since 2009, installing smart homes across all 50 states. 28 million+ views on YouTube. Featured in CE Pro, Residential Tech Today, and KSL.</p>
-        <p>These two resources are the starting point. When you want us on the project, book a $150 30-minute Design Call or see Work With Us — but most people just need a solid foundation, and that's what this bundle is for.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">Quick Answers</div>
-      <h2>Common questions</h2>
-    </div>
-    <div class="faq-list">
-      <div class="faq-item">
-        <div class="faq-q">Is it really free? What's the catch?</div>
-        <div class="faq-a">Really free. The "catch" is we'll email you occasionally with smart home tips, video links, and the occasional offer for our paid Design Service. Unsubscribe any time, one click.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">I'm not building a new house — is this still useful?</div>
-        <div class="faq-a">Yes. About half our readers are renovating or retrofitting. The checklist flags which prewires are still possible in an existing home (and which require ripping drywall).</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Do I have to be technical to use it?</div>
-        <div class="faq-a">No. It's written for homeowners. The terminology is explained, and the goal is that you can hand it to your electrician on day one.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">What if I want help going beyond the bundle?</div>
-        <div class="faq-a">Book a $150 30-minute Design Call, or see Work With Us for consulting and Design + Equipment. We can map a Custom Prewire Checklist to your floor plan — every wire, every drop, every device, by room.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SECONDARY CTA -->
-<section class="section">
-  <div class="wrap">
-    <div class="cta-band">
-      <h2>Last chance — grab the free bundle.</h2>
-      <p>Quick Guide + the full ebook. Free. We'll never sell your email, and you can unsubscribe with one click.</p>
-      <form class="cta-form" action="https://app.kit.com/forms/9445280/subscriptions" method="post">
-        <input type="email" name="email_address" placeholder="your@email.com" required>
-        <button type="submit" class="btn btn-lg">Send It To Me</button>
+      <h2>Get the free bundle</h2>
+      <p class="form-sub">Both PDFs sent to your inbox in under 60 seconds.</p>
+      <form action="https://app.kit.com/forms/9445280/subscriptions" method="post">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit" class="pill-btn">Send Me The Free Bundle</button>
+        <p class="form-fine">No spam. Unsubscribe in one click.</p>
       </form>
     </div>
   </div>
 </section>
+
+<section class="inside" aria-labelledby="in-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">What’s inside</p>
+      <h2 class="sec-h" id="in-h">Two resources, bundled into one free download.</h2>
+      <p class="sec-sub">A quick reference for the most common runs, plus the long-form ebook for anyone who wants to go deeper.</p>
+    </div>
+    <div class="res-grid">
+      <article class="res-card">
+        <div class="res-cover">
+          <img src="/images/guides/prewire-quick-guide.webp" alt="Prewire Quick Guide cover" width="612" height="792">
+        </div>
+        <div>
+          <h3>The Prewire Quick Guide</h3>
+          <p>Major runs by use case: TV locations, speakers, network drops, cameras, lighting control. Skim it in 10 minutes.</p>
+        </div>
+      </article>
+      <article class="res-card">
+        <div class="res-cover">
+          <img src="/images/guides/how-to-prewire.webp" alt="How To Wire Your Smart Home ebook cover" width="1024" height="768">
+        </div>
+        <div>
+          <h3>How To Wire Your Smart Home (Ebook)</h3>
+          <p>The long-form companion: wire types, gauges, system explanations, and the principles behind every recommendation.</p>
+        </div>
+      </article>
+    </div>
+    <ul class="points" role="list">
+      <li>
+        <h3>Wire type cheat sheet</h3>
+        <p>Cat6A vs. Cat5e, 16/2 vs. 16/4 speaker, RG6 vs. fiber: when each applies and why.</p>
+      </li>
+      <li>
+        <h3>System-by-system breakdown</h3>
+        <p>Audio, video, network, lighting control, shades, cameras, access control, and Wi-Fi backbone.</p>
+      </li>
+      <li>
+        <h3>"Future you will thank past you"</h3>
+        <p>The low-cost runs that matter most when tech upgrades in 5 years.</p>
+      </li>
+      <li>
+        <h3>Common mistakes</h3>
+        <p>The prewire mistakes we see almost every week, and how to avoid them.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="written" aria-labelledby="wr-h">
+  <div class="wrap">
+    <article class="author-card">
+      <div class="author-photo">
+        <img src="/images/MattandGreg.webp" alt="Matt and Greg Montgomery, the SmartHome Brothers" width="1284" height="1274">
+      </div>
+      <div>
+        <p class="eyebrow">Written by</p>
+        <h2 id="wr-h">The SmartHome Brothers™. Matt &amp; Greg Montgomery.</h2>
+        <p>Since 2009, installing smart homes across all 50 states. 28 million+ views on YouTube. Featured in CE Pro, Residential Tech Today, and KSL.</p>
+        <p>These two resources are the starting point. When you want us on the project, book a $150 30-minute Design Call or see Work With Us.</p>
+        <a class="text-link" href="/design-service/">Book a $150 Design Call ›</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Quick answers</p>
+      <h2 class="sec-h" id="faq-h">Common questions</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Is it really free? What's the catch?</summary>
+        <p>Really free. The "catch" is we'll email you occasionally with smart home tips, video links, and the occasional offer for our paid Design Service. Unsubscribe any time, one click.</p>
+      </details>
+      <details>
+        <summary>I'm not building a new house — is this still useful?</summary>
+        <p>Yes. About half our readers are renovating or retrofitting. The checklist flags which prewires are still possible in an existing home (and which require ripping drywall).</p>
+      </details>
+      <details>
+        <summary>Do I have to be technical to use it?</summary>
+        <p>No. It's written for homeowners. The terminology is explained, and the goal is that you can hand it to your electrician on day one.</p>
+      </details>
+      <details>
+        <summary>What if I want help going beyond the bundle?</summary>
+        <p>Book a $150 30-minute Design Call, or see <a href="/design-service/">Work With Us</a> for consulting and Design + Equipment. We can map a Custom Prewire Checklist to your floor plan: every wire, every drop, every device, by room.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="cta-h">
+  <h2 id="cta-h">Grab the free bundle.</h2>
+  <p class="sub">Quick Guide + the full ebook. Free. We'll never sell your email, and you can unsubscribe with one click.</p>
+  <form class="cta-form" action="https://app.kit.com/forms/9445280/subscriptions" method="post">
+    <input type="email" name="email_address" placeholder="your@email.com" autocomplete="email" aria-label="Email address" required>
+    <button type="submit" class="pill-btn">Send It To Me</button>
+  </form>
+</section>
+</main>
 
 <footer class="footer">
   <div class="wrap">
@@ -703,6 +284,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </footer>
 
-<script src="/assets/chrome-apple.js?v=learnapple1"></script>
+<script src="/assets/hp.js?v=bundleapple1"></script>
+<script src="/assets/chrome-apple.js?v=bundleapple1"></script>
 </body>
 </html>
