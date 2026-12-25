@@ -1,0 +1,109 @@
+/* Apple-style About page. Load after home-apple.css. */
+
+.about-hero{
+  background:#fff;padding:136px 24px 88px;text-align:center;
+}
+.about-hero .eyebrow{margin-bottom:16px}
+.about-hero h1{
+  font-size:clamp(40px,5.4vw,72px);font-weight:600;line-height:1.06;letter-spacing:-0.03em;color:#1D1D1F;
+  max-width:14em;margin:0 auto;text-wrap:balance;
+}
+.about-hero .sub{
+  margin:18px auto 0;max-width:34em;font-size:21px;line-height:1.4;letter-spacing:-0.012em;color:#6E6E73;
+}
+.about-hero-photo{
+  margin:48px auto 0;max-width:760px;border-radius:24px;overflow:hidden;background:#F5F5F7;
+  box-shadow:0 2px 6px rgba(0,0,0,.05),0 20px 48px rgba(0,0,0,.10);
+  outline:1px solid rgba(0,0,0,.05);outline-offset:-1px;
+}
+.about-hero-photo img{
+  width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 22%;
+}
+
+.believe{background:#F5F5F7;padding:112px 0 120px}
+.believe .sec-head,.team .sec-head,.start .sec-head{margin:0 0 56px;text-align:center}
+.believe .sec-head .eyebrow,.team .sec-head .eyebrow,.start .sec-head .eyebrow{margin-bottom:14px}
+.sec-h{
+  font-size:clamp(34px,3.8vw,52px);font-weight:600;line-height:1.1;letter-spacing:-0.03em;color:#1D1D1F;
+}
+.believe-grid,.start-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.believe-card,.start-card{
+  background:#fff;border-radius:24px;padding:44px 32px 40px;min-width:0;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06);
+  outline:1px solid rgba(0,0,0,.05);outline-offset:-1px;
+}
+.believe-card h3,.start-card h3{
+  font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-0.018em;color:#1D1D1F;
+}
+.believe-card p,.start-card p{margin-top:12px;font-size:17px;line-height:1.47;color:#6E6E73}
+
+.team{background:#fff;padding:112px 0 120px}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.team-card{
+  display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:center;
+  background:#F5F5F7;border-radius:24px;padding:28px;min-width:0;
+}
+.team-card img{
+  width:180px;height:180px;object-fit:cover;border-radius:18px;background:#fff;
+}
+.team-card:nth-child(1) img{object-position:50% 28%}
+.team-card:nth-child(2) img{object-position:50% 18%}
+.team-card h3{
+  font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-0.02em;color:#1D1D1F;
+}
+.team-card .role{
+  margin-top:6px;font-size:15px;font-weight:500;letter-spacing:-0.01em;color:#6E6E73;
+}
+.team-card .bio{
+  margin-top:12px;font-size:16px;line-height:1.47;color:#6E6E73;
+}
+.memorial{
+  margin:40px auto 0;max-width:32em;text-align:center;
+  font-size:15px;line-height:1.5;letter-spacing:-0.01em;color:#6E6E73;
+}
+
+.start{background:#F5F5F7;padding:112px 0 120px}
+.start-card{
+  display:flex;flex-direction:column;align-items:flex-start;
+}
+.start-card p{margin-bottom:24px;flex:1}
+.text-link{
+  margin-top:auto;display:inline-flex;align-items:center;gap:4px;
+  font-size:19px;color:#0066CC;text-decoration:none;letter-spacing:-0.012em;
+}
+.text-link:hover{text-decoration:underline;text-underline-offset:3px}
+.contact-line{
+  margin:40px auto 0;max-width:36em;text-align:center;
+  font-size:17px;line-height:1.5;letter-spacing:-0.012em;color:#6E6E73;
+}
+.contact-line a{color:#0066CC;text-decoration:none}
+.contact-line a:hover{text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:1023px){
+  .about-hero{padding:120px 24px 72px}
+  .believe,.team,.start{padding:88px 0 96px}
+  .believe-grid,.start-grid{gap:20px}
+  .team-grid{grid-template-columns:1fr;gap:20px}
+}
+
+@media (max-width:834px){
+  .believe-grid,.start-grid{grid-template-columns:1fr}
+}
+
+@media (max-width:759px){
+  .about-hero{padding:104px 22px 64px}
+  .about-hero .sub{font-size:19px}
+  .about-hero-photo{margin-top:36px;border-radius:20px}
+  .believe,.team,.start{padding:72px 0 76px}
+  .believe .sec-head,.team .sec-head,.start .sec-head{margin-bottom:36px}
+  .believe-grid,.start-grid{gap:16px}
+  .believe-card,.start-card{padding:32px 24px 30px;border-radius:20px}
+  .team-card{
+    grid-template-columns:1fr;gap:20px;padding:20px;border-radius:20px;
+  }
+  .team-card img{width:100%;height:auto;aspect-ratio:1/1;border-radius:16px}
+  .team-card h3{font-size:22px}
+  .memorial{margin-top:28px}
+  .text-link{font-size:17px}
+  .contact-line{margin-top:32px;font-size:16px}
+}
