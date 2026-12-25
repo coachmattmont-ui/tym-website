@@ -162,6 +162,7 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /rel="preload"/);
     assert.match(html, /<title>Plan Your Smart Home \| SmartHome Brothers by TYM<\/title>/);
     assert.match(html, /rel="canonical" href="https:\/\/tymhomes.com\/"/);
+    assert.equal(html.includes('noindex'), false);
     assert.equal(html.includes('Simple homepage mockup'), false);
     assert.equal(html.includes('dealer cost'), false);
     assert.equal(/three brothers/i.test(html), false);
@@ -186,8 +187,6 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /522485526738484/);
     assert.match(html, /phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr/);
   }
-  assert.equal(b.includes('noindex'), false);
-  assert.match(a, /name="robots" content="noindex, follow"/);
   const tool = fs.readFileSync(new URL('../../layout-beta/index.html', import.meta.url), 'utf8');
   assert.match(tool, /<title>Layout Tool \| SmartHome Brothers<\/title>/);
   assert.equal(tool.includes('Layout Tool — Beta'), false);
