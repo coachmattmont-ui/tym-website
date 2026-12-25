@@ -443,6 +443,63 @@ test('retired deep pages redirect permanently to their parent service pages', ()
   assert.equal(sitemap.includes('/design-service/panelized-lighting'), false);
 });
 
+test('restored Dolby Atmos page is indexable and the held Atmos URLs 301 to it', () => {
+  const page = fs.readFileSync(new URL('../../home-theater-surround-sound/dolby-atmos/index.html', import.meta.url), 'utf8');
+  assert.match(page, /<title>5\.1\.2, 5\.1\.4 and 5\.2\.4 Dolby Atmos Speaker Placement \| Tym<\/title>/);
+  assert.match(page, /What 5\.1\.2, 5\.1\.4 and 5\.2\.4 mean, where each speaker goes, and how to plan Atmos in your room\. Plain answers from Tym, designing theaters since 2009\./);
+  assert.match(page, /rel="canonical" href="https:\/\/tymhomes\.com\/home-theater-surround-sound\/dolby-atmos\/"/);
+  assert.match(page, /name="robots" content="index, follow"/);
+  assert.equal(page.includes('noindex'), false);
+  assert.match(page, /Dolby Atmos speaker placement: 5\.1\.2, 5\.1\.4 and 5\.2\.4 explained/);
+  assert.match(page, /Book a Design Call - \$150/);
+  assert.match(page, /https:\/\/calendly\.com\/smartdesigns\/design-service-call/);
+  assert.match(page, /href="\/guides\/">Download our free guides</);
+  assert.equal(page.includes('Planning speakers after the drywall is up'), false);
+  assert.equal(page.includes('Notes for Matt'), false);
+  assert.equal(page.includes('youtube.com/watch'), false);
+  assert.match(page, /\/assets\/home-apple\.css\?v=/);
+  assert.match(page, /\/assets\/chrome-apple\.css\?v=/);
+  assert.match(page, /G-C44FWQVXVS/);
+
+  const sitemap = fs.readFileSync(new URL('../../sitemap.xml', import.meta.url), 'utf8');
+  assert.match(sitemap, /https:\/\/tymhomes\.com\/home-theater-surround-sound\/dolby-atmos\//);
+
+  const raw = fs.readFileSync(new URL('../../_redirects', import.meta.url), 'utf8');
+  const rules = raw
+    .split('\n')
+    .filter((line) => line.trim() && !line.trim().startsWith('#'))
+    .map((line) => line.trim().split(/\s+/));
+  const bySource = new Map(rules.map((parts) => [parts[0], parts]));
+  const dest = '/home-theater-surround-sound/dolby-atmos/';
+  const sources = [
+    '/dolby-atmos-for-home-theaters/',
+    '/dolby-atmos-for-home-theaters',
+    '/home-theater-surround-sound/dolby-atmos/dolby-atmos-movies-on-blu-ray/',
+    '/home-theater-surround-sound/dolby-atmos/dolby-atmos-movies-on-blu-ray',
+    '/project_tag/dolby-atmos/',
+    '/project_tag/dolby-atmos',
+    '/podcast-003-dolby-atmos/',
+    '/podcast-003-dolby-atmos',
+    '/surround-sound/dolby-atmos/',
+    '/surround-sound/dolby-atmos'
+  ];
+  for (const source of sources) {
+    const parts = bySource.get(source);
+    assert.ok(parts, source);
+    assert.equal(parts[1], dest);
+    assert.equal(parts[2], '301');
+  }
+  assert.equal(bySource.has('/home-theater-surround-sound/dolby-atmos/'), false);
+  assert.equal(bySource.has('/home-theater-surround-sound/dolby-atmos'), false);
+
+  const firstSplat = rules.findIndex((parts) => parts[0].includes('*') || parts[0].includes(':'));
+  assert.ok(firstSplat > 0);
+  for (const source of sources) {
+    const index = rules.findIndex((parts) => parts[0] === source);
+    assert.ok(index >= 0 && index < firstSplat, `${source} must stay in the static section`);
+  }
+});
+
 test('old theater-form URLs redirect permanently to /theater-quote/ without a destination query', () => {
   const rules = fs.readFileSync(new URL('../../_redirects', import.meta.url), 'utf8')
     .split('\n')
