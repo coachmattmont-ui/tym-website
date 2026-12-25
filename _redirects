@@ -66,8 +66,8 @@
 /divi_bars/tym-u/                                           /  301
 
 # --- Phase 1: dead old URLs (prepared Dec 25, 2026) ---
-# 125 rules to live destinations. The 5 Atmos-destination rules are held for Phase 2,
-# when /home-theater-surround-sound/dolby-atmos/ is restored.
+# 125 rules to live destinations. The 5 Atmos-destination rules ship in Phase 2
+# with the restored /home-theater-surround-sound/dolby-atmos/ page.
 # Cloudflare Pages matches /old-path/ and /old-path as different sources, so each
 # directory-style URL has both variants. File paths (.jpg/.pdf) are exact.
 # Holladay Cinema is listed above the /project/* rule so it wins over the splat.
@@ -323,6 +323,21 @@
 # Old contact page -> homepage
 /contact/  /  301
 /contact  /  301
+
+# --- Phase 2: restored Dolby Atmos page ---
+# Held from Phase 1 until /home-theater-surround-sound/dolby-atmos/ was restored.
+# Do not redirect the restored page itself. Both slash variants are listed because
+# Cloudflare Pages matches /old-path/ and /old-path as different sources.
+/dolby-atmos-for-home-theaters/  /home-theater-surround-sound/dolby-atmos/  301
+/dolby-atmos-for-home-theaters  /home-theater-surround-sound/dolby-atmos/  301
+/home-theater-surround-sound/dolby-atmos/dolby-atmos-movies-on-blu-ray/  /home-theater-surround-sound/dolby-atmos/  301
+/home-theater-surround-sound/dolby-atmos/dolby-atmos-movies-on-blu-ray  /home-theater-surround-sound/dolby-atmos/  301
+/project_tag/dolby-atmos/  /home-theater-surround-sound/dolby-atmos/  301
+/project_tag/dolby-atmos  /home-theater-surround-sound/dolby-atmos/  301
+/podcast-003-dolby-atmos/  /home-theater-surround-sound/dolby-atmos/  301
+/podcast-003-dolby-atmos  /home-theater-surround-sound/dolby-atmos/  301
+/surround-sound/dolby-atmos/  /home-theater-surround-sound/dolby-atmos/  301
+/surround-sound/dolby-atmos  /home-theater-surround-sound/dolby-atmos/  301
 
 # Splats stay last. Cloudflare counts every rule after the first splat as dynamic
 # and drops the rest of the file after 100 of those, so static rules stay above.

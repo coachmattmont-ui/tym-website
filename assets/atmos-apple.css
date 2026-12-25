@@ -1,0 +1,146 @@
+/* Apple-style Dolby Atmos speaker placement page. Load after home-apple.css and chrome-apple.css. */
+
+.visually-hidden{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+.atmos-hero{
+  background:#fff;padding:136px 24px 48px;text-align:center;
+}
+.atmos-hero .eyebrow{margin-bottom:16px}
+.atmos-hero h1{
+  font-size:clamp(36px,4.8vw,64px);font-weight:600;line-height:1.08;letter-spacing:-0.03em;color:#1D1D1F;
+  max-width:16em;margin:0 auto;text-wrap:balance;
+}
+.atmos-hero .dek{
+  margin:18px auto 0;max-width:38em;font-size:21px;line-height:1.45;letter-spacing:-0.012em;color:#6E6E73;
+}
+.atmos-hero .dek + .dek{margin-top:14px}
+
+.atmos-body{
+  max-width:720px;margin:0 auto;padding:24px 24px 0;
+  font-size:19px;line-height:1.65;color:#424245;
+}
+.atmos-body p{margin:0 0 22px}
+.atmos-body h2{
+  margin:48px 0 16px;font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-0.022em;color:#1D1D1F;
+}
+.atmos-body a{color:#0066CC;text-decoration:none}
+.atmos-body a:hover{text-decoration:underline;text-underline-offset:3px}
+.atmos-body ul.dots{margin:0 0 22px;padding:0 0 0 1.15em;list-style:disc}
+.atmos-body ul.dots li{margin:0 0 8px}
+.atmos-body strong{font-weight:600;color:#1D1D1F}
+
+.atmos-table-wrap{
+  margin:8px 0 28px;width:100%;max-width:100%;
+  background:#F5F5F7;border-radius:18px;overflow:hidden;
+  outline:1px solid rgba(0,0,0,.05);outline-offset:-1px;
+}
+.atmos-table{
+  width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;
+}
+.atmos-table th,.atmos-table td{
+  padding:14px 12px;text-align:center;vertical-align:middle;
+  font-size:16px;line-height:1.35;letter-spacing:-0.012em;
+  overflow-wrap:break-word;word-wrap:break-word;hyphens:manual;
+}
+.atmos-table thead th{
+  background:#E8E8ED;font-size:13px;font-weight:600;color:#1D1D1F;
+}
+.atmos-table tbody th{
+  font-weight:600;color:#1D1D1F;text-align:left;padding-left:16px;
+}
+.atmos-table tbody td{color:#424245}
+.atmos-table tbody tr + tr th,
+.atmos-table tbody tr + tr td{border-top:1px solid #D2D2D7}
+
+.atmos-faq{
+  background:#F5F5F7;padding:72px 0 96px;margin-top:56px;
+}
+.atmos-faq .wrap{width:min(760px,calc(100% - 48px));margin:0 auto}
+.atmos-faq h2{
+  font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.15;letter-spacing:-0.025em;color:#1D1D1F;
+  margin:0 0 28px;text-align:center;
+}
+.atmos-faq details{
+  background:#fff;border-radius:18px;padding:0 24px;margin:0 0 12px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+  outline:1px solid rgba(0,0,0,.05);outline-offset:-1px;
+  scroll-margin-top:80px;
+}
+.atmos-faq summary{
+  cursor:pointer;list-style:none;padding:20px 28px 20px 0;position:relative;
+  font-size:19px;font-weight:600;letter-spacing:-0.015em;color:#1D1D1F;
+}
+.atmos-faq summary::-webkit-details-marker{display:none}
+.atmos-faq summary::after{
+  content:"";position:absolute;right:2px;top:50%;width:8px;height:8px;
+  border-right:1.6px solid #6E6E73;border-bottom:1.6px solid #6E6E73;
+  transform:translateY(-70%) rotate(45deg);
+}
+.atmos-faq details[open] summary::after{transform:translateY(-20%) rotate(225deg)}
+.atmos-faq .faq-body{padding:0 0 22px}
+.atmos-faq details p{
+  padding:0;margin:0;font-size:17px;line-height:1.5;color:#6E6E73;
+}
+
+.closing{background:#fff;padding:112px 24px 120px;text-align:center}
+.closing h2{
+  font-size:clamp(32px,3.8vw,48px);font-weight:600;line-height:1.12;letter-spacing:-0.03em;color:#1D1D1F;
+  max-width:16em;margin:0 auto;text-wrap:balance;
+}
+.closing .sub{
+  margin:16px auto 0;max-width:36em;font-size:21px;line-height:1.45;letter-spacing:-0.012em;color:#6E6E73;
+}
+.closing .actions{
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px;
+}
+.pill-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#0071E3;color:#fff;border:0;border-radius:980px;cursor:pointer;
+  font:inherit;font-size:17px;font-weight:500;letter-spacing:-0.01em;line-height:1;
+  padding:16px 28px;text-decoration:none;
+  transition:background .2s ease,transform .2s ease;
+}
+.pill-btn:hover{background:#0077ED;transform:scale(1.02);color:#fff}
+.ghost-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;color:#1D1D1F;border:1px solid #1D1D1F;border-radius:980px;
+  font:inherit;font-size:17px;font-weight:500;letter-spacing:-0.01em;line-height:1;
+  padding:15px 28px;text-decoration:none;
+  transition:background .2s ease,color .2s ease;
+}
+.ghost-btn:hover{background:#1D1D1F;color:#fff}
+.closing .note{
+  margin:24px auto 0;max-width:38em;
+  font-size:17px;line-height:1.5;letter-spacing:-0.012em;color:#6E6E73;
+}
+.closing .note a{color:#0066CC;text-decoration:none}
+.closing .note a:hover{text-decoration:underline;text-underline-offset:3px}
+.contact-line{
+  margin:20px auto 0;max-width:36em;
+  font-size:17px;line-height:1.5;letter-spacing:-0.012em;color:#6E6E73;
+}
+.contact-line a{color:#0066CC;text-decoration:none}
+.contact-line a:hover{text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:759px){
+  .atmos-hero{padding:112px 22px 36px}
+  .atmos-hero h1{font-size:32px}
+  .atmos-hero .dek,.closing .sub{font-size:19px}
+  .atmos-body{padding:12px 22px 0;font-size:17px}
+  .atmos-body h2{font-size:24px;margin-top:40px}
+  .atmos-table th,.atmos-table td{padding:12px 6px;font-size:13px}
+  .atmos-table thead th{font-size:11px;padding:12px 6px}
+  .atmos-table tbody th{padding-left:10px}
+  .atmos-faq{padding:48px 0 64px;margin-top:40px}
+  .atmos-faq .wrap{width:calc(100% - 44px)}
+  .atmos-faq details{padding:0 18px;border-radius:16px}
+  .atmos-faq summary{font-size:17px;padding:18px 24px 18px 0}
+  .atmos-faq details p{font-size:16px}
+  .closing{padding:72px 22px 80px}
+  .closing .actions{flex-direction:column;align-items:stretch}
+  .pill-btn,.ghost-btn{width:100%}
+  .closing .note,.contact-line{font-size:16px}
+}
