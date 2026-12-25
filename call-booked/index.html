@@ -3,230 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>You're Booked — Tym</title>
+<title>Design Call Booked — Tym</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* NAV — universal, sticky, with mobile hamburger */
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  :root {
-    --bg: #FFFFFF;
-    --bg-elev: #F3F3F3;
-    --bg-card: #FFFFFF;
-    --border: rgba(18,18,18,.12);
-    --border-strong: rgba(18,18,18,.22);
-    --text: #121212;
-    --text-muted: rgba(18,18,18,.75);
-    --text-soft: rgba(18,18,18,.75);
-    --accent: #103747;
-    --accent-soft: rgba(16,55,71,.1);
-    --accent-strong: #7D6232;
-    --max-width: 720px;
-    --gutter: clamp(18px, 5vw, 24px);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: Lato, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
+    margin: 0;
+    background: #FFFFFF;
+    color: #1D1D1F;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+    font-size: 17px;
+    line-height: 1.47;
+    letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
   }
-  .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--gutter); width: 100%; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
 
-  /* HEADER */
-  header {
-    padding: 22px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .logo {
-    font-weight: 700;
-    font-size: clamp(14px, 3.4vw, 19px);
-    letter-spacing: -0.01em;
-    color: var(--text);
-    text-decoration: none;
-  }
-  .logo span { color: var(--accent); }
-
-  /* MAIN */
   main {
     flex: 1;
-    display: flex;
-    align-items: center;
-    padding: clamp(60px, 12vw, 100px) 0;
+    padding: 88px 0 104px;
+  }
+  main .wrap {
+    width: min(680px, calc(100% - 48px));
+    margin: 0 auto;
   }
   .message-card {
     text-align: center;
-    max-width: 620px;
-    margin: 0 auto;
   }
   .checkmark {
     width: 72px;
     height: 72px;
     margin: 0 auto 28px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent);
+    background: #F5F5F7;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--accent-strong);
-    font-size: 36px;
-    font-weight: 700;
-    line-height: 1;
+    color: #103747;
+  }
+  .checkmark svg {
+    width: 32px;
+    height: 32px;
+    display: block;
   }
   .eyebrow {
-    display: inline-block;
-    background: var(--accent-soft);
-    color: var(--accent-strong);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    margin-bottom: 22px;
-    border: 1px solid var(--accent-soft);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
+    color: #6E6E73;
+    margin: 0 0 16px;
   }
   h1 {
-    font-size: clamp(30px, 5vw, 46px);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
-    margin: 0 auto 20px;
-    max-width: 560px;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: #1D1D1F;
+    margin: 0 auto 12px;
+    max-width: 16em;
     text-wrap: balance;
   }
-  h1 .accent { color: var(--accent); }
+  .subtitle {
+    font-size: clamp(19px, 2.2vw, 24px);
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    line-height: 1.35;
+    color: #6E6E73;
+    margin: 0 auto 28px;
+  }
   .lead {
-    color: var(--text-soft);
+    color: #6E6E73;
     font-size: clamp(17px, 2vw, 19px);
-    max-width: 520px;
-    margin: 0 auto 40px;
-    line-height: 1.55;
+    max-width: 34em;
+    margin: 0 auto 36px;
+    line-height: 1.47;
+    letter-spacing: -0.012em;
   }
 
-  /* SCHEDULED CARD */
   .scheduled-card {
-    background: var(--accent-soft);
-    border: 1px solid var(--accent);
-    border-radius: 12px;
-    padding: 18px 24px;
+    display: none;
+    background: #F5F5F7;
+    border-radius: 20px;
+    padding: 22px 28px;
     max-width: 460px;
     margin: 0 auto 32px;
   }
   .scheduled-label {
-    color: var(--accent-strong);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    color: #6E6E73;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     margin-bottom: 6px;
   }
   .scheduled-time {
-    color: var(--text);
-    font-size: clamp(17px, 2.5vw, 20px);
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    color: #1D1D1F;
+    font-size: clamp(17px, 2.4vw, 21px);
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    line-height: 1.3;
   }
 
-  /* WHAT'S NEXT box */
   .whats-next {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 28px 32px;
+    background: #F5F5F7;
+    border-radius: 24px;
+    padding: 32px 32px 12px;
     text-align: left;
-    max-width: 520px;
+    max-width: 560px;
     margin: 0 auto 40px;
   }
-  .whats-next h3 {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--accent-strong);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-  .whats-next ol {
-    list-style: none;
-    counter-reset: step;
-    padding: 0;
+  .whats-next h2 {
+    font-size: 21px;
+    font-weight: 600;
+    color: #1D1D1F;
+    letter-spacing: -0.018em;
+    line-height: 1.25;
+    margin: 0 0 8px;
   }
   .whats-next li {
-    counter-increment: step;
     display: flex;
     gap: 14px;
     align-items: flex-start;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    color: var(--text-soft);
-    font-size: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #D2D2D7;
+    color: #1D1D1F;
+    font-size: 16px;
+    line-height: 1.47;
+    letter-spacing: -0.01em;
   }
   .whats-next li:last-child { border-bottom: none; }
-  .whats-next li::before {
-    content: counter(step);
+  .whats-next .num {
     flex-shrink: 0;
-    width: 26px;
-    height: 26px;
-    background: var(--accent-soft);
-    color: var(--accent-strong);
-    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    background: #E8E8ED;
+    color: #1D1D1F;
+    border-radius: 999px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 13px;
+    line-height: 1;
+    margin-top: 1px;
+  }
+  .whats-next a {
+    color: #0066CC;
+    text-decoration: none;
+  }
+  .whats-next a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .cta-row {
     display: flex;
-    gap: 12px;
+    gap: 16px 28px;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
   }
-  .btn {
-    display: inline-block;
-    padding: 13px 24px;
-    border-radius: 10px;
-    font-weight: 600;
-    font-size: 15px;
+  .pill-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #1D1D1F;
+    color: #fff;
+    border-radius: 980px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    padding: 16px 28px;
     text-decoration: none;
-    border: 1px solid var(--border-strong);
-    background: transparent;
-    color: var(--text);
-    transition: all 0.15s ease;
-    font-family: inherit;
+    transition: background .2s ease, transform .2s ease;
   }
-  .btn:hover {
-    border-color: var(--accent);
-    background: var(--bg-elev);
-    transform: translateY(-1px);
+  .pill-dark:hover { background: #000; transform: scale(1.02); }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 19px;
+    color: #0066CC;
+    text-decoration: none;
+    letter-spacing: -0.012em;
   }
+  .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .text-link span { font-size: 22px; line-height: 1; position: relative; top: -1px; }
 
-  /* FOOTER */
-  
+  @media (max-width: 759px) {
+    main { padding: 56px 0 72px; }
+    main .wrap { width: calc(100% - 44px); }
+    .checkmark { width: 64px; height: 64px; margin-bottom: 22px; }
+    .checkmark svg { width: 28px; height: 28px; }
+    .whats-next { padding: 24px 20px 8px; }
+    .whats-next li { font-size: 15px; padding: 14px 0; }
+    .scheduled-card { padding: 18px 20px; }
+    .text-link { font-size: 17px; }
+    .pill-dark { font-size: 16px; padding: 15px 24px; }
+  }
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -254,14 +242,6 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   gtag('config', 'G-C44FWQVXVS');
 </script>
 <!-- End Google tag -->
-<style>
-  /* Instant-quote CTA: long label on desktop, short on phones */
-  
-  
-  
-  
-</style>
-<link rel="stylesheet" href="/assets/site.css?v=228c347">
 <!-- PostHog -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -292,29 +272,35 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 <main>
   <div class="wrap">
     <div class="message-card">
-      <div class="checkmark">✓</div>
-      <div class="eyebrow">You're Booked</div>
-      <h1>You're on the calendar<span id="name-slot"></span>. <span class="accent">Can't wait to talk.</span></h1>
+      <div class="checkmark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.5l4.2 4.2L19 7.5"/>
+        </svg>
+      </div>
+      <p class="eyebrow">DESIGN CALL BOOKED</p>
+      <h1>You're on the calendar<span id="name-slot"></span>.</h1>
+      <p class="subtitle">Can't wait to talk.</p>
 
-      <div class="scheduled-card" id="scheduled-card" style="display:none;">
+      <div class="scheduled-card" id="scheduled-card">
         <div class="scheduled-label">Scheduled for</div>
         <div class="scheduled-time" id="scheduled-time"></div>
       </div>
 
-      <p class="lead">A confirmation with the meeting link is on its way to your inbox. Bring your questions, your floor plan if you have one, and any brands or budget ranges you're already thinking about.</p>
+      <p class="lead">A calendar invite and meeting link are on their way to your inbox. Here's how to get the most out of our 30 minutes together.</p>
 
       <div class="whats-next">
-        <h3>What Happens Next</h3>
+        <h2>What happens next</h2>
         <ol>
-          <li>Check your email — calendar invite + meeting link should arrive within a minute.</li>
-          <li>If you have a floor plan or photos of your space, have them handy for the call.</li>
-          <li>We'll spend the call to learn about your room and goals.</li>
-          <li>Within 48 hours after the call, you'll get a written recap and next-step recommendation.</li>
+          <li><span class="num">1</span><span>Check your email — your calendar invite and meeting link should arrive within a minute.</span></li>
+          <li><span class="num">2</span><span>Email your floor plan or room photos to <a href="mailto:design@tymhomes.com">design@tymhomes.com</a> ahead of time if you have them.</span></li>
+          <li><span class="num">3</span><span>Bring your top questions, any brands you're considering, and a rough budget range.</span></li>
+          <li><span class="num">4</span><span>We'll walk through your space live on the call and map out your clearest next steps.</span></li>
         </ol>
       </div>
 
       <div class="cta-row">
-        <a href="/" class="btn">← Back to home</a>
+        <a href="/" class="pill-dark">← Back to home</a>
+        <a href="/learn/" class="text-link">Browse Learn guides <span aria-hidden="true">›</span></a>
       </div>
     </div>
   </div>
@@ -371,7 +357,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 (function() {
   // Meta Pixel — booked-call conversion
   if (typeof fbq === 'function') {
-    fbq('track', 'Schedule', { content_name: 'Theater Discovery Call' });
+    fbq('track', 'Schedule', { content_name: 'Design Call' });
   }
   const params = new URLSearchParams(window.location.search);
   const fullName = params.get('invitee_full_name');
