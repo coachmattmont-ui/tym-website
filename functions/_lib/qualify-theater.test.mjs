@@ -52,7 +52,8 @@ test('budget options and phone field are on the qualifier', () => {
   assert.match(page, /<title>Design My Theater — Quick Quote \| Tym<\/title>/);
   assert.equal(page.includes('/qualify-theater'), false);
   assert.equal(page.includes('href="/qualify/"'), false);
-  assert.match(page, /calendly\.com\/smartdesigns\/dealer-designs/);
+  assert.match(page, /calendly\.com\/smartdesigns\/design-service-call/);
+  assert.match(page, /name="robots" content="noindex, follow"/);
   assert.doesNotMatch(page, /quick-call-project-review/);
 });
 
@@ -64,7 +65,7 @@ test('$25k+ with a near-term planning or ready project qualifies for the free ca
       assert.equal(result.kitFormId, '9802203');
       assert.equal(result.fields['fields[budget]'], budget);
       assert.equal(result.fields['fields[source]'], 'Theater Qualified');
-      assert.equal(new URL(result.redirectUrl).pathname, '/smartdesigns/dealer-designs');
+      assert.equal(new URL(result.redirectUrl).pathname, '/smartdesigns/design-service-call');
       assert.equal(result.redirectUrl.includes('quick-call'), false);
     }
   }

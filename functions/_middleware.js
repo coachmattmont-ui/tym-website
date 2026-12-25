@@ -2,6 +2,11 @@ import { stampAssetVersion } from './_lib/asset-version.js';
 import { applyContactEmail } from './_lib/contact-email.js';
 
 export async function onRequest(context) {
+  const url = new URL(context.request.url);
+  if (url.hostname === 'www.tymhomes.com') {
+    url.hostname = 'tymhomes.com';
+    return Response.redirect(url.toString(), 301);
+  }
   const response = await context.next();
   const type = response.headers.get('content-type') || '';
   if (!type.includes('text/html') || !response.body) return response;
