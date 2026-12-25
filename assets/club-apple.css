@@ -1,0 +1,108 @@
+/* Apple-style Smart Home Club page. Load after home-apple.css. */
+
+.club-hero{
+  background:#fff;padding:136px 0 96px;
+}
+.club-hero-grid{
+  display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center;
+}
+.club-hero .eyebrow{margin-bottom:16px}
+.club-hero h1{
+  font-size:clamp(40px,5vw,64px);font-weight:600;line-height:1.06;letter-spacing:-0.03em;color:#1D1D1F;
+  max-width:12em;text-wrap:balance;
+}
+.club-hero .sub{
+  margin-top:20px;max-width:28em;font-size:21px;line-height:1.4;letter-spacing:-0.012em;color:#6E6E73;
+}
+.club-cta{
+  margin-top:32px;display:inline-flex;align-items:center;justify-content:center;
+  background:#0071E3;color:#fff;border-radius:980px;
+  font-size:17px;font-weight:500;letter-spacing:-0.01em;line-height:1;
+  padding:16px 28px;text-decoration:none;
+  transition:background .2s ease,transform .2s ease;
+}
+.club-cta:hover{background:#0077ED;transform:scale(1.02)}
+.club-fine{
+  margin-top:14px;font-size:14px;line-height:1.4;letter-spacing:-0.005em;color:#6E6E73;
+}
+.club-hero-photo{
+  margin:0;border-radius:24px;overflow:hidden;background:#F5F5F7;
+  box-shadow:0 2px 6px rgba(0,0,0,.05),0 20px 48px rgba(0,0,0,.10);
+  outline:1px solid rgba(0,0,0,.05);outline-offset:-1px;
+}
+.club-hero-photo img{
+  width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 28%;
+}
+
+.inside{background:#F5F5F7;padding:112px 0 120px}
+.inside .sec-head,.follow .sec-head{margin:0 0 56px;text-align:center}
+.inside .sec-head .eyebrow,.follow .sec-head .eyebrow,.hosts .eyebrow{margin-bottom:14px}
+.sec-h{
+  font-size:clamp(34px,3.8vw,52px);font-weight:600;line-height:1.1;letter-spacing:-0.03em;color:#1D1D1F;
+}
+.sec-sub{
+  margin:16px auto 0;max-width:32em;font-size:21px;line-height:1.4;letter-spacing:-0.012em;color:#6E6E73;
+}
+.inside-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.inside-card{
+  background:#fff;border-radius:24px;padding:44px 32px 40px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06);
+  outline:1px solid rgba(0,0,0,.05);outline-offset:-1px;
+}
+.inside-card h3{
+  font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-0.018em;color:#1D1D1F;
+}
+.inside-card p{margin-top:12px;font-size:17px;line-height:1.47;color:#6E6E73}
+
+.hosts{background:#fff;padding:112px 24px 120px;text-align:center}
+.hosts h2{
+  font-size:clamp(34px,3.8vw,52px);font-weight:600;line-height:1.1;letter-spacing:-0.03em;color:#1D1D1F;
+  max-width:16em;margin:0 auto;text-wrap:balance;
+}
+.hosts .body{
+  margin:20px auto 0;max-width:34em;font-size:19px;line-height:1.5;letter-spacing:-0.012em;color:#6E6E73;
+}
+.hosts .club-cta{margin-top:32px}
+
+.follow{background:#F5F5F7;padding:112px 0 120px}
+.follow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.follow-card{
+  display:flex;flex-direction:column;align-items:flex-start;
+  background:#fff;border-radius:24px;padding:32px 28px 30px;text-decoration:none;color:inherit;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06);
+  outline:1px solid rgba(0,0,0,.05);outline-offset:-1px;
+  min-width:0;
+}
+.follow-card .net{
+  font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6E6E73;
+}
+.follow-card .handle{
+  margin-top:10px;font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-0.018em;color:#1D1D1F;
+  white-space:nowrap;
+}
+.follow-card p{margin-top:10px;font-size:15px;line-height:1.45;color:#6E6E73}
+.follow-card:hover .handle{color:#0066CC}
+
+@media (max-width:1023px){
+  .club-hero{padding:120px 0 80px}
+  .club-hero-grid{grid-template-columns:1fr;gap:40px}
+  .club-hero h1{max-width:none}
+  .inside,.hosts,.follow{padding:88px 0 96px}
+  .inside-grid{gap:20px}
+  .follow-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+}
+
+@media (max-width:759px){
+  .club-hero{padding:104px 0 64px}
+  .club-hero .sub{font-size:19px}
+  .club-cta{margin-top:28px;padding:16px 26px}
+  .inside,.hosts,.follow{padding:72px 0 76px}
+  .inside .sec-head,.follow .sec-head{margin-bottom:36px}
+  .sec-sub{font-size:19px}
+  .inside-grid{grid-template-columns:1fr;gap:16px}
+  .inside-card{padding:32px 24px 30px;border-radius:20px}
+  .hosts{padding-left:22px;padding-right:22px}
+  .hosts .body{font-size:17px}
+  .follow-grid{grid-template-columns:1fr;gap:14px}
+  .follow-card{padding:28px 24px 26px;border-radius:20px}
+}
