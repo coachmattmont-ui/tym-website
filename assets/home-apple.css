@@ -1,4 +1,4 @@
-/* Apple-style simplified Tym homepage. Homepage-only: do not load on other pages. */
+/* Apple-style shared chrome and homepage layout. Also loaded by Theater, Smart Home, and Learn. */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -23,12 +23,15 @@ ul{margin:0;padding:0;list-style:none}
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   border-bottom:1px solid rgba(255,255,255,.08);
 }
-.nav-inner{width:min(1120px,calc(100% - 48px));margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-inner{width:min(1120px,calc(100% - 48px));margin:0 auto;height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:relative}
+.nav-inner .logo{justify-self:start}
 .logo{display:flex;align-items:center;line-height:0;border:0;text-decoration:none}
 .logo img{height:34px;width:auto}
-.nav-menu{display:flex;gap:36px}
+.nav-menu{display:flex;gap:36px;justify-self:center;align-items:center;margin:0;padding:0;list-style:none}
 .nav-menu a{color:rgba(255,255,255,.82);font-size:13px;font-weight:400;letter-spacing:-0.005em;text-decoration:none;transition:color .2s}
 .nav-menu a:hover{color:#fff}
+.nav-menu a[aria-current="page"]{color:#fff;font-weight:500}
+.nav-end{justify-self:end;display:flex;align-items:center}
 .nav-toggle{display:none;background:none;border:0;width:44px;height:44px;margin-right:-12px;padding:0;cursor:pointer;position:relative}
 .nav-toggle span{position:absolute;left:12px;width:20px;height:1.5px;background:#fff;border-radius:2px;transition:transform .25s ease,top .25s ease}
 .nav-toggle span:nth-child(1){top:19px}
@@ -121,15 +124,18 @@ a.card:hover h3{color:#0066CC}
 /* ---------- Mobile nav ---------- */
 @media (max-width:833px){
   .nav-toggle{display:block}
+  .nav-inner{grid-template-columns:1fr auto}
   .nav-menu{
-    display:none;position:absolute;top:56px;left:0;right:0;
+    display:none;position:absolute;top:56px;left:calc(50% - 50vw);right:auto;width:100vw;justify-self:start;align-items:stretch;
+    padding-left:max(24px,calc(50vw - 50%));padding-right:max(24px,calc(50vw - 50%));
     background:rgba(18,18,20,.97);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
-    flex-direction:column;gap:0;padding:8px 24px 20px;border-bottom:1px solid rgba(255,255,255,.08);
+    flex-direction:column;gap:0;padding-top:8px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.08);
   }
   .nav.open .nav-menu{display:flex}
   .nav-menu li{border-bottom:1px solid rgba(255,255,255,.08)}
   .nav-menu li:last-child{border-bottom:0}
   .nav-menu a{display:block;padding:16px 0;font-size:17px;color:#fff}
+  .nav-menu a[aria-current="page"]{font-weight:600}
 }
 
 /* ---------- Mobile ---------- */

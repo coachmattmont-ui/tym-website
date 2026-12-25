@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home-apple.css?v=228c347">
+<link rel="stylesheet" href="/assets/home-apple.css?v=learnapple1">
 
 <!-- Meta Pixel Code -->
 <script>
@@ -48,16 +48,18 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 <body>
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a href="/" class="logo" aria-current="page" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
+    <a href="/" class="logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
     <ul class="nav-menu" id="nav-menu">
       <li><a href="/theater/">Theaters</a></li>
       <li><a href="/smart-home/">Smart Home</a></li>
-      <li><a href="/design-service/#pricing">Design Help</a></li>
+      <li><a href="/design-service/">Work With Us</a></li>
       <li><a href="/learn/">Learn</a></li>
     </ul>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
-      <span></span><span></span>
-    </button>
+    <div class="nav-end">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -125,7 +127,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
           <li><a href="/layout/">Layout Tool · $29</a></li>
           <li><a href="/packages/aetherion-max/">Theater Package</a></li>
           <li><a href="/theater/">Theater Design</a></li>
-          <li><a href="/design-service/">Design Service</a></li>
+          <li><a href="/design-service/">Work With Us</a></li>
           <li><a href="/dealer/">For Dealers</a></li>
         </ul>
       </div>
@@ -152,17 +154,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </footer>
 
-<script>
-(function(){
-  var t=document.getElementById('nav-toggle'), n=document.getElementById('nav'), m=document.getElementById('nav-menu');
-  t.addEventListener('click',function(){
-    var open=n.classList.toggle('open');
-    t.classList.toggle('open',open);
-    t.setAttribute('aria-expanded',open?'true':'false');
-  });
-  m.addEventListener('click',function(e){ if(e.target.tagName==='A'){ n.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); } });
-})();
-</script>
-<script src="/assets/hp.js?v=228c347"></script>
+<script src="/assets/hp.js?v=learnapple1"></script>
+<script src="/assets/chrome-apple.js?v=learnapple1"></script>
 </body>
 </html>
