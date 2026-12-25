@@ -13,502 +13,14 @@
 <meta property="og:image" content="https://tymhomes.com/images/DesignSample.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<style>
-  :root {
-    --bg: #FFFFFF;
-    --bg-elev: #F3F3F3;
-    --bg-card: #FFFFFF;
-    --bg-soft: #F3F3F3;
-    --border: rgba(18,18,18,.12);
-    --border-strong: rgba(18,18,18,.22);
-    --text: #121212;
-    --text-muted: rgba(18,18,18,.75);
-    --text-soft: rgba(18,18,18,.75);
-    --accent: #103747;
-    --accent-soft: rgba(16,55,71,.1);
-    --accent-strong: #7D6232;
-    --max-width: 1180px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: Lato, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+<link rel="preload" as="image" href="/images/DesignSample.webp" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/home-apple.css?v=dealerapple1">
+<link rel="stylesheet" href="/assets/chrome-apple.css?v=dealerapple1">
+<link rel="stylesheet" href="/assets/dealer-apple.css?v=dealerapple1">
 
-  /* NAV — universal, sticky, with mobile hamburger */
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  /* HERO */
-  .hero {
-    padding: 90px 0 60px;
-    text-align: center;
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, 0.08), transparent 60%),
-      var(--bg);
-  }
-  .eyebrow {
-    display: inline-block;
-    background: var(--accent-soft);
-    color: var(--accent-strong);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    margin-bottom: 22px;
-    border: 1px solid var(--accent-soft);
-  }
-  h1 {
-    font-size: clamp(36px, 5vw, 56px);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
-    margin-bottom: 22px;
-    max-width: 880px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  h1 .accent { color: var(--accent); }
-  .hero-sub {
-    font-size: clamp(17px, 2vw, 20px);
-    color: var(--text-muted);
-    max-width: 700px;
-    margin: 0 auto 36px;
-    line-height: 1.55;
-  }
-  .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .hero-trust {
-    margin-top: 50px;
-    color: var(--text-muted);
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .trust-row {
-    display: flex;
-    gap: 36px;
-    justify-content: center;
-    margin-top: 18px;
-    flex-wrap: wrap;
-    color: var(--text-soft);
-    font-size: 14px;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  .trust-row span::before { content: "✓ "; color: var(--accent); margin-right: 4px; }
-
-  /* PRESS STRIP */
-  .press {
-    padding: 40px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: var(--bg-elev);
-  }
-  .press-label {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 22px;
-  }
-  .press-row {
-    display: flex;
-    gap: 36px;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    opacity: 0.7;
-  }
-  .press-logo {
-    color: var(--text-soft);
-    font-weight: 600;
-    font-size: 14px;
-    padding: 6px 12px;
-    border: 1px solid var(--border-strong);
-    border-radius: 5px;
-  }
-
-  /* SECTION */
-  .section { padding: 90px 0; border-top: 1px solid var(--border); }
-  .section-head { text-align: center; margin-bottom: 56px; }
-  .section-tag {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  h2 {
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin-bottom: 16px;
-  }
-  .section-sub {
-    color: var(--text-muted);
-    font-size: 17px;
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  /* PROBLEM */
-  .problem-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-  }
-  .problem-card {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-  }
-  .problem-icon {
-    width: 44px; height: 44px;
-    background: var(--accent-soft);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 18px;
-    font-size: 22px;
-  }
-  .problem-card h3 {
-    font-size: 18px;
-    margin-bottom: 8px;
-    font-weight: 600;
-  }
-  .problem-card p {
-    color: var(--text-muted);
-    font-size: 15px;
-  }
-
-  /* HOW IT WORKS */
-  .how-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    max-width: 980px;
-    margin: 0 auto;
-  }
-  @media (max-width: 800px) { .how-grid { grid-template-columns: 1fr; } }
-  .how-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 32px 28px;
-  }
-  .how-step {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 18px;
-  }
-  .how-num {
-    width: 38px; height: 38px;
-    background: var(--accent);
-    color: #ffffff;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 16px;
-  }
-  .how-label {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .how-card h3 {
-    font-size: 18px;
-    margin-bottom: 10px;
-    font-weight: 600;
-  }
-  .how-card p {
-    color: var(--text-muted);
-    font-size: 15px;
-  }
-
-  /* PRICING */
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 22px;
-    align-items: stretch;
-    max-width: 880px;
-    margin: 0 auto;
-  }
-  @media (max-width: 800px) { .pricing-grid { grid-template-columns: 1fr; max-width: 480px; } }
-  .price-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 36px 32px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-  }
-  .price-card.featured {
-    border-color: var(--accent);
-    background: linear-gradient(180deg, #121828 0%, var(--bg-card) 35%);
-    box-shadow: 0 20px 50px -20px rgba(37, 99, 235, 0.25);
-  }
-  .badge {
-    position: absolute;
-    top: -12px; left: 50%;
-    transform: translateX(-50%);
-    background: var(--accent);
-    color: #ffffff;
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-  }
-  .tier-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 8px;
-  }
-  .tier-tag {
-    color: var(--text-muted);
-    font-size: 14px;
-    margin-bottom: 22px;
-    min-height: 42px;
-  }
-  .price {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    margin-bottom: 6px;
-  }
-  .price .amount {
-    font-size: 44px;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-  }
-  .price .currency {
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--text-muted);
-  }
-  .price .per {
-    color: var(--text-muted);
-    font-size: 15px;
-    font-weight: 500;
-  }
-  .price-note {
-    color: var(--text-muted);
-    font-size: 13px;
-    margin-bottom: 28px;
-  }
-  .feature-list {
-    list-style: none;
-    margin-bottom: 32px;
-    flex-grow: 1;
-  }
-  .feature-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    color: var(--text-soft);
-    font-size: 15px;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .feature-list li:last-child { border-bottom: none; }
-  .feature-list li::before {
-    content: "✓";
-    color: var(--accent);
-    font-weight: 700;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-  .feature-list li.bonus { color: var(--text); font-weight: 500; }
-  .feature-list li.bonus::before { content: "★"; }
-
-  /* PROGRAMMING ADDON */
-  .addon-band {
-    margin-top: 30px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 30px 32px;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 24px;
-    align-items: center;
-  }
-  @media (max-width: 700px) { .addon-band { grid-template-columns: 1fr; text-align: center; } }
-  .addon-icon {
-    width: 56px; height: 56px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
-  }
-  @media (max-width: 700px) { .addon-icon { margin: 0 auto; } }
-  .addon-band h3 { font-size: 19px; margin-bottom: 4px; }
-  .addon-band p { color: var(--text-muted); font-size: 15px; }
-  .addon-band .price-tag {
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 18px;
-  }
-
-  /* CASE STUDY / TESTIMONIAL */
-  .testimonial {
-    background: #F3F3F3;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 60px 50px;
-    text-align: center;
-    max-width: 820px;
-    margin: 0 auto;
-  }
-  @media (max-width: 700px) { .testimonial { padding: 40px 30px; } }
-  .testimonial .quote {
-    font-size: clamp(22px, 3vw, 30px);
-    line-height: 1.4;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    margin-bottom: 26px;
-    color: var(--text);
-  }
-  .testimonial .quote::before { content: "\201C"; color: var(--accent); font-size: 1.2em; }
-  .testimonial .quote::after { content: "\201D"; color: var(--accent); font-size: 1.2em; }
-  .testimonial .author {
-    color: var(--text-muted);
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  /* DELIVERABLES */
-  .deliverables-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-    max-width: 920px;
-    margin: 0 auto;
-  }
-  @media (max-width: 700px) { .deliverables-grid { grid-template-columns: 1fr; } }
-  .del-card {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 28px 30px;
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-  }
-  .del-icon {
-    width: 44px; height: 44px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .del-card h3 {
-    font-size: 17px;
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-  .del-card p {
-    color: var(--text-muted);
-    font-size: 14px;
-  }
-
-  /* WHO IT'S FOR */
-  .who-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-    max-width: 920px;
-    margin: 0 auto;
-  }
-  .who-item {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 20px;
-    color: var(--text-soft);
-    font-size: 14px;
-    font-weight: 500;
-  }
-  .who-item::before { content: "✓ "; color: var(--accent); margin-right: 6px; font-weight: 700; }
-
-  /* FAQ */
-  .faq-list { max-width: 760px; margin: 0 auto; }
-  .faq-item {
-    border-bottom: 1px solid var(--border);
-    padding: 22px 0;
-  }
-  .faq-q {
-    font-weight: 600;
-    font-size: 17px;
-    margin-bottom: 10px;
-    color: var(--text);
-  }
-  .faq-a {
-    color: var(--text-muted);
-    font-size: 15px;
-  }
-
-  /* FINAL CTA */
-  .final-cta {
-    background: #F3F3F3;
-    border: 1px solid var(--accent-soft);
-    border-radius: 16px;
-    padding: 60px 40px;
-    text-align: center;
-    margin: 0 24px;
-  }
-  .final-cta h2 { margin-bottom: 16px; }
-  .final-cta p { color: var(--text-muted); font-size: 17px; margin-bottom: 30px; max-width: 540px; margin-left: auto; margin-right: auto; }
-
-  /* FOOTER */
-  
-  
-</style>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -535,24 +47,46 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   gtag('config', 'G-C44FWQVXVS');
 </script>
 <!-- End Google tag -->
-<style>
-  /* Instant-quote CTA: long label on desktop, short on phones */
-  
-  
-  
-  
-</style>
-<link rel="stylesheet" href="/assets/site.css?v=228c347">
 <!-- PostHog -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only'});
 </script>
 <!-- End PostHog -->
-<link rel="stylesheet" href="/assets/chrome-apple.css?v=learnapple1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://tymhomes.com/dealer/#webpage",
+      "name": "Dealer Design Service for Integrators",
+      "url": "https://tymhomes.com/dealer/",
+      "description": "Dealer design support for integrators and installers. Send the project, we design and quote, and you take it to the client.",
+      "isPartOf": { "@id": "https://tymhomes.com/#organization" },
+      "about": { "@id": "https://tymhomes.com/dealer/#service" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://tymhomes.com/dealer/#service",
+      "name": "Dealer Design Service",
+      "serviceType": "Dealer design support for integrators and installers",
+      "url": "https://tymhomes.com/dealer/",
+      "description": "Outsource designs, prewire specs, and quotes. White-label or branded. Built for integrators, low-voltage installers, lighting dealers, and builders who run their own AV.",
+      "provider": { "@id": "https://tymhomes.com/#organization" },
+      "areaServed": "US",
+      "offers": {
+        "@type": "Offer",
+        "name": "Dealer Design Service",
+        "url": "https://calendly.com/smartdesigns/design-service-call",
+        "description": "Contact us for pricing. Per-project or ongoing, design only or with programming support."
+      }
+    }
+  ]
+}
+</script>
 </head>
-<body class="apple-chrome">
-
+<body>
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a href="/" class="logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
@@ -571,30 +105,32 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">DEALER DESIGN SERVICE · FOR INTEGRATORS</div>
-    <h1>Close more bids without <span class="accent">hiring a designer.</span></h1>
-    <p class="hero-sub">Outsource your designs, prewire specs, and quotes to the SmartHome Brothers. White-label or branded. Built for integrators, low-voltage installers, lighting dealers, and builders who run their own AV.</p>
-    <div class="hero-cta">
-      <a href="#pricing" class="tym-btn tym-btn-lg">Learn More</a>
-    </div>
-    <div class="hero-trust">
-      The inside-sales team you've never had to hire
+<main>
+<section class="dealer-hero" aria-labelledby="dl-h">
+  <div class="wrap dealer-hero-grid">
+    <div>
+      <p class="eyebrow">Dealer Design Service · For Integrators</p>
+      <h1 id="dl-h">Close more bids without hiring a designer.</h1>
+      <p class="sub">Outsource your designs, prewire specs, and quotes to the SmartHome Brothers. White-label or branded. Built for integrators, low-voltage installers, lighting dealers, and builders who run their own AV.</p>
+      <div class="hero-actions">
+        <a class="pill-btn" href="#pricing">Learn More</a>
+      </div>
+      <p class="trust-lead">The inside-sales team you've never had to hire</p>
       <div class="trust-row">
         <span>3–5 day turnaround on most projects</span>
         <span>White-label or branded — your call</span>
         <span>Programming support available</span>
       </div>
     </div>
+    <figure class="dealer-hero-photo">
+      <img src="/images/DesignSample.webp" alt="Sample annotated floor plan from a Tym dealer design" width="400" height="250" fetchpriority="high">
+    </figure>
   </div>
 </section>
 
-<!-- PRESS STRIP -->
-<section class="press">
+<section class="press" aria-label="As seen in">
   <div class="wrap">
-    <div class="press-label">As Seen In</div>
+    <p class="press-label">As Seen In</p>
     <div class="press-row">
       <div class="press-logo">KSL TV</div>
       <div class="press-logo">Residential Tech Today</div>
@@ -606,145 +142,134 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </section>
 
-<!-- PROBLEM -->
-<section class="section">
+<section class="band white" aria-labelledby="why-h">
   <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">Why Dealers Lose Bids</div>
-      <h2>It's almost never about the price.</h2>
-      <p class="section-sub">It's almost always about the speed and quality of the bid itself. Most one-shop integrators can't keep up with the design pace the market demands.</p>
+    <div class="sec-head">
+      <p class="eyebrow">Why Dealers Lose Bids</p>
+      <h2 class="sec-h" id="why-h">It's almost never about the price.</h2>
+      <p class="sec-sub">It's almost always about the speed and quality of the bid itself. Most one-shop integrators can't keep up with the design pace the market demands.</p>
     </div>
-    <div class="problem-grid">
-      <div class="problem-card">
-        <div class="problem-icon">⏱️</div>
+    <div class="why-grid">
+      <article class="why-card">
         <h3>The bid takes too long</h3>
         <p>By the time you've laid out the system, run the numbers, and built the proposal, the homeowner has talked to two other dealers. Speed wins more bids than price does.</p>
-      </div>
-      <div class="problem-card">
-        <div class="problem-icon">🧩</div>
+      </article>
+      <article class="why-card">
         <h3>New categories you don't bid often</h3>
         <p>Panelized lighting. Acoustic theater. Network design at scale. The categories you don't quote weekly are the ones that take twice as long and look half as polished when you do.</p>
-      </div>
-      <div class="problem-card">
-        <div class="problem-icon">🔌</div>
+      </article>
+      <article class="why-card">
         <h3>Programming is the real bottleneck</h3>
         <p>Install is fast. Programming is what kills the schedule. One integrator does the install in a week, then spends three weeks finishing the programming on a Control4 or Josh.ai system.</p>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="section">
+<section class="band gray" aria-labelledby="how-h">
   <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">How It Works</div>
-      <h2>Three steps. 3–5 business days.</h2>
+    <div class="sec-head">
+      <p class="eyebrow">How It Works</p>
+      <h2 class="sec-h" id="how-h">Three steps. 3–5 business days.</h2>
     </div>
     <div class="how-grid">
-      <div class="how-card">
+      <article class="how-card">
         <div class="how-step">
           <div class="how-num">1</div>
-          <div class="how-label">SUBMIT</div>
+          <div class="how-label">Submit</div>
         </div>
         <h3>Send us the project</h3>
         <p>Floor plan, scope, budget range, and your preferred brands. PDF, images, even a phone call — whatever you've got.</p>
-      </div>
-      <div class="how-card">
+      </article>
+      <article class="how-card">
         <div class="how-step">
           <div class="how-num">2</div>
-          <div class="how-label">DESIGN</div>
+          <div class="how-label">Design</div>
         </div>
         <h3>We design and quote</h3>
         <p>Floor plan with tech locations, prewire spec, itemized system quote — all delivered in 3–5 business days. Branded with your logo if you want.</p>
-      </div>
-      <div class="how-card">
+      </article>
+      <article class="how-card">
         <div class="how-step">
           <div class="how-num">3</div>
-          <div class="how-label">CLOSE</div>
+          <div class="how-label">Close</div>
         </div>
         <h3>You take it to the client</h3>
         <p>You present the design like it's yours, close the bid, and we're done. Or hire us for programming when it's time to install.</p>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- TESTIMONIAL -->
-<section class="section">
+<section class="band white" aria-labelledby="quote-h">
   <div class="wrap">
-    <div class="testimonial">
-      <div class="quote">The time savings was ridiculous! The time it would have taken me to do the research and lay it all out is too much. I highly recommend the Tym team!</div>
-      <div class="author">— Aussie K Lighting</div>
+    <h2 id="quote-h" class="visually-hidden">Dealer testimonial</h2>
+    <blockquote class="quote-card">
+      <p class="quote">The time savings was ridiculous! The time it would have taken me to do the research and lay it all out is too much. I highly recommend the Tym team!</p>
+      <footer class="author">— Aussie K Lighting</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="band gray" id="pricing" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Dealer Pricing</p>
+      <h2 class="sec-h" id="pr-h">Pricing that fits how you bid.</h2>
+      <p class="sec-sub">Every dealer's volume and scope is different, so we set pricing together. Per-project or ongoing, design only or with programming support. Book a quick call and we'll walk through what makes sense for your shop.</p>
+    </div>
+    <div class="price-card">
+      <h3>Contact us for pricing.</h3>
+      <p>Tell us what you're bidding and how often, and we'll put together pricing that fits.</p>
+      <a class="pill-btn" href="https://calendly.com/smartdesigns/design-service-call" target="_blank" rel="noopener">Book A Call</a>
     </div>
   </div>
 </section>
 
-<!-- PRICING -->
-<section class="section" id="pricing" style="padding-bottom: 60px;">
+<section class="band white" aria-labelledby="del-h">
   <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">Dealer Pricing</div>
-      <h2>Pricing that fits how you bid.</h2>
-      <p class="section-sub">Every dealer's volume and scope is different, so we set pricing together. Per-project or ongoing, design only or with programming support. Book a quick call and we'll walk through what makes sense for your shop.</p>
+    <div class="sec-head">
+      <p class="eyebrow">What You Get Per Project</p>
+      <h2 class="sec-h" id="del-h">The same docs your sales team would build — except you didn't build them.</h2>
     </div>
-    <div class="addon-band">
-      <div class="addon-icon">📞</div>
-      <div>
-        <h3>Contact us for pricing.</h3>
-        <p>Tell us what you're bidding and how often, and we'll put together pricing that fits.</p>
-      </div>
-      <a href="https://calendly.com/smartdesigns/design-service-call" target="_blank" rel="noopener" class="tym-btn tym-btn-lg">Book A Call</a>
-    </div>
-  </div>
-</section>
-
-<!-- DELIVERABLES -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">What You Get Per Project</div>
-      <h2>The same docs your sales team would build — except you didn't build them.</h2>
-    </div>
-    <div class="deliverables-grid">
-      <div class="del-card">
-        <div class="del-icon">1</div>
+    <div class="del-grid">
+      <article class="del-card">
+        <div class="del-num">1</div>
         <div>
           <h3>Annotated floor plan (PDF)</h3>
           <p>Tech locations marked clearly: TVs, speakers, displays, network drops, cameras, control panels.</p>
         </div>
-      </div>
-      <div class="del-card">
-        <div class="del-icon">2</div>
+      </article>
+      <article class="del-card">
+        <div class="del-num">2</div>
         <div>
           <h3>Custom prewire spec</h3>
           <p>Room-by-room spreadsheet with wire type, gauge, run counts. Hand it straight to your sub or low-voltage crew.</p>
         </div>
-      </div>
-      <div class="del-card">
-        <div class="del-icon">3</div>
+      </article>
+      <article class="del-card">
+        <div class="del-num">3</div>
         <div>
           <h3>Itemized system quote</h3>
           <p>Bill of materials in the brands you carry (or platform-agnostic). Easy to import into D-Tools, OneVision, or whatever you use.</p>
         </div>
-      </div>
-      <div class="del-card">
-        <div class="del-icon">4</div>
+      </article>
+      <article class="del-card">
+        <div class="del-num">4</div>
         <div>
           <h3>Branded or white-labeled</h3>
           <p>Delivered with your logo and contact info — your client never knows we touched it. Or co-branded if you'd rather lean on the SmartHome Brothers name.</p>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- WHO IT'S FOR -->
-<section class="section">
+<section class="band gray" aria-labelledby="who-h">
   <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">Who It's For</div>
-      <h2>Built for the people doing the actual work.</h2>
+    <div class="sec-head">
+      <p class="eyebrow">Who It's For</p>
+      <h2 class="sec-h" id="who-h">Built for the people doing the actual work.</h2>
     </div>
     <div class="who-list">
       <div class="who-item">Custom AV integrators</div>
@@ -759,46 +284,47 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="section">
+<section class="band white faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="section-head">
-      <div class="section-tag">FAQ</div>
-      <h2>Common questions</h2>
+    <div class="sec-head">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="sec-h" id="faq-h">Common questions</h2>
     </div>
     <div class="faq-list">
-      <div class="faq-item">
-        <div class="faq-q">Won't my client know you designed it instead of me?</div>
-        <div class="faq-a">Not unless you tell them. White-label is the default — your logo, your contact info, your brand on every deliverable. We've been doing this for dealers for years; nobody's ever flagged it.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">What brands do you design around?</div>
-        <div class="faq-a">Control4, Savant, Josh.ai, Lutron, Apple Home, Home Assistant. We design to your brand stack, your distributor relationships, and your install team's strengths.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Can you handle commercial projects too?</div>
-        <div class="faq-a">Small/mid commercial yes. Boardrooms, restaurants, retail, training facilities. Large-scale commercial integration we'd refer out — that's a different beast.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">What about programming — Control4, Josh.ai, Lutron?</div>
-        <div class="faq-a">Yes, remote programming on Control4, Savant, Lutron, and Josh.ai. Contact us for rates. Most install jobs need 8–20 hours of programming — outsource it and free up your install team.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Is there a contract?</div>
-        <div class="faq-a">No annual contracts. We'll set up whatever arrangement fits your volume.</div>
-      </div>
+      <details open>
+        <summary>Won't my client know you designed it instead of me?</summary>
+        <p>Not unless you tell them. White-label is the default — your logo, your contact info, your brand on every deliverable. We've been doing this for dealers for years; nobody's ever flagged it.</p>
+      </details>
+      <details>
+        <summary>What brands do you design around?</summary>
+        <p>Control4, Savant, Josh.ai, Lutron, Apple Home, Home Assistant. We design to your brand stack, your distributor relationships, and your install team's strengths.</p>
+      </details>
+      <details>
+        <summary>Can you handle commercial projects too?</summary>
+        <p>Small/mid commercial yes. Boardrooms, restaurants, retail, training facilities. Large-scale commercial integration we'd refer out — that's a different beast.</p>
+      </details>
+      <details>
+        <summary>What about programming — Control4, Josh.ai, Lutron?</summary>
+        <p>Yes, remote programming on Control4, Savant, Lutron, and Josh.ai. Contact us for rates. Most install jobs need 8–20 hours of programming — outsource it and free up your install team.</p>
+      </details>
+      <details>
+        <summary>Is there a contract?</summary>
+        <p>No annual contracts. We'll set up whatever arrangement fits your volume.</p>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- FINAL CTA -->
-<section style="padding: 60px 0;" id="contact">
-  <div class="final-cta">
-    <h2>Interested? Let's talk pricing.</h2>
-    <p>Book a quick call, tell us about your shop and what you're bidding, and we'll talk through pricing.</p>
-    <a href="https://calendly.com/smartdesigns/design-service-call" target="_blank" rel="noopener" class="tym-btn tym-btn-lg">Book A Call</a>
+<section class="closing" id="contact" aria-labelledby="cta-h">
+  <h2 id="cta-h">Interested? Let's talk pricing.</h2>
+  <p class="sub">Book a quick call, tell us about your shop and what you're bidding, and we'll talk through pricing.</p>
+  <div class="actions">
+    <a class="pill-btn" href="https://calendly.com/smartdesigns/design-service-call" target="_blank" rel="noopener">Book A Call</a>
+    <a class="ghost-btn" href="/design-service/">$150 Design Call</a>
   </div>
+  <p class="contact-line">Email <a href="mailto:design@tymhomes.com">design@tymhomes.com</a> or call <a href="tel:+18017831958">(801) 783-1958</a>. Homeowners can start with the <a href="/layout/">$29 Layout Tool</a>.</p>
 </section>
+</main>
 
 <footer class="footer">
   <div class="wrap">
@@ -846,6 +372,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </footer>
 
-<script src="/assets/chrome-apple.js?v=learnapple1"></script>
+<script src="/assets/hp.js?v=dealerapple1"></script>
+<script src="/assets/chrome-apple.js?v=dealerapple1"></script>
 </body>
 </html>
