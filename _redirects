@@ -43,6 +43,17 @@ https://www.tymhomes.com/* https://tymhomes.com/:splat 301
 /project/*                                                  /  301
 /tym-receives-award-for-home-theater-design-from-the-consumer-technology-association-at-ces-2018/  /  301
 
+# --- Older deep pages folded into the parent service pages ---
+# Static HTML used to live at these paths. Cloudflare Pages serves files before
+# _redirects, so those directories were removed. To restore a page later, delete
+# the matching rules below and add the HTML back.
+/smart-home/josh-ai/                                        /smart-home/  301
+/smart-home/josh-ai                                         /smart-home/  301
+/design-service/consult/                                    /design-service/  301
+/design-service/consult                                     /design-service/  301
+/design-service/panelized-lighting/                         /design-service/  301
+/design-service/panelized-lighting                          /design-service/  301
+
 # --- Old company / nav pages ---
 /about-us/                                                  /about/  301
 /start-here/                                                /  301

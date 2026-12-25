@@ -410,6 +410,39 @@ test('old instant-quote URLs redirect permanently to /quote-tool/ without a dest
   assert.equal(quote.includes('href="/qualify/"'), false);
 });
 
+test('retired deep pages redirect permanently to their parent service pages', () => {
+  const rules = fs.readFileSync(new URL('../../_redirects', import.meta.url), 'utf8')
+    .split('\n')
+    .filter((line) => line.trim() && !line.trim().startsWith('#'))
+    .map((line) => line.trim().split(/\s+/));
+  const bySource = new Map(rules.map((parts) => [parts[0], parts]));
+  const expected = {
+    '/smart-home/josh-ai/': '/smart-home/',
+    '/smart-home/josh-ai': '/smart-home/',
+    '/design-service/consult/': '/design-service/',
+    '/design-service/consult': '/design-service/',
+    '/design-service/panelized-lighting/': '/design-service/',
+    '/design-service/panelized-lighting': '/design-service/'
+  };
+  for (const [source, dest] of Object.entries(expected)) {
+    const parts = bySource.get(source);
+    assert.ok(parts, source);
+    assert.equal(parts[1], dest);
+    assert.equal(parts[2], '301');
+  }
+  for (const rel of [
+    '../../smart-home/josh-ai/index.html',
+    '../../design-service/consult/index.html',
+    '../../design-service/panelized-lighting/index.html'
+  ]) {
+    assert.equal(fs.existsSync(new URL(rel, import.meta.url)), false, rel);
+  }
+  const sitemap = fs.readFileSync(new URL('../../sitemap.xml', import.meta.url), 'utf8');
+  assert.equal(sitemap.includes('/smart-home/josh-ai'), false);
+  assert.equal(sitemap.includes('/design-service/consult'), false);
+  assert.equal(sitemap.includes('/design-service/panelized-lighting'), false);
+});
+
 test('old theater-form URLs redirect permanently to /theater-quote/ without a destination query', () => {
   const rules = fs.readFileSync(new URL('../../_redirects', import.meta.url), 'utf8')
     .split('\n')
