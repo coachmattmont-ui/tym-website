@@ -39,8 +39,10 @@
         setSold(card, !!item.sold);
         var now = card.querySelector('[data-price]');
         var msrp = card.querySelector('[data-msrp]');
+        var save = card.querySelector('.shop-save');
         if (now && item.priceCents) now.textContent = money(item.priceCents);
         if (msrp && item.msrpCents) msrp.textContent = 'MSRP ' + money(item.msrpCents);
+        if (save && item.msrpCents && item.priceCents) save.textContent = 'Save ' + money(item.msrpCents - item.priceCents);
       });
     })
     .catch(function () { /* static cards stay available */ });
@@ -53,7 +55,7 @@
       if (btn.disabled) return;
       var slug = card.getAttribute('data-slug');
       var chosen = card.querySelector('input[name="fulfill-' + slug + '"]:checked');
-      var fulfillment = chosen ? chosen.value : 'pickup';
+      var fulfillment = chosen ? chosen.value : 'ship';
       if (err) err.textContent = '';
       btn.disabled = true;
       btn.textContent = 'Starting checkout…';

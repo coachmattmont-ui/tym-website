@@ -30,6 +30,7 @@ export function stripeShopConfigured(env) {
 
 export function cleanFulfillment(value) {
   const next = String(value || '').trim().toLowerCase();
+  if (!next) return 'ship';
   return FULFILLMENT.has(next) ? next : '';
 }
 
@@ -209,7 +210,7 @@ export async function handleShopCheckout(request, env, fetchImpl = fetch) {
 
   const fulfillment = cleanFulfillment(body && body.fulfillment);
   if (!fulfillment) {
-    return json(400, { error: 'fulfillment', message: 'Choose local pickup or shipping.' });
+    return json(400, { error: 'fulfillment', message: 'Choose free shipping or local pickup.' });
   }
 
   const sold = await loadSoldBySlug(env, fetchImpl);

@@ -20,7 +20,7 @@ export const SHOP_PRODUCTS = [
       '4" beveled extruded aluminum frame (gloss finish — ordered matte by mistake, never installed)',
       'Original factory carton (203" long, ~104 lb)'
     ],
-    fulfillmentNote: 'Local pickup in Herriman, UT (bring a truck, trailer, or roof rack), or LTL freight arranged after purchase.',
+    fulfillmentNote: 'Free shipping included within the contiguous US. Local pickup in Herriman, UT is also available.',
     pickupLocation: 'Herriman, UT'
   },
   {
@@ -30,7 +30,7 @@ export const SHOP_PRODUCTS = [
     subtitle: 'Complete 7.1 In-Wall Home Theater Package',
     condition: 'Unopened · Project Surplus',
     msrpCents: 330000,
-    priceCents: 100000,
+    priceCents: 150000,
     quantity: 1,
     image: '/images/learn/smarthome-brothers-back.webp',
     imageAlt: 'TruAudio speaker boxes stacked outdoors',
@@ -40,7 +40,7 @@ export const SHOP_PRODUCTS = [
       '(1) 8" home theater subwoofer',
       'All unopened in original boxes from extra project inventory'
     ],
-    fulfillmentNote: 'Local pickup in Herriman, UT, or UPS Ground shipping quoted and arranged after purchase.',
+    fulfillmentNote: 'Free shipping included within the contiguous US. Local pickup in Herriman, UT is also available.',
     pickupLocation: 'Herriman, UT'
   }
 ];

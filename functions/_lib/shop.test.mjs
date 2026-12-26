@@ -21,10 +21,12 @@ test('catalog lookup returns the two seeded club shop items and rejects unknown 
   assert.equal(screen.priceCents, 290000);
   assert.equal(screen.msrpCents, 580000);
   assert.equal(screen.quantity, 1);
-  assert.equal(speakers.priceCents, 100000);
+  assert.equal(speakers.priceCents, 150000);
+  assert.equal(speakers.msrpCents, 330000);
   assert.equal(speakers.condition, 'Unopened · Project Surplus');
   assert.equal(getProductBySlug('not-a-real-item'), null);
   assert.equal(formatUsd(290000), '$2,900');
+  assert.equal(formatUsd(150000), '$1,500');
   assert.equal(remainingQuantity(screen, 0), 1);
   assert.equal(remainingQuantity(screen, 1), 0);
   assert.equal(publicShopItem(screen, 1).sold, true);
@@ -54,6 +56,15 @@ test('checkout payload uses the server catalog price and ignores a client price'
   assert.match(ship, /shipping_address_collection%5Ballowed_countries%5D%5B0%5D=US/);
   assert.match(ship, /metadata%5Bfulfillment%5D=ship/);
 
+  const speakers = getProductBySlug('truaudio-ghost-gpw8-7-1');
+  const speakerShip = encodeStripeBody(buildShopCheckoutPairs({
+    product: speakers,
+    fulfillment: 'ship',
+    origin: 'https://tymhomes.com'
+  }));
+  assert.match(speakerShip, /line_items%5B0%5D%5Bprice_data%5D%5Bunit_amount%5D=150000/);
+  assert.match(speakerShip, /shipping_address_collection%5Ballowed_countries%5D%5B0%5D=US/);
+
   let stripeBody = '';
   const fetchImpl = async (url, options = {}) => {
     const path = String(url);
@@ -82,6 +93,30 @@ test('checkout payload uses the server catalog price and ignores a client price'
   assert.equal(body.url, 'https://checkout.stripe.com/c/pay/cs_shop');
   assert.match(stripeBody, /line_items%5B0%5D%5Bprice_data%5D%5Bunit_amount%5D=290000/);
   assert.equal(stripeBody.includes('unit_amount%5D=100'), false);
+});
+
+test('checkout defaults to shipping included and collects a US address', async () => {
+  let stripeBody = '';
+  const fetchImpl = async (url, options = {}) => {
+    const path = String(url);
+    if (path.includes('/rest/v1/shop_orders')) {
+      return new Response(JSON.stringify([]), { status: 200 });
+    }
+    if (path.includes('api.stripe.com/v1/checkout/sessions')) {
+      stripeBody = String(options.body || '');
+      return new Response(JSON.stringify({ id: 'cs_ship', url: 'https://checkout.stripe.com/c/pay/cs_ship' }), { status: 200 });
+    }
+    return new Response('{}', { status: 404 });
+  };
+  const res = await handleShopCheckout(new Request('https://tymhomes.com/api/shop-checkout', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ slug: 'truaudio-ghost-gpw8-7-1' })
+  }), ENV, fetchImpl);
+  assert.equal(res.status, 200);
+  assert.match(stripeBody, /line_items%5B0%5D%5Bprice_data%5D%5Bunit_amount%5D=150000/);
+  assert.match(stripeBody, /metadata%5Bfulfillment%5D=ship/);
+  assert.match(stripeBody, /shipping_address_collection%5Ballowed_countries%5D%5B0%5D=US/);
 });
 
 test('sold-out items are rejected before Stripe is called', async () => {
