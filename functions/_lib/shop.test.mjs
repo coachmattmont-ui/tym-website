@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { handleShopCheckout, handleShopItems, buildShopCheckoutPairs, encodeStripeBody } from './shop.js';
 import { formatUsd, getProductBySlug, publicShopItem, remainingQuantity, SHOP_PRODUCTS } from './shop-catalog.js';
 import { handleWebhook } from '../api/stripe-webhook.js';
 import { signStripePayload } from './billing.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 const ENV = {
   SUPABASE_URL: 'https://example.supabase.co',
@@ -21,15 +26,28 @@ test('catalog lookup returns the two seeded club shop items and rejects unknown 
   assert.equal(screen.priceCents, 290000);
   assert.equal(screen.msrpCents, 580000);
   assert.equal(screen.quantity, 1);
+  assert.equal(screen.image, '/images/club-shop/draper-onyx-204.webp');
+  assert.equal(screen.imageAlt, 'Draper Onyx 204-inch fixed-frame projector screen installed in a home theater');
   assert.equal(speakers.priceCents, 150000);
   assert.equal(speakers.msrpCents, 330000);
   assert.equal(speakers.condition, 'Unopened · Project Surplus');
+  assert.equal(speakers.image, '/images/club-shop/truaudio-ghost-gpw8-7-1.webp');
+  assert.equal(speakers.imageAlt, 'Unopened TruAudio Ghost GPW-8 in-wall speaker boxes');
   assert.equal(getProductBySlug('not-a-real-item'), null);
   assert.equal(formatUsd(290000), '$2,900');
   assert.equal(formatUsd(150000), '$1,500');
   assert.equal(remainingQuantity(screen, 0), 1);
   assert.equal(remainingQuantity(screen, 1), 0);
   assert.equal(publicShopItem(screen, 1).sold, true);
+
+  const html = fs.readFileSync(path.join(ROOT, 'club-shop/index.html'), 'utf8');
+  SHOP_PRODUCTS.forEach((product) => {
+    assert.match(html, new RegExp(product.image.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.match(html, new RegExp(product.imageAlt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.equal(fs.existsSync(path.join(ROOT, product.image.replace(/^\//, ''))), true);
+  });
+  assert.equal(html.includes('/images/theater-hero.webp'), false);
+  assert.equal(html.includes('/images/learn/smarthome-brothers-back.webp'), false);
 });
 
 test('checkout payload uses the server catalog price and ignores a client price', async () => {
@@ -153,6 +171,10 @@ test('shop-items defaults to catalog quantity when shop_orders is missing', asyn
     assert.equal(item.sold, false);
     assert.equal(item.remaining, 1);
   });
+  assert.equal(body.items[0].image, '/images/club-shop/draper-onyx-204.webp');
+  assert.equal(body.items[0].imageAlt, 'Draper Onyx 204-inch fixed-frame projector screen installed in a home theater');
+  assert.equal(body.items[1].image, '/images/club-shop/truaudio-ghost-gpw8-7-1.webp');
+  assert.equal(body.items[1].imageAlt, 'Unopened TruAudio Ghost GPW-8 in-wall speaker boxes');
 });
 
 test('club shop webhook records the sale and does not grant a layout entitlement', async () => {
