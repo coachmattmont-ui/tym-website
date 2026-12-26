@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /layout-beta/
+Disallow: /funnels/
 
 Sitemap: https://tymhomes.com/sitemap.xml

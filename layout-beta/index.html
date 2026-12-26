@@ -4071,6 +4071,7 @@ async function sendCheckout(attempt){
   await persistPdf();
   ph('layout_checkout_start', {});
   if(window.tymTrack) window.tymTrack('layout_checkout_started');
+  if(window.tymFunnelTrack) window.tymFunnelTrack('cta_layout_click');
   location.assign(body.url);
 }
 function planStoragePath(uid, projectId){
@@ -5270,5 +5271,6 @@ window.__LT={
 function ph(ev,props){ try{ if(window.posthog&&typeof posthog.capture==='function') posthog.capture(ev,props||{}); }catch(e){} }
 
 </script>
+<script src="/assets/funnel-track.js?v=funnel1" defer></script>
 </body>
 </html>
