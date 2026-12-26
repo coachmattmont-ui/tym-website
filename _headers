@@ -7,10 +7,10 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
 
-/funnels/
+/funnels-m9k4x7/
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
 
-/funnels/*
+/funnels-m9k4x7/*
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow

@@ -220,6 +220,9 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
 test('robots.txt still disallows the layout beta path', () => {
   assert.match(read('robots.txt'), /Disallow: \/layout-beta\//);
   assert.match(read('robots.txt'), /Disallow: \/funnels\//);
+  assert.match(read('robots.txt'), /Disallow: \/funnels-m9k4x7\//);
   assert.equal(read('sitemap.xml').includes('/funnels'), false);
-  assert.match(read('funnels/index.html'), /noindex, nofollow/);
+  assert.equal(read('sitemap.xml').includes('funnels-m9k4x7'), false);
+  assert.match(read('funnels-m9k4x7/index.html'), /noindex, nofollow/);
+  assert.equal(fs.existsSync(path.join(ROOT, 'funnels/index.html')), false);
 });
