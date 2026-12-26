@@ -12,8 +12,8 @@ export const SHOP_PRODUCTS = [
     msrpCents: 580000,
     priceCents: 290000,
     quantity: 1,
-    image: '/images/theater-hero.webp',
-    imageAlt: 'Home theater with a large projector screen',
+    image: '/images/club-shop/draper-onyx-204.webp',
+    imageAlt: 'Draper Onyx 204-inch fixed-frame projector screen installed in a home theater',
     specs: [
       '204" diagonal fixed-frame, permanently tensioned screen',
       'TecVision XT1000V matt white surface (1.0 gain, extra-wide viewing cone)',
@@ -32,8 +32,8 @@ export const SHOP_PRODUCTS = [
     msrpCents: 330000,
     priceCents: 150000,
     quantity: 1,
-    image: '/images/learn/smarthome-brothers-back.webp',
-    imageAlt: 'TruAudio speaker boxes stacked outdoors',
+    image: '/images/club-shop/truaudio-ghost-gpw8-7-1.webp',
+    imageAlt: 'Unopened TruAudio Ghost GPW-8 in-wall speaker boxes',
     specs: [
       '(7) TruAudio Ghost GPW-8 8" 2-way in-wall speakers',
       'Paintable frameless magnetic grilles (pro custom-install series)',
