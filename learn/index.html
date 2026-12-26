@@ -158,7 +158,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 <section class="learn-topics" aria-labelledby="all-h">
   <div class="wrap">
     <h2 id="all-h">Read by topic.</h2>
-    <div class="learn-grid" id="learn-grid">
+    <div class="learn-grid" id="learn-grid" data-visible="3">
       <a class="learn-card" href="/learn/whats-next-for-tym/" data-topic="Studio Notes">
         <div class="th"><img src="/images/learn/smarthome-brothers-back.webp" alt="The SmartHome Brothers back with a stack of TruAudio landscape speaker boxes" loading="lazy"></div>
         <p class="meta">Studio Notes · Aug 15, 2026 · 2 min</p>
@@ -177,32 +177,8 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <h3>MicroLED vs projector: which one wins?</h3>
         <p>Brightness, size, and price compared, from designers who install both.</p>
       </div>
-      <div class="learn-card soon" data-topic="MicroLED">
-        <div class="th"><span class="soon-pill">Coming soon</span><img src="/images/theater-hero.webp" alt="Home theater with LED accent lighting" loading="lazy"></div>
-        <p class="meta">MicroLED</p>
-        <h3>How much does a MicroLED wall really cost?</h3>
-        <p>Real 2026 numbers, including the $249K wall we filmed.</p>
-      </div>
-      <div class="learn-card soon" data-topic="Media Rooms">
-        <div class="th"><span class="soon-pill">Coming soon</span><img src="/images/theater-open.webp" alt="Open-concept media room with seating" loading="lazy"></div>
-        <p class="meta">Media Rooms</p>
-        <h3>The no-construction home theater</h3>
-        <p>UST projector plus wireless sound in a room you already have.</p>
-      </div>
-      <div class="learn-card soon" data-topic="Custom Theaters">
-        <div class="th"><span class="soon-pill">Coming soon</span><img src="/images/bocaraton.webp" alt="Custom dedicated home theater" loading="lazy"></div>
-        <p class="meta">Custom Theaters</p>
-        <h3>Media room vs dedicated theater</h3>
-        <p>Which one do you want? How to decide before you build.</p>
-      </div>
-      <div class="learn-card soon" data-topic="Custom Theaters">
-        <div class="th"><span class="soon-pill">Coming soon</span><img src="/images/HolladayTheater.webp" alt="Finished custom home theater" loading="lazy"></div>
-        <p class="meta">Custom Theaters</p>
-        <h3>5 theater mistakes that cost $20k to fix</h3>
-        <p>The design errors we catch before a wall ever goes up.</p>
-      </div>
     </div>
-    <p class="learn-empty" id="learn-empty">No Smart Home guides yet. Check back soon.</p>
+    <p class="learn-empty" id="learn-empty" hidden>No guides in this topic yet. Check back soon.</p>
   </div>
 </section>
 
@@ -265,23 +241,32 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 <script>
 (function(){
   var buttons=document.querySelectorAll('.learn-filters button');
+  var grid=document.getElementById('learn-grid');
+  var heading=document.getElementById('all-h');
   var cards=document.querySelectorAll('#learn-grid .learn-card');
   var featured=document.querySelector('.feat-card');
+  var featSection=document.querySelector('.learn-feat');
   var empty=document.getElementById('learn-empty');
   function apply(topic){
     var shown=0;
+    var gridShown=0;
     cards.forEach(function(card){
       var match=topic==='All'||card.getAttribute('data-topic')===topic;
       card.hidden=!match;
-      if(match) shown++;
+      if(match){ shown++; gridShown++; }
     });
+    var featMatch=false;
     if(featured){
-      var featMatch=topic==='All'||featured.getAttribute('data-topic')===topic;
+      featMatch=topic==='All'||featured.getAttribute('data-topic')===topic;
       featured.hidden=!featMatch;
+      if(featSection) featSection.hidden=!featMatch;
       if(featMatch) shown++;
     }
-    empty.classList.toggle('show', topic==='Smart Home' && shown===0);
-    empty.hidden=!(topic==='Smart Home' && shown===0);
+    grid.setAttribute('data-visible', String(gridShown));
+    grid.hidden=gridShown===0;
+    heading.hidden=gridShown===0 && featMatch;
+    empty.classList.toggle('show', shown===0);
+    empty.hidden=shown!==0;
     buttons.forEach(function(btn){
       btn.setAttribute('aria-pressed', btn.getAttribute('data-topic')===topic?'true':'false');
     });
