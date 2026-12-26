@@ -1,0 +1,101 @@
+/* Apple-style Smart Home Club shop. Load after home-apple.css. */
+
+.shop-hero{background:#fff;padding:136px 0 56px;text-align:center}
+.shop-hero .eyebrow{margin-bottom:16px}
+.shop-hero h1{
+  font-size:clamp(36px,5vw,64px);font-weight:600;line-height:1.06;letter-spacing:-0.03em;color:#1D1D1F;
+  max-width:14em;margin:0 auto;text-wrap:balance;
+}
+.shop-hero .sub{
+  margin:20px auto 0;max-width:34em;font-size:21px;line-height:1.4;letter-spacing:-0.012em;color:#6E6E73;
+}
+
+.shop-banner{
+  display:none;margin:0 auto 8px;max-width:720px;padding:16px 20px;border-radius:16px;
+  font-size:16px;line-height:1.45;letter-spacing:-0.01em;text-align:left;
+}
+.shop-banner.show{display:block}
+.shop-banner.ok{background:#E8F8EE;color:#0F7B3A}
+.shop-banner.cancel{background:#F5F5F7;color:#1D1D1F}
+
+.shop-grid-wrap{background:#F5F5F7;padding:24px 0 112px}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.shop-card{
+  background:#fff;border-radius:24px;overflow:hidden;min-width:0;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06);
+  outline:1px solid rgba(0,0,0,.05);outline-offset:-1px;
+  display:flex;flex-direction:column;
+}
+.shop-photo{position:relative;aspect-ratio:4/3;background:#F5F5F7;overflow:hidden}
+.shop-photo img{width:100%;height:100%;object-fit:cover}
+.shop-body{padding:28px 28px 32px;display:flex;flex-direction:column;gap:14px;flex:1}
+.shop-pills{display:flex;flex-wrap:wrap;gap:8px}
+.shop-pill{
+  display:inline-flex;align-items:center;border-radius:980px;padding:6px 12px;
+  font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1.2;
+  background:#F5F5F7;color:#1D1D1F;
+}
+.shop-pill.avail{background:#E8F1FC;color:#0071E3}
+.shop-pill.sold{background:#F5F5F7;color:#6E6E73}
+.shop-card h2{
+  font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-0.02em;color:#1D1D1F;
+}
+.shop-sub{font-size:16px;line-height:1.4;letter-spacing:-0.01em;color:#6E6E73}
+.shop-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.shop-msrp{font-size:17px;color:#6E6E73;text-decoration:line-through}
+.shop-now{font-size:28px;font-weight:600;letter-spacing:-0.02em;color:#1D1D1F}
+.shop-save{font-size:14px;color:#0071E3;font-weight:500}
+
+.shop-specs{margin:4px 0 0;padding:0;list-style:none}
+.shop-specs li{
+  position:relative;padding:8px 0 8px 18px;font-size:15px;line-height:1.45;color:#424245;
+  border-top:1px solid #F5F5F7;
+}
+.shop-specs li:before{
+  content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:#1D1D1F;
+}
+.shop-note{font-size:14px;line-height:1.45;color:#6E6E73}
+
+.shop-fulfill{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.shop-option{
+  display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;
+  padding:14px 14px 14px 12px;border-radius:16px;border:1px solid #D2D2D7;cursor:pointer;
+  background:#fff;
+}
+.shop-option:has(input:checked){border-color:#0071E3;box-shadow:0 0 0 3px rgba(0,113,227,.12)}
+.shop-option input{margin:3px 0 0;accent-color:#0071E3}
+.shop-option strong{display:block;font-size:15px;font-weight:600;letter-spacing:-0.01em;color:#1D1D1F}
+.shop-option span{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:#6E6E73}
+
+.shop-buy{
+  margin-top:auto;display:inline-flex;align-items:center;justify-content:center;
+  width:100%;border:0;cursor:pointer;
+  background:#0071E3;color:#fff;border-radius:980px;
+  font-size:17px;font-weight:500;letter-spacing:-0.01em;line-height:1;
+  padding:16px 28px;font-family:inherit;
+  transition:background .2s ease,transform .2s ease;
+}
+.shop-buy:hover{background:#0077ED;transform:scale(1.01)}
+.shop-buy:disabled{background:#D2D2D7;color:#6E6E73;cursor:not-allowed;transform:none}
+.shop-error{min-height:1.2em;font-size:14px;color:#B42318}
+
+.shop-foot-note{
+  margin:28px auto 0;max-width:40em;text-align:center;
+  font-size:14px;line-height:1.45;color:#6E6E73;
+}
+
+@media (max-width:1023px){
+  .shop-hero{padding:120px 0 40px}
+  .shop-grid{grid-template-columns:1fr;gap:20px}
+}
+
+@media (max-width:759px){
+  .shop-hero{padding:104px 0 32px}
+  .shop-hero .sub{font-size:19px}
+  .shop-grid-wrap{padding:8px 0 76px}
+  .shop-card{border-radius:20px}
+  .shop-body{padding:22px 20px 24px}
+  .shop-card h2{font-size:22px}
+  .shop-now{font-size:26px}
+  .shop-option{padding:12px}
+}

@@ -221,8 +221,11 @@ test('robots.txt still disallows the layout beta path', () => {
   assert.match(read('robots.txt'), /Disallow: \/layout-beta\//);
   assert.match(read('robots.txt'), /Disallow: \/funnels\//);
   assert.match(read('robots.txt'), /Disallow: \/funnels-m9k4x7\//);
+  assert.match(read('robots.txt'), /Disallow: \/club-shop\//);
   assert.equal(read('sitemap.xml').includes('/funnels'), false);
   assert.equal(read('sitemap.xml').includes('funnels-m9k4x7'), false);
+  assert.equal(read('sitemap.xml').includes('/club-shop'), false);
   assert.match(read('funnels-m9k4x7/index.html'), /noindex, nofollow/);
+  assert.match(read('club-shop/index.html'), /noindex, nofollow/);
   assert.equal(fs.existsSync(path.join(ROOT, 'funnels/index.html')), false);
 });
