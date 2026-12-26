@@ -63,23 +63,35 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   "mainEntity": {
     "@type": "ItemList",
     "name": "Published Learn articles",
-    "numberOfItems": 2,
+    "numberOfItems": 3,
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
+        "url": "https://tymhomes.com/learn/what-to-prewire-smart-home/",
+        "name": "What to Prewire in Your Smart Home in 2027"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
         "url": "https://tymhomes.com/learn/whats-next-for-tym/",
         "name": "We're Back — What's Next for Tym"
       },
       {
         "@type": "ListItem",
-        "position": 2,
+        "position": 3,
         "url": "https://tymhomes.com/learn/awol-ust-projector-cost/",
         "name": "What does an AWOL ultra short throw projector cost?"
       }
     ]
   },
   "hasPart": [
+    {
+      "@type": "Article",
+      "headline": "What to Prewire in Your Smart Home in 2027",
+      "url": "https://tymhomes.com/learn/what-to-prewire-smart-home/",
+      "datePublished": "2026-12-26"
+    },
     {
       "@type": "Article",
       "headline": "We're Back — What's Next for Tym",
@@ -131,12 +143,12 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 
 <section class="learn-feat">
   <div class="wrap">
-    <a class="feat-card" href="/learn/whats-next-for-tym/">
-      <div class="ph"><img src="/images/learn/smarthome-brothers-back.webp" alt="The SmartHome Brothers back with a stack of TruAudio landscape speaker boxes"></div>
+    <a class="feat-card" href="/learn/what-to-prewire-smart-home/" data-topic="Smart Home">
+      <div class="ph"><img src="/images/learn/prewire-2027/framing-prewire.jpg" alt="Open wood framing on a home under construction, before the walls and ceiling are closed"></div>
       <div class="copy">
-        <p class="meta">Latest · Studio Notes · Aug 15, 2026 · 2 min read</p>
-        <h2>We took a few years off. Now we're back.</h2>
-        <p>Where we've been, why we paused, and what's next: simpler, more fun, and all about sharing with you.</p>
+        <p class="meta">Latest · Smart Home · Dec 26, 2026 · 7 min read</p>
+        <h2>What to Prewire in Your Smart Home in 2027</h2>
+        <p>My yearly list of what I'd wire in a smart home, and what's optional. Network, TVs, speakers, cameras, shades, and more.</p>
         <span class="go">Read article ›</span>
       </div>
     </a>
@@ -147,6 +159,12 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   <div class="wrap">
     <h2 id="all-h">Read by topic.</h2>
     <div class="learn-grid" id="learn-grid">
+      <a class="learn-card" href="/learn/whats-next-for-tym/" data-topic="Studio Notes">
+        <div class="th"><img src="/images/learn/smarthome-brothers-back.webp" alt="The SmartHome Brothers back with a stack of TruAudio landscape speaker boxes" loading="lazy"></div>
+        <p class="meta">Studio Notes · Aug 15, 2026 · 2 min</p>
+        <h3>We took a few years off. Now we're back.</h3>
+        <p>Where we've been, why we paused, and what's next: simpler, more fun, and all about sharing with you.</p>
+      </a>
       <a class="learn-card" href="/learn/awol-ust-projector-cost/" data-topic="Media Rooms">
         <div class="th"><img src="/images/theater-loft.webp" alt="AWOL ultra short throw projector media room setup" loading="lazy"></div>
         <p class="meta">Media Rooms · Sep 7, 2026 · 6 min</p>
@@ -248,6 +266,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 (function(){
   var buttons=document.querySelectorAll('.learn-filters button');
   var cards=document.querySelectorAll('#learn-grid .learn-card');
+  var featured=document.querySelector('.feat-card');
   var empty=document.getElementById('learn-empty');
   function apply(topic){
     var shown=0;
@@ -256,6 +275,11 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       card.hidden=!match;
       if(match) shown++;
     });
+    if(featured){
+      var featMatch=topic==='All'||featured.getAttribute('data-topic')===topic;
+      featured.hidden=!featMatch;
+      if(featMatch) shown++;
+    }
     empty.classList.toggle('show', topic==='Smart Home' && shown===0);
     empty.hidden=!(topic==='Smart Home' && shown===0);
     buttons.forEach(function(btn){

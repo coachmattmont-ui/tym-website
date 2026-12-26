@@ -35,6 +35,7 @@
 .feat-card h2{font-size:clamp(28px,3vw,40px);font-weight:600;line-height:1.12;letter-spacing:-0.025em;color:#1D1D1F}
 .feat-card p{margin-top:14px;font-size:17px;line-height:1.47;color:#6E6E73;max-width:28em}
 .feat-card .go{margin-top:22px;font-size:17px;color:#0066CC}
+.feat-card[hidden]{display:none!important}
 
 .learn-topics{padding:24px 0 96px}
 .learn-topics h2{

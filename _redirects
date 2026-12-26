@@ -12,14 +12,20 @@
 /qualify-theater                                            /theater-quote/  301
 /qualify-theater/                                           /theater-quote/  301
 
+# --- Old prewire posts -> 2027 Learn article ---
+# Cloudflare Pages matches /old-path/ and /old-path as different sources.
+/building-a-home-what-should-i-pre-wire/                    /learn/what-to-prewire-smart-home/  301
+/building-a-home-what-should-i-pre-wire                     /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-a-smart-home/                               /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-a-smart-home                                /learn/what-to-prewire-smart-home/  301
+/blog/how-to-prewire/                                       /learn/what-to-prewire-smart-home/  301
+/blog/how-to-prewire                                        /learn/what-to-prewire-smart-home/  301
+
 # --- Old blog / how-to / article posts -> Free Guides page ---
-/how-to-prewire-a-smart-home/                               /guides/  301
 /how-to-prewire-surround-sound/                             /guides/  301
 /how-to-prewire-distributed-home-audio/                     /guides/  301
 /how-to-wire-speakers-for-your-home-audio/                  /guides/  301
 /how-much-does-home-audio-cost/                             /guides/  301
-/building-a-home-what-should-i-pre-wire/                    /guides/  301
-/blog/how-to-prewire/                                       /guides/  301
 /three-common-questions-about-home-theaters/               /guides/  301
 /smart-home-integration-how-does-it-work/                   /guides/  301
 /home-automation-for-beginners/                             /guides/  301
