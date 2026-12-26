@@ -50,6 +50,7 @@
 .dl-card h3{margin:0 0 10px;font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-0.02em;color:#1D1D1F}
 .dl-card p{margin:0 0 20px;font-size:16px;line-height:1.5;color:#6E6E73}
 .dl-card .cover{width:150px;height:auto;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px rgba(0,0,0,.10);margin:0 0 22px;align-self:center}
+.dl-card .thumb{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:0 0 22px;background:#E5E5EA;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px rgba(0,0,0,.10)}
 .dl-card.center{justify-content:center}
 .dl-card.center .btn{margin-top:8px}
 .dl-card .btn{display:inline-flex;align-items:center;justify-content:center;margin-top:auto;background:#1D1D1F;color:#fff;border-radius:980px;padding:12px 22px;font-size:16px;font-weight:500;text-decoration:none;line-height:1.2}
@@ -164,7 +165,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     <a class="art-back" href="/learn/">‹ All articles</a>
     <p class="eyebrow">Smart Home</p>
     <h1>What to Prewire in Your Smart Home in 2027</h1>
-    <p class="dek">My yearly list of what I'd wire in a smart home, and what's optional.</p>
+    <p class="dek">My yearly list of what I'd wire in a smart home.</p>
     <div class="art-byline">
       <img src="/images/Matt.webp" alt="Matt Montgomery">
       <div>
@@ -176,20 +177,21 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 
   <div class="art-hero">
     <figure>
-      <img src="/images/learn/prewire-2027/framing-prewire.jpg" alt="Open wood framing on a home under construction, before the walls and ceiling are closed" width="900" height="1165">
-      <figcaption>The best time to prewire is after framing, before insulation and drywall.</figcaption>
+      <img src="/images/learn/prewire-2027/framing-prewire.jpg" alt="Tym Project - Prewire for Josh.ai and Lutron Ketra Lighting." width="900" height="1165">
+      <figcaption>Tym Project - Prewire for Josh.ai and Lutron Ketra Lighting.</figcaption>
     </figure>
   </div>
 
   <div class="art-body">
-    <p>It's that time again! Here's my yearly list of things I'd wire in a smart home for 2027. So if you're building a home and wondering what you should prewire, this is it.</p>
-    <p>Some things, like coax for your TV, are much more optional than they used to be. But I don't want to drop them from the list altogether. I'll start with what I'd wire in my own home, and mark the other items as optional. Then you decide. Sound fair?</p>
-    <p>See my note at the end on Cat6 and fiber. To keep it simple, I'm just going to list Cat6A. You choose which kind you want.</p>
+    <p>It's that time again! Here's my yearly list of things I'd wire in a smart home for 2027.</p>
+    <p>If you're building a home and wondering what you should prewire, this is it.</p>
+    <p>See my note at the end on Cat6 and fiber.</p>
+    <p>To keep it simple, I'm just going to list Cat6A. You choose which kind you want.</p>
 
     <nav class="toc" aria-label="On this page">
       <p>On this page</p>
       <ol>
-        <li><a href="#network">Network wiring</a></li>
+        <li><a href="#network">Network</a></li>
         <li><a href="#wifi">Wi-Fi access points</a></li>
         <li><a href="#tvs">TV wiring</a></li>
         <li><a href="#projector">Projector wiring</a></li>
@@ -207,15 +209,17 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       </ol>
     </nav>
 
-    <h2 id="network">Network wiring: yes, we still wire</h2>
-    <p>Yes, we still want to wire. Wireless isn't so advanced that you can skip wiring. For years I've used Steve Jobs' trucks and cars analogy. He said you need trucks to do the heavy lifting, and cars for everything else. Wire is your truck. Wireless is your car. Use both.</p>
-    <p>Easy tip: if a device has a permanent home, like a TV, hardwire it to the network.</p>
+    <h2 id="network">Network</h2>
+    <p>Yes, we still want to wire. Wireless isn't so advanced that you can skip wiring.</p>
+    <p>For years I've used Steve Jobs' trucks and cars analogy.</p>
+    <p>He said you need trucks to do the heavy lifting, and cars for everything else. Wire is your truck. Wireless is your car. Use both.</p>
+    <p>Easy tip: if a device has a permanent home, hardwire it to the network.</p>
     <ul class="spec">
       <li>(1) Cat6A to each device</li>
     </ul>
 
     <h2 id="wifi">Wi-Fi access points</h2>
-    <p>For Wi-Fi 7, and Wi-Fi 8 (expected in spring 2028), the recommendation is Cat6A.</p>
+    <p>For Wi-Fi 7, the recommendation is Cat6A.</p>
     <ul class="spec">
       <li>Run (1) Cat6A to every wireless access point</li>
     </ul>
@@ -228,11 +232,11 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <li class="sub">1 for video sources (Apple TV, Roku, etc.)</li>
       <li class="sub">RG6 coax (optional)</li>
     </ul>
-    <p>This is the base recommendation. You'll likely have a controlled outlet like OvrC, maybe a Sonos Amp, or more video sources. You want each device hardwired to the network.</p>
-    <p>Yes, you could put a small switch at the TV and use patch cables. But I'd use that as a backup, not your go-to plan.</p>
+    <p>This is the base recommendation.</p>
+    <p>If you have additional devices like a controlled outlet from OvrC, a Sonos Amp, or a second video source, hardwire it to the network.</p>
     <figure class="art-fig portrait">
-      <img src="/images/learn/prewire-2027/recessed-tv.jpg" alt="Recessed in-wall box behind a TV spot, with coiled network cable and gear inside, next to a tall window" width="900" height="1165">
-      <figcaption>An in-wall box behind the TV. Plan what goes in it before drywall.</figcaption>
+      <img src="/images/learn/prewire-2027/recessed-tv.jpg" alt="We place a TV box in-wall behind the TVs" width="900" height="1165">
+      <figcaption>We place a TV box in-wall behind the TVs</figcaption>
     </figure>
 
     <h2 id="projector">Projector wiring for a home theater</h2>
@@ -241,14 +245,16 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <li>(2) Cat6A</li>
       <li>(1) OM3 multimode duplex fiber</li>
     </ul>
-    <p>I've seen projects where we couldn't get conduit to the projector. When that happens, I double up the Cat6A, and if I can, I run 2 HDMI to start.</p>
+    <p>I've seen homes where we couldn't get conduit to the projector.</p>
+    <p>When that happens, I double up the Cat6A, and if I can, I run 2 HDMI to start.</p>
     <figure class="art-fig portrait">
-      <img src="/images/learn/prewire-2027/theater-star-ceiling.jpg" alt="Home theater with a star ceiling, dark leather recliners, a wood coffee table, and framed movie art on the walls" width="900" height="1165">
-      <figcaption>A dedicated theater. This is one of the spots where conduit is worth it.</figcaption>
+      <img src="/images/learn/prewire-2027/theater-star-ceiling.jpg" alt="Tym Project custom home theater Park City, Utah" width="900" height="1165">
+      <figcaption>Tym Project custom home theater Park City, Utah</figcaption>
     </figure>
 
     <h2 id="microled">MicroLED wiring</h2>
-    <p>MicroLED wiring depends on the size of the screen. The bigger the screen, the more Cat6A you need, and the more power your electrician needs to bring. I'm noting it here so if you're looking at MicroLED, you know to plan ahead before you prewire your home.</p>
+    <p>MicroLED wiring depends on the size of the screen. The bigger the screen, the more Cat6A you need, and the more power your electrician needs to bring.</p>
+    <p>I'm noting it here so if you're looking at MicroLED, you know to plan ahead before you prewire your home.</p>
     <ul class="spec">
       <li>A simple budget is (10) Cat6A and 2–3 dedicated outlets</li>
     </ul>
@@ -261,22 +267,22 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     <p>If you're using a dual voice coil speaker (one speaker that plays stereo), wire it like 2 speakers. It gets (2) 16/2, or (1) 16/4.</p>
     <p>If you're a hi-fi guy, with premium bookshelf, floor standing, or just really nice speakers, run 12/2 or 14/2 per speaker.</p>
     <p>You don't need to run that to every speaker. If you have contractor grade speakers in the pantry, and Bowers &amp; Wilkins in the sitting room, run 12/2 to the B&amp;Ws and 16/2 to your pantry.</p>
-    <p>I highly recommend speaker brackets. In spots like a soffit, a bracket adds support so the soffit doesn't sag. It also helps line up speakers with ceiling lights before sheetrock goes up. Best part? The sheetrockers will cut out the speaker holes for you.</p>
+    <p>I highly recommend speaker brackets. In spots like a soffit, a bracket adds support so the soffit doesn't sag.</p>
+    <p>It also helps line up speakers with ceiling lights before sheetrock goes up.</p>
+    <p>Best part? The sheetrockers will cut out the speaker holes for you.</p>
     <figure class="art-fig portrait">
-      <img src="/images/learn/prewire-2027/speaker-bracket.jpg" alt="Man on a ladder holding a speaker bracket in open ceiling framing, with text that reads: It helps the drywallers cut out a perfect hole" width="900" height="1165">
-      <figcaption>A speaker bracket in open ceiling framing.</figcaption>
-    </figure>
-    <figure class="art-fig wide">
-      <img src="/images/learn/prewire-2027/ceiling-speaker-install.jpg" alt="Man on a ladder fitting a round ceiling speaker into the ceiling, lined up with a row of ceiling lights" width="900" height="582">
-      <figcaption>Lining up a ceiling speaker with the lights.</figcaption>
+      <img src="/images/learn/prewire-2027/speaker-bracket.jpg" alt="Greg installing TruAudio Speaker Brackets" width="900" height="1165">
+      <figcaption>Greg installing TruAudio Speaker Brackets</figcaption>
     </figure>
 
     <h2 id="landscape">Landscape speaker wiring</h2>
     <ul class="spec">
       <li>(1) 14/4 or 12/4 burial grade per zone <span>(pool, fire pit, sport court)</span></li>
     </ul>
-    <p>Landscape speakers wire up differently. You can home run the whole way, or you can put a connection point on the side of the home. Run regular 14/4 to that connection, and burial grade from there to the zone.</p>
-    <p>Voltage drop is a challenge with landscape speakers, so you want the 14/4 or 12/4. Each zone gets its own home run. So that's (1) 14/4 for the pool, and another (1) 14/4 for the fire pit.</p>
+    <p>Landscape speakers wire up differently. You can home run the whole way, or you can put a connection point on the side of the home.</p>
+    <p>Run regular 14/4 to that connection, and burial grade from there to the zone.</p>
+    <p>Voltage drop is a challenge with landscape speakers, so you want the 14/4 or 12/4. Each zone gets its own home run.</p>
+    <p>So that's (1) 14/4 for the pool, and another (1) 14/4 for the fire pit.</p>
 
     <h2 id="surround">Surround sound wiring</h2>
     <p>Surround follows the same rules as audio.</p>
@@ -298,9 +304,11 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     <ul class="spec">
       <li>(1) Cat6A</li>
     </ul>
-    <p>These days, most touchscreens are PoE. They get power and network from a single Cat6 cable, or they use a dongle to convert from PoE to whatever connection they need.</p>
+    <p>These days, most touchscreens are PoE.</p>
+    <p>They get power and network from a single Cat6 cable, or they use a dongle to convert from PoE to whatever connection they need.</p>
     <figure class="art-fig wide">
-      <img src="/images/learn/prewire-2027/touchscreen.jpg" alt="Wall-mounted touchscreen on a white brick wall beside a staircase with a black metal railing" width="900" height="582">
+      <img src="/images/learn/prewire-2027/touchscreen.jpg" alt="Tym Josh.ai and Savant project Boca Raton, Florida" width="900" height="582">
+      <figcaption>Tym Josh.ai and Savant project Boca Raton, Florida</figcaption>
     </figure>
 
     <h2 id="shades">Shade wiring</h2>
@@ -308,9 +316,11 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <li>Ice Cable Lutron wire, or</li>
       <li>(1) Cat6A and (1) 16/4</li>
     </ul>
-    <p>Shade wiring is different for each manufacturer. It's best to pick your shades before you prewire your smart home. But if you're in a pinch, this recommendation will work most of the time.</p>
+    <p>Shade wiring is different for each manufacturer. It's best to pick your shades before you prewire your smart home.</p>
+    <p>But if you're in a pinch, this recommendation will work most of the time.</p>
     <figure class="art-fig wide">
-      <img src="/images/learn/prewire-2027/shade-install.jpg" alt="Three installers in blue shirts fitting a shade at the top of a tall window wall in a living room" width="900" height="582">
+      <img src="/images/learn/prewire-2027/shade-install.jpg" alt="Tym Project Automated Shades in Provo, Utah" width="900" height="582">
+      <figcaption>Tym Project Automated Shades in Provo, Utah</figcaption>
     </figure>
 
     <h2 id="cameras">Camera and doorbell wiring</h2>
@@ -320,7 +330,8 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     <p>If you're getting a video doorbell, have your electrician still wire the doorbell and chime like normal.</p>
     <p>If you're using gate stations, double check what the manufacturer recommends for any extra wiring you may need.</p>
     <figure class="art-fig portrait">
-      <img src="/images/learn/prewire-2027/camera.jpg" alt="White dome security camera mounted on a white soffit outside a home" width="500" height="647">
+      <img src="/images/learn/prewire-2027/camera.jpg" alt="Tym Project - Cameras in Boca Raton, Florida" width="864" height="1152">
+      <figcaption>Tym Project - Cameras in Boca Raton, Florida</figcaption>
     </figure>
 
     <h2 id="security">Security system wiring</h2>
@@ -328,7 +339,8 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <li>(1) 22/4 per sensor or keypad</li>
     </ul>
     <p>A lot of security sensors, like door and window sensors, only need (1) 22/2. Some devices, like motion sensors, glass breaks, and keypads, need (1) 22/4.</p>
-    <p>Over time, we found it was easier to run (1) 22/4 as the standard. You'll always have enough wires for the device. And if you're wiring your own home, you don't have to worry about using the right type.</p>
+    <p>Over time, we found it was easier to run (1) 22/4 as the standard. You'll always have enough wires for the device.</p>
+    <p>And if you're wiring your own home, you don't have to worry about using the right type.</p>
 
     <h2 id="demarc">The demarc: where your service provider connects</h2>
     <ul class="spec">
@@ -338,7 +350,8 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <li>(1) Fiber</li>
     </ul>
     <p>The demarc is the spot on the outside of your home, usually near your electrical meter, where your service providers connect to your home.</p>
-    <p>When we can, we like conduit to the demarc. Here, the ¾" smurf tube from Home Depot is enough. Leave a pull string. Thank me later.</p>
+    <p>When we can, we like conduit to the demarc. Here, the ¾" smurf tube from Home Depot is enough.</p>
+    <p>Leave a pull string. Thank me later.</p>
     <p>A little like shades, we don't always know for sure what the service provider will need. So we run a handful of things, and we're usually OK.</p>
     <p>Some service providers will give you the wire, or tell you exactly what to run. So it's always worth a call to check first.</p>
 
@@ -346,20 +359,25 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 
     <h3 class="faq-q" id="cat6a">Do you have to run Cat6A?</h3>
     <p>No, you don't. Cat6 and Cat6A have different limits on how far data can travel. And the Wi-Fi 7 spec is Cat6A.</p>
-    <p>Yes, you can run Cat6. You could run Cat5e if you wanted. But it's just simpler to use Cat6A everywhere. To save money, we used to run (1) Cat6 and (1) Cat6A to the TV. Now, it's just easier to run Cat6A everywhere. You do you.</p>
+    <p>Yes, you can run Cat6. You could run Cat5e if you wanted. But it's just simpler to use Cat6A everywhere.</p>
+    <p>To save money, we used to run (1) Cat6 and (1) Cat6A to the TV. Now, it's just easier to run Cat6A everywhere. You do you.</p>
 
     <h3 class="faq-q" id="fiber">What about fiber?</h3>
-    <p>In 15 years, we've had one job where we actually used fiber on everything in the home. It makes sense to run fiber in a few places, like your main TV and your projector.</p>
+    <p>In 15 years, we've had one job where we actually used fiber on everything in the home.</p>
+    <p>It makes sense to run fiber in a few places, like your main TV and your projector.</p>
     <p>If you live in Florida, running fiber to anything outside, like cameras, is recommended to help protect against surges from lightning storms.</p>
     <p>A big part of the cost of fiber is the termination. So we recommend running fiber that isn't terminated yet.</p>
 
     <h3 class="faq-q" id="conduit">Should you run conduit to every TV?</h3>
     <p>No. I've never understood this recommendation, and I still don't.</p>
-    <p>I recommend running conduit to the one or two main viewing spots in your home. Maybe you have a TV in your great room, and that's your main viewing room. Meaning you have a 100" screen and a really nice surround setup, or you plan to at some point. Or maybe you have a dedicated theater or media room. Run conduit to those spots.</p>
+    <p>I recommend running conduit to the one or two main viewing spots in your home.</p>
+    <p>Maybe you have a TV in your great room, and that's your main viewing room. Meaning you have a 100" screen and a really nice surround setup, or you plan to at some point.</p>
+    <p>Or maybe you have a dedicated theater or media room. Run conduit to those spots.</p>
     <p>Everywhere else, just run the regular TV wiring.</p>
 
     <h2 id="help">Want help planning your prewire?</h2>
-    <p>If you want help spec'ing out the prewire for your smart home or theater, check out our <a href="/design-service/">Design Service</a>. We'll call out every wire run and tell you exactly what you need to wire. And if you're still planning your <a href="/smart-home/">smart home</a>, our <a href="/layout/">Layout Tool</a> ($29) helps you plan it room by room.</p>
+    <p>If you want help spec'ing out the prewire for your smart home or theater, check out our <a href="/design-service/">Design Service</a>. We'll call out every wire run and tell you exactly what you need to wire.</p>
+    <p>And if you're still planning your <a href="/smart-home/">smart home</a>, our <a href="/layout/">Layout Tool</a> ($29) helps you plan it room by room.</p>
   </div>
 
   <div class="author-bio">
@@ -377,7 +395,8 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <p>A fast, printable list of what to run for TVs, speakers, network, cameras, and more. Easy to hand your builder or electrician.</p>
         <a class="btn" href="/downloads/prewire-quick-guide.pdf" download>Download the Prewire Guide</a>
       </div>
-      <div class="dl-card center">
+      <div class="dl-card">
+        <img class="thumb" src="/images/learn/prewire-2027/skool-course-video.jpg" alt="How To Wire Your Smart Home video series in the Smart Home Club" width="1325" height="749">
         <p class="kicker">Free on Skool</p>
         <h3>How To Wire Your Smart Home Video Series</h3>
         <p>Want to see it done? Watch our free How To Wire Your Smart Home video series in the Smart Home Club on Skool. It's free to join.</p>
