@@ -1,6 +1,6 @@
 import { createAttemptLimiter } from './access-code.js';
 
-const NAMES = new Set([
+export const EVENT_NAMES = [
   'hero_cta_click',
   'secondary_link_click',
   'instant_quote_completed',
@@ -13,10 +13,20 @@ const NAMES = new Set([
   'guide_restart',
   'pdf_download',
   'ds_card_view',
-  'ds_cta_click'
-]);
+  'ds_cta_click',
+  'page_view',
+  'cta_layout_click',
+  'cta_design_call_click',
+  'cta_skool_click',
+  'layout_purchase_completed',
+  'call_booked'
+];
 
-const takeEventAttempt = createAttemptLimiter({ limit: 40, windowMs: 15 * 60 * 1000 });
+const NAMES = new Set(EVENT_NAMES);
+
+// Multi-page visits fire a page_view plus CTA clicks. 240 / 15 min keeps
+// ordinary browsing from 429ing while still capping a noisy client.
+export const takeEventAttempt = createAttemptLimiter({ limit: 240, windowMs: 15 * 60 * 1000 });
 
 function clientIp(request) {
   return request.headers.get('cf-connecting-ip')
@@ -35,6 +45,35 @@ export function cleanEvent(body) {
 
 export function cleanHpVariant(value) {
   return value === 'a' || value === 'b' ? value : '';
+}
+
+export async function insertEvent(env, event, fetchImpl = fetch) {
+  const url = String((env && env.SUPABASE_URL) || '').replace(/\/$/, '');
+  const key = env && env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key || !event || !event.name) return { ok: false, stored: false };
+  const res = await fetchImpl(url + '/rest/v1/events', {
+    method: 'POST',
+    headers: {
+      apikey: key,
+      authorization: 'Bearer ' + key,
+      'content-type': 'application/json',
+      prefer: 'return=minimal'
+    },
+    body: JSON.stringify({ name: event.name, variant: event.variant || null, path: event.path || null })
+  });
+  return { ok: !!res.ok, stored: !!res.ok };
+}
+
+export async function recordLayoutPurchase(env, fetchImpl = fetch) {
+  try {
+    await insertEvent(env, {
+      name: 'layout_purchase_completed',
+      variant: null,
+      path: '/layout/'
+    }, fetchImpl);
+  } catch (e) {
+    // Purchase tracking must never break checkout or the webhook.
+  }
 }
 
 export async function handleEvent(request, env, deps = {}) {
@@ -64,18 +103,9 @@ export async function handleEvent(request, env, deps = {}) {
       headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
     });
   }
-  const res = await fetchImpl(url + '/rest/v1/events', {
-    method: 'POST',
-    headers: {
-      apikey: key,
-      authorization: 'Bearer ' + key,
-      'content-type': 'application/json',
-      prefer: 'return=minimal'
-    },
-    body: JSON.stringify({ name: event.name, variant: event.variant, path: event.path })
-  });
-  return new Response(JSON.stringify({ ok: true, stored: !!res.ok }), {
-    status: res.ok ? 200 : 202,
+  const stored = await insertEvent(env, event, fetchImpl);
+  return new Response(JSON.stringify({ ok: true, stored: stored.stored }), {
+    status: stored.ok ? 200 : 202,
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
   });
 }

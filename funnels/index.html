@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Offer Funnels</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: rgba(0,0,0,.08);
+    --blue: #0071e3;
+    --blue-soft: #e8f1fc;
+    --green: #0f7b3a;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.04);
+    --radius: 18px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+  }
+  button, input { font: inherit; }
+  .wrap {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 28px 0 56px;
+  }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.03em; }
+  .sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill, .refresh {
+    border: 0;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 14px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    cursor: pointer;
+  }
+  .pill[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: none;
+  }
+  .refresh { color: var(--blue); }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 34px; }
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 18px 16px;
+  }
+  .card h2 { margin: 0 0 14px; font-size: 17px; }
+  .step { margin: 0 0 12px; }
+  .step:last-child { margin-bottom: 0; }
+  .step-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .label { color: var(--muted); font-size: 13px; }
+  .count { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pct { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bar {
+    height: 10px;
+    background: #eef0f3;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #4da3ff, var(--blue));
+    border-radius: inherit;
+    min-width: 0;
+  }
+  .meta { margin-top: 4px; color: var(--muted); font-size: 12px; }
+  .empty, .error, .status {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  @media (min-width: 900px) {
+    .split { grid-template-columns: 1fr 1fr; }
+  }
+  .lock {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+  }
+  .lock form {
+    width: min(380px, 100%);
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 28px 22px;
+  }
+  .lock h1 { font-size: 26px; margin-bottom: 8px; }
+  .lock p { margin: 0 0 18px; color: var(--muted); }
+  .lock input {
+    width: 100%;
+    border: 0;
+    background: #f5f5f7;
+    border-radius: 12px;
+    padding: 14px 14px;
+    margin-bottom: 12px;
+  }
+  .lock button {
+    width: 100%;
+    border: 0;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lock .bad { color: #b42318; min-height: 1.2em; margin: 0 0 10px; font-size: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <section class="lock" id="lock">
+    <form id="unlock-form">
+      <h1>Offer funnels</h1>
+      <p>Private dashboard. Enter the PIN to continue.</p>
+      <p class="bad" id="lock-error"></p>
+      <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" autofocus>
+      <button type="submit">Unlock</button>
+    </form>
+  </section>
+
+  <main class="wrap" id="app" hidden>
+    <div class="top">
+      <div>
+        <h1>Offer funnels</h1>
+        <p class="sub" id="range-label">Last 30 days · America/Denver</p>
+      </div>
+      <div class="pills" id="ranges">
+        <button class="pill" type="button" data-range="today">Today</button>
+        <button class="pill" type="button" data-range="7d">7 Days</button>
+        <button class="pill" type="button" data-range="30d" aria-pressed="true">30 Days</button>
+        <button class="pill" type="button" data-range="all">All Time</button>
+        <button class="refresh" type="button" id="refresh">Refresh</button>
+      </div>
+    </div>
+    <div class="empty" id="empty" hidden>Tracking is live — numbers will appear here as visitors hit each page</div>
+    <div class="error" id="error" hidden></div>
+    <div class="grid" id="funnels"></div>
+    <div class="split">
+      <section class="card">
+        <h2>Top pages</h2>
+        <table>
+          <thead><tr><th>Path</th><th class="num">Views</th></tr></thead>
+          <tbody id="pages"></tbody>
+        </table>
+      </section>
+      <section class="card">
+        <h2>Top clicks</h2>
+        <table>
+          <thead><tr><th>Event</th><th class="num">Count</th></tr></thead>
+          <tbody id="clicks"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+<script>
+(function () {
+  var range = '30d';
+  var lock = document.getElementById('lock');
+  var app = document.getElementById('app');
+  var empty = document.getElementById('empty');
+  var errorEl = document.getElementById('error');
+  var labels = { today: 'Today', '7d': 'Last 7 days', '30d': 'Last 30 days', all: 'All time' };
+
+  function showLock(message) {
+    app.hidden = true;
+    lock.hidden = false;
+    document.getElementById('lock-error').textContent = message || '';
+  }
+
+  function showApp() {
+    lock.hidden = true;
+    app.hidden = false;
+  }
+
+  function setRangeButtons() {
+    document.querySelectorAll('#ranges .pill').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-range') === range ? 'true' : 'false');
+    });
+    document.getElementById('range-label').textContent = labels[range] + ' · America/Denver';
+  }
+
+  function barWidth(count, first) {
+    if (!first) return 0;
+    return Math.max(count ? 8 : 0, Math.round((count / first) * 100));
+  }
+
+  function renderFunnels(funnels) {
+    var root = document.getElementById('funnels');
+    root.innerHTML = '';
+    (funnels || []).forEach(function (funnel) {
+      var card = document.createElement('section');
+      card.className = 'card';
+      var title = document.createElement('h2');
+      title.textContent = funnel.title;
+      card.appendChild(title);
+      var first = funnel.steps && funnel.steps[0] ? funnel.steps[0].count : 0;
+      (funnel.steps || []).forEach(function (step, index) {
+        var wrap = document.createElement('div');
+        wrap.className = 'step';
+        wrap.innerHTML =
+          '<div class="step-row"><span class="label"></span><span><span class="count"></span> · <span class="pct"></span></span></div>' +
+          '<div class="bar"><span></span></div>' +
+          '<div class="meta"></div>';
+        wrap.querySelector('.label').textContent = step.label;
+        wrap.querySelector('.count').textContent = String(step.count);
+        wrap.querySelector('.pct').textContent = (index === 0 ? step.overallPct : step.stepPct) + '%';
+        wrap.querySelector('.bar > span').style.width = barWidth(step.count, first || step.count) + '%';
+        wrap.querySelector('.meta').textContent = index === 0
+          ? 'Start of funnel'
+          : step.stepPct + '% from previous · ' + step.overallPct + '% overall';
+        card.appendChild(wrap);
+      });
+      root.appendChild(card);
+    });
+  }
+
+  function fillTable(id, rows, key) {
+    var body = document.getElementById(id);
+    body.innerHTML = '';
+    if (!rows || !rows.length) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td colspan="2">None yet</td>';
+      body.appendChild(tr);
+      return;
+    }
+    rows.forEach(function (row) {
+      var tr = document.createElement('tr');
+      var name = document.createElement('td');
+      var count = document.createElement('td');
+      name.textContent = row[key];
+      count.className = 'num';
+      count.textContent = String(row.count);
+      tr.appendChild(name);
+      tr.appendChild(count);
+      body.appendChild(tr);
+    });
+  }
+
+  function render(data) {
+    showApp();
+    errorEl.hidden = true;
+    var total = data && data.totalEvents ? data.totalEvents : 0;
+    empty.hidden = total > 0;
+    renderFunnels(data.funnels || []);
+    fillTable('pages', data.topPages || [], 'path');
+    fillTable('clicks', data.topClicks || [], 'name');
+  }
+
+  async function load() {
+    setRangeButtons();
+    errorEl.hidden = true;
+    try {
+      var res = await fetch('/api/funnel-stats?range=' + encodeURIComponent(range), { credentials: 'same-origin', cache: 'no-store' });
+      if (res.status === 401) { showLock(''); return; }
+      var data = await res.json();
+      if (!res.ok) {
+        showApp();
+        errorEl.hidden = false;
+        errorEl.textContent = data.message || 'Could not load funnel stats.';
+        return;
+      }
+      render(data);
+    } catch (e) {
+      showApp();
+      errorEl.hidden = false;
+      errorEl.textContent = 'Could not load funnel stats.';
+    }
+  }
+
+  document.getElementById('unlock-form').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    var pin = document.getElementById('pin').value;
+    document.getElementById('lock-error').textContent = '';
+    try {
+      var res = await fetch('/api/funnel-stats?range=' + encodeURIComponent(range), {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ pin: pin, stats: true })
+      });
+      var data = await res.json();
+      if (!res.ok) {
+        showLock(data.message || 'That PIN does not match.');
+        return;
+      }
+      document.getElementById('pin').value = '';
+      render(data);
+    } catch (e) {
+      showLock('Could not unlock.');
+    }
+  });
+
+  document.getElementById('ranges').addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-range]');
+    if (!btn) return;
+    range = btn.getAttribute('data-range');
+    load();
+  });
+  document.getElementById('refresh').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>

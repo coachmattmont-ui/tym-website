@@ -3,6 +3,7 @@ import { paymentsConfigured } from '../../_lib/billing.js';
 import { applyCheckoutSessionAndNotify } from '../../_lib/sale.js';
 import { retrieveCheckoutSession } from '../../_lib/stripe.js';
 import { dbFromEnv, getUser, maskEmail, sessionEmail } from '../../_lib/supabase.js';
+import { recordLayoutPurchase } from '../../_lib/events.js';
 
 export async function handleConfirm(request, env, fetchImpl = fetch) {
   if (!paymentsConfigured(env)) {
@@ -20,6 +21,9 @@ export async function handleConfirm(request, env, fetchImpl = fetch) {
   const session = loaded.session;
   const db = dbFromEnv(env, fetchImpl);
   const result = await applyCheckoutSessionAndNotify(session, db, env, fetchImpl);
+  if (result.ok && session && session.payment_status === 'paid' && !result.idempotent) {
+    try { await recordLayoutPurchase(env, fetchImpl); } catch (e) { /* tracking never fails confirm */ }
+  }
   if (!result.ok) {
     const status = result.status && result.status >= 400 ? result.status : 409;
     const message = result.reason === 'unpaid'

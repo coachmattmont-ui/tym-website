@@ -2,6 +2,7 @@ import { json } from '../_lib/http.js';
 import { paymentsConfigured, verifyStripeSignature } from '../_lib/billing.js';
 import { applyCheckoutSessionAndNotify } from '../_lib/sale.js';
 import { dbFromEnv } from '../_lib/supabase.js';
+import { recordLayoutPurchase } from '../_lib/events.js';
 
 export async function handleWebhook(request, env, fetchImpl = fetch) {
   if (!paymentsConfigured(env)) {
@@ -19,6 +20,9 @@ export async function handleWebhook(request, env, fetchImpl = fetch) {
   const session = event.data && event.data.object;
   try {
     const result = await applyCheckoutSessionAndNotify(session, dbFromEnv(env, fetchImpl), env, fetchImpl);
+    if (result.ok && session && session.payment_status === 'paid' && !result.idempotent) {
+      try { await recordLayoutPurchase(env, fetchImpl); } catch (e) { /* tracking never fails the webhook */ }
+    }
     if (!result.ok && result.status >= 500) return json(500, { error: result.reason });
     return json(200, { received: true, applied: result.ok, reason: result.reason || null });
   } catch (e) {
