@@ -156,7 +156,7 @@ test('content board stays private and robots.txt disallows /content/', () => {
   assert.match(html, /\/content\/schedule\.json/);
   assert.match(html, /\/content\/metrics\.json/);
   assert.match(html, /Weekly Scoreboard/);
-  assert.match(html, /href="\/funnels-m9k4x7\/"/);
+  assert.match(html, /href="\/funnels\/"/);
   assert.match(html, /href="\/club-shop\/"/);
   assert.match(html, /href="\/learn\/"/);
   assert.match(html, /href="\/layout\/"/);

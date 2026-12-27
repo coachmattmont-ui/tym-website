@@ -145,6 +145,16 @@ Set these on the Pages project for Production and Preview. Encrypt the service r
 
 Until those are set, `/layout/buy` shows the purchase screen. The Layout Tool does not open for free.
 
+## Internal dashboards
+
+`/content/`, `/funnels/`, and `/funnels-m9k4x7/` stay private. One 4-digit PIN unlocks all of them, plus `/api/funnel-stats` and the content JSON files.
+
+Set this on the Cloudflare Pages project for Production and Preview:
+
+- `FUNNEL_DASHBOARD_PIN` — exactly 4 digits. Encrypt it.
+
+If `FUNNEL_DASHBOARD_PIN` is unset, blank, or not 4 digits, the dashboards stay locked and the data endpoints return 503. They do not fall open. After a correct PIN, the browser keeps an `HttpOnly; SameSite=Lax; Secure` signed cookie for 30 days, so a refresh or a switch between `/content/` and `/funnels/` does not ask again. Public pages and `POST /api/event` stay open.
+
 Checkout-first also needs `supabase/migrations/20261220200000_checkout_first_pending.sql` on the Supabase project, and both `https://tymhomes.com/**` and `https://www.tymhomes.com/**` in the Auth redirect allow list.
 
 ## Support

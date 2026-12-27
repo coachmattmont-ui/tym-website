@@ -378,7 +378,7 @@
     <div class="tools-inner">
       <span class="tools-label">Internal</span>
       <nav aria-label="Private tools">
-        <a href="/funnels-m9k4x7/">Funnels</a>
+        <a href="/funnels/">Funnels</a>
         <a href="/club-shop/">Club Shop</a>
         <a href="/learn/">Learn Hub</a>
         <a href="/layout/">Layout Tool</a>
@@ -858,22 +858,34 @@
     renderPrep(schedule);
   });
 
-  fetch('/content/schedule.json', { cache: 'no-store' })
+  fetch('/content/schedule.json', { credentials: 'same-origin', cache: 'no-store' })
     .then(function (res) {
+      if (res.status === 401 || res.status === 503) {
+        location.reload();
+        return null;
+      }
       if (!res.ok) throw new Error('Schedule file missing');
       return res.json();
     })
-    .then(render)
+    .then(function (data) {
+      if (data) render(data);
+    })
     .catch(function () {
       showError('Could not load content/schedule.json. Check that the file is published with this page.');
     });
 
-  fetch('/content/metrics.json', { cache: 'no-store' })
+  fetch('/content/metrics.json', { credentials: 'same-origin', cache: 'no-store' })
     .then(function (res) {
+      if (res.status === 401 || res.status === 503) {
+        location.reload();
+        return null;
+      }
       if (!res.ok) throw new Error('Metrics file missing');
       return res.json();
     })
-    .then(renderMetrics)
+    .then(function (data) {
+      if (data) renderMetrics(data);
+    })
     .catch(function () {
       metricsErrorEl.hidden = false;
       metricsErrorEl.textContent = 'Could not load content/metrics.json. Check that the file is published with this page.';

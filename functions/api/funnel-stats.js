@@ -1,4 +1,5 @@
 import { json } from '../_lib/http.js';
+import { dashboardPinConfigured, requestIsUnlocked } from '../_lib/dashboard-auth.js';
 import { buildFunnelStats, cleanRange } from '../_lib/funnel-stats.js';
 
 function privateJson(status, body) {
@@ -19,9 +20,22 @@ export async function handleFunnelStats(request, env, deps = {}) {
     return privateJson(405, { error: 'method' });
   }
 
+  if (!dashboardPinConfigured(env)) {
+    return privateJson(503, {
+      error: 'pin_not_configured',
+      unlocked: false,
+      message: 'Set FUNNEL_DASHBOARD_PIN to a 4-digit PIN to unlock this dashboard.'
+    });
+  }
+
+  if (!(await requestIsUnlocked(request, env, now))) {
+    return privateJson(401, { error: 'locked', unlocked: false });
+  }
+
   const stats = await buildFunnelStats(env, range, { now, fetch: fetchImpl });
   return privateJson(stats.ok || stats.error === 'not_configured' ? 200 : 502, {
     ok: stats.ok,
+    unlocked: true,
     ...stats
   });
 }

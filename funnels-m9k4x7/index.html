@@ -261,7 +261,11 @@
     setRangeButtons();
     errorEl.hidden = true;
     try {
-      var res = await fetch('/api/funnel-stats?range=' + encodeURIComponent(range), { cache: 'no-store' });
+      var res = await fetch('/api/funnel-stats?range=' + encodeURIComponent(range), { credentials: 'same-origin', cache: 'no-store' });
+      if (res.status === 401 || res.status === 503) {
+        location.reload();
+        return;
+      }
       var data = await res.json();
       if (!res.ok) {
         errorEl.hidden = false;
