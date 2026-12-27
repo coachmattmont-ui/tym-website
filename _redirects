@@ -14,16 +14,31 @@
 
 # --- Old prewire posts -> 2027 Learn article ---
 # Cloudflare Pages matches /old-path/ and /old-path as different sources.
+# Destinations use the trailing-slash Learn URL so each hop is a single 301.
 /building-a-home-what-should-i-pre-wire/                    /learn/what-to-prewire-smart-home/  301
 /building-a-home-what-should-i-pre-wire                     /learn/what-to-prewire-smart-home/  301
 /how-to-prewire-a-smart-home/                               /learn/what-to-prewire-smart-home/  301
 /how-to-prewire-a-smart-home                                /learn/what-to-prewire-smart-home/  301
 /blog/how-to-prewire/                                       /learn/what-to-prewire-smart-home/  301
 /blog/how-to-prewire                                        /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-surround-sound/                             /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-surround-sound                              /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-distributed-home-audio/                     /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-distributed-home-audio                      /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-video-distribution/                         /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-video-distribution                          /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-home-security/                              /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-home-security                               /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-surveillance-cameras/                       /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-surveillance-cameras                        /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-everything-else/                            /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-everything-else                             /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-your-smart-home-ebook/                      /learn/what-to-prewire-smart-home/  301
+/how-to-prewire-your-smart-home-ebook                       /learn/what-to-prewire-smart-home/  301
+/want-to-prewire-your-own-home-we-can-help/                 /learn/what-to-prewire-smart-home/  301
+/want-to-prewire-your-own-home-we-can-help                  /learn/what-to-prewire-smart-home/  301
 
 # --- Old blog / how-to / article posts -> Free Guides page ---
-/how-to-prewire-surround-sound/                             /guides/  301
-/how-to-prewire-distributed-home-audio/                     /guides/  301
 /how-to-wire-speakers-for-your-home-audio/                  /guides/  301
 /how-much-does-home-audio-cost/                             /guides/  301
 /three-common-questions-about-home-theaters/               /guides/  301
@@ -203,16 +218,6 @@
 /how-security-monitoring-works  /guides/  301
 /how-to-add-amazon-alexa-to-a-control4-system/  /guides/  301
 /how-to-add-amazon-alexa-to-a-control4-system  /guides/  301
-/how-to-prewire-everything-else/  /guides/  301
-/how-to-prewire-everything-else  /guides/  301
-/how-to-prewire-home-security/  /guides/  301
-/how-to-prewire-home-security  /guides/  301
-/how-to-prewire-surveillance-cameras/  /guides/  301
-/how-to-prewire-surveillance-cameras  /guides/  301
-/how-to-prewire-video-distribution/  /guides/  301
-/how-to-prewire-video-distribution  /guides/  301
-/how-to-prewire-your-smart-home-ebook/  /guides/  301
-/how-to-prewire-your-smart-home-ebook  /guides/  301
 /integration-vs-licensing-whats-the-difference/  /guides/  301
 /integration-vs-licensing-whats-the-difference  /guides/  301
 /is-wired-better-than-wireless/  /guides/  301
@@ -269,8 +274,6 @@
 /using-amazon-alexa-in-my-control4-smart-home  /guides/  301
 /video-distribution-or-tv-control-whats-the-difference/  /guides/  301
 /video-distribution-or-tv-control-whats-the-difference  /guides/  301
-/want-to-prewire-your-own-home-we-can-help/  /guides/  301
-/want-to-prewire-your-own-home-we-can-help  /guides/  301
 /what-is-a-smart-home/  /guides/  301
 /what-is-a-smart-home  /guides/  301
 /what-is-audio-downmixing/  /guides/  301
