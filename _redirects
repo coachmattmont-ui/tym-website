@@ -56,6 +56,11 @@
 # --- Old prewire PDF (still linked from YouTube) -> new hosted Quick Guide ---
 /wp-content/uploads/2018/01/TYM-Prewire-Quick-Guide-3-D.pdf  /downloads/prewire-quick-guide.pdf  301
 
+# --- Retired 71-page ebook -> 12-page Prewire Quick-Guide ---
+# Cloudflare Pages serves static files before _redirects, so the old PDF was
+# removed from the repo. Destination is the live file, not another redirect.
+/downloads/wire-your-smart-home.pdf                         /downloads/prewire-quick-guide.pdf  301
+
 # --- Award / project / portfolio pages -> homepage (theater offer, most relevant) ---
 /portfolio/                                                 /  301
 # Holladay Cinema project -> theater page (must stay ABOVE /project/*)
