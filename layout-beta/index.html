@@ -284,10 +284,10 @@ body.locked #buyScreen h1,body.locked #buyScreen h2,body.locked #buyScreen h3{
   font-weight:600;letter-spacing:-0.03em;color:#1d1d1f;
 }
 .sale-wrap{width:min(1080px,calc(100% - 32px));max-width:1080px;margin:0 auto;padding:48px 0 64px;box-sizing:border-box}
-.sale-hero{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:760px}
+.sale-hero{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:840px}
 .sale-kicker{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6e6e73}
-.sale-hero h1{margin:0;font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-0.03em;color:#1d1d1f;max-width:16em}
-.sale-hero .sub{margin:0;font-size:clamp(17px,2vw,21px);line-height:1.4;letter-spacing:-0.012em;color:#6e6e73;max-width:38em}
+.sale-hero h1{margin:0;font-size:clamp(32px,4.6vw,52px);line-height:1.12;letter-spacing:-0.03em;color:#1d1d1f;max-width:18em}
+.sale-hero .sub{margin:0;font-size:clamp(17px,2vw,21px);line-height:1.45;letter-spacing:-0.012em;color:#6e6e73;max-width:36em}
 .sale-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:8px;width:100%}
 .sale-btn{
   appearance:none;display:inline-flex;align-items:center;justify-content:center;
@@ -302,13 +302,17 @@ body.locked #buyScreen h1,body.locked #buyScreen h2,body.locked #buyScreen h3{
 .sale-preview-link{color:#0071e3;font-size:17px;font-weight:500;text-decoration:none;letter-spacing:-0.01em}
 .sale-preview-link:hover{text-decoration:underline}
 .sale-trust-strip{margin:8px 0 0;color:#6e6e73;font-size:14px;line-height:1.4}
-.sale-lead{margin:48px 0 0;max-width:680px;display:flex;flex-direction:column;gap:16px}
-.sale-lead p{margin:0;font-size:17px;line-height:1.47;color:#1d1d1f}
+.sale-lead,.sale-prose{margin:48px 0 0;max-width:640px;display:flex;flex-direction:column;gap:16px}
+.sale-lead p,.sale-prose p{margin:0;font-size:17px;line-height:1.5;color:#1d1d1f}
+.sale-prose ol{margin:0;padding:0 0 0 24px;display:flex;flex-direction:column;gap:8px}
+.sale-prose li{font-size:17px;line-height:1.5;color:#1d1d1f}
 .sale-block{margin-top:64px}
-.sale-block h2{margin:0 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.12}
+.sale-block h2{margin:0 0 24px;font-size:clamp(28px,4vw,40px);line-height:1.15;max-width:18em}
+.sale-block .sale-prose{margin-top:0}
 .sale-block .sale-lead-in{margin:0 0 24px;color:#6e6e73;font-size:17px;max-width:40em}
 .sale-preview{
   display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.75fr);gap:24px;align-items:start;
+  margin-top:32px;
 }
 .sale-frame{
   background:#f5f5f7;border-radius:24px;padding:16px;
@@ -324,7 +328,8 @@ body.locked #buyScreen h1,body.locked #buyScreen h2,body.locked #buyScreen h3{
 .sale-benefits{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .sale-benefits li{background:#f5f5f7;border-radius:16px;padding:24px;min-width:0}
 .sale-benefits b{display:block;font-size:21px;font-weight:600;letter-spacing:-0.018em;line-height:1.25;margin:0 0 8px;color:#1d1d1f}
-.sale-benefits li > span{display:block;color:#6e6e73;font-size:15px;line-height:1.4}
+.sale-benefits li > span{display:block;color:#6e6e73;font-size:15px;line-height:1.45}
+.sale-benefits li.sale-benefit-wide{grid-column:1 / -1}
 .sale-fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
 .sale-fit article{background:#f5f5f7;border-radius:16px;padding:24px;min-width:0}
 .sale-fit h3{margin:0 0 8px;font-size:21px;line-height:1.25}
@@ -335,14 +340,16 @@ body.locked #buyScreen h1,body.locked #buyScreen h2,body.locked #buyScreen h3{
   margin-top:64px;background:#f5f5f7;border-radius:24px;padding:32px;
   display:flex;flex-direction:column;align-items:flex-start;gap:16px;
 }
-.sale-offer h2{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.12}
-.sale-offer p{margin:0;color:#1d1d1f;font-size:17px;line-height:1.47;max-width:40em}
+.sale-offer h2{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.15;max-width:18em}
+.sale-offer p{margin:0;color:#1d1d1f;font-size:17px;line-height:1.5;max-width:640px}
+.sale-offer .sale-micro{color:#6e6e73;font-size:14px;line-height:1.4}
 .sale-faq details{border-bottom:1px solid rgba(0,0,0,.08);padding:16px 0}
 .sale-faq summary{cursor:pointer;font-size:17px;font-weight:600;letter-spacing:-0.01em;color:#1d1d1f}
 .sale-faq p{margin:8px 0 0;color:#6e6e73;font-size:15px;line-height:1.4}
 @media (max-width:899px){
   .sale-wrap{width:min(1080px,calc(100% - 32px));padding:32px 0 48px}
   .sale-preview,.sale-benefits,.sale-fit{grid-template-columns:1fr}
+  .sale-benefits li.sale-benefit-wide{grid-column:auto}
   .sale-cta-row{flex-direction:column;align-items:stretch}
   .sale-btn{width:100%}
   .sale-offer{padding:24px}
@@ -524,25 +531,52 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
 </nav>
   <div class="sale-wrap">
     <header class="sale-hero">
-      <p class="sale-kicker">Smart Home Layout &amp; Budget Tool · One-time <span data-sale-price>$29</span></p>
-      <h1 id="buyTitle">Know what your smart home actually costs — before you spend a dollar on gear you won’t use.</h1>
-      <p class="sub">Map your rooms, see real-world pricing as you go, and cut out the techno-babble — so every dollar goes into a smart home you’ll actually use, without wasting thousands on the wrong gear.</p>
+      <h1 id="buyTitle">Before You Spend Thousands on a Smart Home, Spend $29 Figuring Out What You Actually Need.</h1>
+      <p class="sub">Upload your floor plan, design your smart home, and compare real pricing instantly. Get the technology you want without wasting money on the technology you don't.</p>
       <div class="sale-cta-row">
-        <button type="button" class="sale-btn" id="buyGo">Build My Smart Home Plan — $29</button>
-        <a class="sale-preview-link" href="#preview">See how it works ↓</a>
+        <button type="button" class="sale-btn" id="buyGo">Build My Smart Home — $29</button>
       </div>
-      <p class="sale-trust-strip">One-time <span data-sale-price>$29</span> · Instant access · No subscription · 30-day money-back guarantee</p>
+      <p class="sale-trust-strip">One-time payment. No subscription.</p>
     </header>
 
     <div class="sale-lead">
-      <p>Most people reach out to us thinking their biggest question is <em>Control4 vs. Josh.ai</em>. Even when someone says “budget isn’t an issue,” the moment they see what whole-home audio or lighting really costs, the conversation changes fast: “I still want it — is there a smarter option that makes more sense?”</p>
-      <p>Years ago, a client came to us wanting both Video Distribution and Panelized Lighting, but only had budget for one — so he was ready to cut lighting to keep Video Distribution. Once we dug in, all he actually wanted was simple control over his TVs. He didn’t need Video Distribution at all — he cut it, saved thousands, and kept the lighting he was actually excited about.</p>
-      <p>We don’t save clients money by discounting cheap gear. We save you money by cutting the fat — skipping the tech you’ll never touch and putting your budget into a system that actually does what you thought it would do.</p>
+      <p>The most expensive mistake you can make when building a smart home has nothing to do with the price of the equipment.</p>
+      <p>It’s buying equipment you didn’t actually need in the first place.</p>
+      <p>We’ve seen it happen time and time again.</p>
+      <p>Someone starts building their dream home. They want great sound throughout the house, a killer home theater, smart lighting, and the ability to control everything without juggling six different remotes.</p>
+      <p>Then the quote comes in.</p>
+      <p>Suddenly, they’re trying to figure out what to keep, what to cut, and whether there’s a less expensive way to accomplish the same thing.</p>
+      <p>The problem?</p>
+      <p>Unless you work in the smart home industry, it’s incredibly difficult to know what you’re actually paying for.</p>
+      <p>And even harder to know what you can eliminate without sacrificing the experience you want.</p>
+      <p>Let me give you a quick example.</p>
+      <p>Years ago, a client came to us wanting both video distribution and centralized lighting.</p>
+      <p>Unfortunately, his budget wouldn’t accommodate both.</p>
+      <p>He was ready to give up the lighting.</p>
+      <p>But after asking him a few simple questions, we discovered that all he really wanted from his video system was simple control over his TVs.</p>
+      <p>He didn’t need video distribution at all.</p>
+      <p>We eliminated it, saved him thousands of dollars, and he got to keep the lighting system he was actually excited about.</p>
+      <p>That’s the difference between buying technology and designing an experience.</p>
+      <p>And it’s exactly why we built this tool.</p>
     </div>
 
     <section class="sale-block" id="preview">
-      <h2>See your rooms and real pricing come together</h2>
-      <p class="sale-lead-in">Watch the sample floor plan populate room by room with real-world pricing. Unlock your own project, labeled PDF layout, and priced device list for <span data-sale-price>$29</span>.</p>
+      <h2>What if you could design your entire smart home and know what it costs before talking to a salesperson?</h2>
+      <div class="sale-prose">
+        <p>Imagine uploading your floor plan and being able to build your smart home one room at a time.</p>
+        <p>Want speakers in the kitchen?</p>
+        <p>Drag them onto your floor plan.</p>
+        <p>Want a TV on the back patio?</p>
+        <p>Drop one in.</p>
+        <p>Curious how much you’d save by using Alexa instead of Control4?</p>
+        <p>Change the system and watch your pricing update.</p>
+        <p>Want to see the difference between good, better, and best equipment?</p>
+        <p>Compare your options instantly.</p>
+        <p>Add things. Remove things. Upgrade things.</p>
+        <p>Watch your quote update as you go.</p>
+        <p>No waiting for someone to put together a proposal. No wondering how much that extra pair of speakers will cost. No awkward conversations about your budget.</p>
+        <p>Just you, your floor plan, and real pricing.</p>
+      </div>
       <div class="sale-preview">
         <div class="sale-frame">
           <div class="demo" id="saleDemo" aria-label="Demo of devices placed on a floor plan"></div>
@@ -564,7 +598,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
             <button type="button" id="buyResend">Resend sign-in link</button>
             <p id="buyResendMsg"></p>
           </div>
-          <button type="button" class="sale-btn sale-cta" id="buyGoCard">Build My Smart Home Plan — $29</button>
+          <button type="button" class="sale-btn sale-cta" id="buyGoCard">Build My Smart Home — $29</button>
           <button type="button" id="buySend" hidden>Email me a link</button>
           <p class="buy-code"><button type="button" class="buy-link" id="buyCodeLink">Have an access code?</button></p>
           <div id="buyCodeBox" hidden>
@@ -577,54 +611,42 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
     </section>
 
     <section class="sale-block">
-      <h2>What you get for <span id="buyPriceInline">$29</span></h2>
-      <ul class="sale-benefits">
-        <li><b>Real Pricing Before You Commit</b><span>See what speakers, TVs, Wi-Fi, cameras, and lighting actually cost room by room before you buy a single box.</span></li>
-        <li><b>Cut the Fat, Maximize Your Budget</b><span>Spot overkill gear early so your money goes into tech you’ll use every day instead of features collecting dust.</span></li>
-        <li><b>Zero Techno-Babble</b><span>Plain-English choices that help you compare options (like Control4, Josh.ai, and simpler setups) without 20 hours of research rabbit holes.</span></li>
-        <li><b>A System That Does What You Expect</b><span>Map each room visually so there are no surprises between what you pictured and how the house actually works.</span></li>
-        <li><b>One-Time <span data-sale-price>$29</span> (No Subscription)</b><span>Save thousands in sunk-cost mistakes for less than the price of dinner. Full access to build and edit your plan for <span data-edit-days>30</span> days.</span></li>
-      </ul>
-    </section>
-
-    <section class="sale-block">
-      <h2>Is this the right tool?</h2>
-      <div class="sale-fit">
-        <article>
-          <h3>Built for you if</h3>
-          <p>You want a clear, realistic smart home plan and budget before spending real money — and you want tech your family will actually use without getting upsold on fluff.</p>
-        </article>
-        <article>
-          <h3>Skip this if</h3>
-          <p>You need dedicated Dolby Atmos cinema acoustics or custom theater engineering — for that, book a <a href="https://calendly.com/smartdesigns/design-service-call" target="_blank" rel="noopener">30-Minute Design Call ($150)</a> instead.</p>
-        </article>
+      <h2>Spend your money on the experience. Not the equipment.</h2>
+      <div class="sale-prose">
+        <p>We’re not here to convince you to buy the cheapest smart home system possible.</p>
+        <p>We’re here to help you accomplish two things:</p>
+        <ol>
+          <li>Stop spending money on technology you’ll never use.</li>
+          <li>Make sure the technology you do buy delivers the experience you’re expecting.</li>
+        </ol>
+        <p>Because saving money on a system that doesn’t do what you want isn’t really saving money.</p>
+        <p>And spending thousands on features you’ll never use doesn’t make your home any smarter.</p>
+        <p>The goal is to find that sweet spot between what you want, what you need, and what you’re comfortable spending.</p>
+        <p>Now you have a tool to help you do exactly that.</p>
       </div>
     </section>
 
-    <section class="sale-offer">
-      <h2>30-Day “No Wasted Budget” Guarantee</h2>
-      <p>If the Layout Tool doesn’t give you a clearer picture of your smart home plan and real-world cost, email <a href="mailto:design@tymhomes.com">design@tymhomes.com</a> within 30 days for a full <span data-sale-price>$29</span> refund.</p>
-      <button type="button" class="sale-btn sale-cta" id="buyGoFinal">Get Instant Access — $29</button>
+    <section class="sale-block">
+      <h2>Here’s what you get for $29.</h2>
+      <ul class="sale-benefits">
+        <li><b>Real pricing before you commit</b><span>Know what your smart home is expected to cost before you start purchasing equipment or committing to a system.</span></li>
+        <li><b>Your home. Your floor plan.</b><span>Upload your actual floor plan and visually design your system room by room. See exactly where your technology goes.</span></li>
+        <li><b>Instant pricing comparisons</b><span>Compare different control systems, equipment options, and price points without waiting for another quote.</span></li>
+        <li><b>Good, better, and best options</b><span>Discover where it makes sense to invest in better equipment and where a more affordable option may accomplish everything you need.</span></li>
+        <li><b>More room in your budget for the things you actually want</b><span>Identify opportunities to eliminate unnecessary technology and put that money toward the features you’re most excited about.</span></li>
+        <li><b>Confidence in your decisions</b><span>Understand what you’re buying, why you’re buying it, and what you should expect from your investment.</span></li>
+        <li class="sale-benefit-wide"><b>One payment. No subscription.</b><span>Get started for just $29.</span></li>
+      </ul>
     </section>
 
-    <section class="sale-block sale-faq">
-      <h2>Questions</h2>
-      <details>
-        <summary>Can I upload my own floor plan?</summary>
-        <p>Yes. Upload a PDF of your floor plan, place devices room by room, and export your labeled PDF and priced device list. One file can include every floor.</p>
-      </details>
-      <details>
-        <summary>Is it really one-time <span data-sale-price>$29</span> with no subscription?</summary>
-        <p>Yes. One-time <span data-sale-price>$29</span> payment through Stripe, zero recurring fees, and <span data-edit-days>30</span> days to build and edit your plan.</p>
-      </details>
-      <details>
-        <summary>Does this lock me into Control4 or Josh.ai?</summary>
-        <p>No. The tool helps you see real room-by-room costs and priorities first, so you pick the right ecosystem for how you actually live instead of guessing.</p>
-      </details>
-      <details>
-        <summary>What if I want help with a dedicated home theater?</summary>
-        <p>For dedicated Dolby Atmos rooms or custom theater engineering, book a <a href="https://calendly.com/smartdesigns/design-service-call" target="_blank" rel="noopener">30-Minute Design Call ($150)</a> directly with Matt and Greg.</p>
-      </details>
+    <section class="sale-offer">
+      <h2>Before you spend thousands on your smart home, spend $29 figuring out what you actually need.</h2>
+      <p>Think about it.</p>
+      <p>If this tool helps you eliminate just one unnecessary piece of equipment, it could pay for itself many times over.</p>
+      <p>But perhaps more importantly, you’ll be able to move forward with a much clearer picture of what you want your home to do, what equipment you’re considering, and what it’s going to cost.</p>
+      <p>And you can start figuring all of that out today.</p>
+      <button type="button" class="sale-btn sale-cta" id="buyGoFinal">Build My Smart Home — $29</button>
+      <p class="sale-micro">One-time payment. No subscription. No sales appointment required.</p>
     </section>
   </div>
 <footer class="tym-footer">
@@ -4722,11 +4744,9 @@ async function paintBuyAccount(){
   const who=document.getElementById('buyWho');
   if(who) who.textContent=email?('Signed in as '+email+'.'):'';
   const go=document.getElementById('buyGo');
-  if(go) go.textContent='Build My Smart Home Plan — '+layoutPriceLabel();
+  if(go) go.textContent='Build My Smart Home — '+layoutPriceLabel();
   document.querySelectorAll('.sale-cta').forEach(btn=>{
-    btn.textContent=btn.id==='buyGoFinal'
-      ? ('Get Instant Access — '+layoutPriceLabel())
-      : ('Build My Smart Home Plan — '+layoutPriceLabel());
+    btn.textContent='Build My Smart Home — '+layoutPriceLabel();
   });
   const price=document.getElementById('buyPrice');
   if(price) price.textContent=layoutPriceLabel();
