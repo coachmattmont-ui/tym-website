@@ -3,6 +3,7 @@ import test from 'node:test';
 import { EVENT_NAMES, cleanEvent, handleEvent } from './events.js';
 import { aggregateFunnels, cleanRange, denverMidnightMs, pathOnly, rangeStartIso } from './funnel-stats.js';
 import { handleFunnelStats } from '../api/funnel-stats.js';
+import { DASHBOARD_COOKIE, signDashboardCookie } from './dashboard-auth.js';
 import { handleWebhook } from '../api/stripe-webhook.js';
 import { signStripePayload } from './billing.js';
 
@@ -110,8 +111,9 @@ test('today uses the America/Denver day boundary', () => {
   assert.equal(rangeStartIso('all', noonUtc), null);
 });
 
-test('funnel stats load without a PIN and return no-store noindex headers', async () => {
+test('funnel stats stay locked without a valid dashboard cookie', async () => {
   const env = {
+    FUNNEL_DASHBOARD_PIN: '2468',
     SUPABASE_URL: 'https://example.supabase.co',
     SUPABASE_SERVICE_ROLE_KEY: 'service'
   };
@@ -119,27 +121,48 @@ test('funnel stats load without a PIN and return no-store noindex headers', asyn
     { name: 'page_view', path: '/quote-tool/', created_at: '2026-12-26T18:00:00Z' }
   ]), { status: 200 });
 
+  const locked = await handleFunnelStats(
+    new Request('https://tymhomes.com/api/funnel-stats?range=7d'),
+    env,
+    { fetch: fetchImpl }
+  );
+  assert.equal(locked.status, 401);
+  assert.equal(locked.headers.get('cache-control'), 'no-store');
+  assert.equal(locked.headers.get('x-robots-tag'), 'noindex, nofollow');
+  const lockedBody = await locked.json();
+  assert.equal(lockedBody.unlocked, false);
+  assert.equal(lockedBody.funnels, undefined);
+
+  const unset = await handleFunnelStats(
+    new Request('https://tymhomes.com/api/funnel-stats?range=7d'),
+    { SUPABASE_URL: env.SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY: env.SUPABASE_SERVICE_ROLE_KEY },
+    { fetch: fetchImpl }
+  );
+  assert.equal(unset.status, 503);
+
+  const token = await signDashboardCookie('2468');
   for (const range of ['today', '7d', '30d', 'all']) {
     const res = await handleFunnelStats(
-      new Request('https://tymhomes.com/api/funnel-stats?range=' + range),
+      new Request('https://tymhomes.com/api/funnel-stats?range=' + range, {
+        headers: { cookie: DASHBOARD_COOKIE + '=' + token }
+      }),
       env,
       { fetch: fetchImpl }
     );
     assert.equal(res.status, 200, range);
     assert.equal(res.headers.get('cache-control'), 'no-store');
     assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow');
-    assert.equal(res.headers.get('set-cookie'), null);
     const body = await res.json();
     assert.equal(body.ok, true);
+    assert.equal(body.unlocked, true);
     assert.equal(body.range, range);
-    assert.equal(body.unlocked, undefined);
     assert.equal(body.funnels.find((f) => f.id === 'quote').steps[0].count, 1);
   }
 
   const post = await handleFunnelStats(new Request('https://tymhomes.com/api/funnel-stats', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ pin: 'dash-pin', stats: true })
+    body: JSON.stringify({ pin: '2468', stats: true })
   }), env);
   assert.equal(post.status, 405);
   assert.equal(post.headers.get('cache-control'), 'no-store');
