@@ -93,29 +93,127 @@
     gap: var(--s16);
     margin-bottom: var(--s24);
   }
-  .glance {
+  .glance, .kpi-strip, .score-grid, .history-list, .trend-list {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--s8);
   }
-  .glance-card {
+  .glance-card, .kpi-card {
     background: var(--card);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     padding: var(--s16);
+    min-width: 0;
   }
-  .glance-card .k {
+  .glance-card .k, .kpi-card .k, .metric .k {
     display: block;
     color: var(--muted);
     font-size: 12px;
     font-weight: 600;
     margin-bottom: var(--s8);
   }
-  .glance-card .v {
+  .glance-card .v, .kpi-card .v {
     display: block;
     font-size: 16px;
     font-weight: 600;
     letter-spacing: -0.02em;
+  }
+  .kpi-card .v { font-size: 24px; letter-spacing: -0.03em; }
+  .kpi-card .s {
+    display: block;
+    margin-top: var(--s8);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .scoreboard { margin-bottom: var(--s24); }
+  .score-subhead { margin-top: var(--s24); }
+  .history-list { margin-top: var(--s16); }
+  .scoreboard h2, .card h2 {
+    margin: 0;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+  .score-card, .history-card, .trend-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: var(--s16);
+    min-width: 0;
+  }
+  .score-card .audience, .history-card .meta, .footnote {
+    margin: var(--s8) 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .metric-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s12);
+    margin-top: var(--s16);
+  }
+  .metric {
+    padding: var(--s12);
+    border-radius: 12px;
+    background: var(--bg);
+    min-width: 0;
+  }
+  .metric-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--s8);
+  }
+  .metric .now {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .metric .vs {
+    margin-top: var(--s8);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .delta {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: var(--s8) var(--s12);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    background: #ececef;
+    color: var(--muted);
+  }
+  .delta-up { background: var(--green-soft); color: var(--green); }
+  .history-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s8);
+    margin-top: var(--s12);
+  }
+  .history-metrics div {
+    padding: var(--s12);
+    border-radius: 12px;
+    background: var(--bg);
+    min-width: 0;
+  }
+  .history-metrics .k { margin-bottom: var(--s8); }
+  .history-metrics .v { font-weight: 600; }
+  .trend-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--s8);
+    height: 48px;
+    margin-top: var(--s12);
+  }
+  .trend-bars span {
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--blue);
+    border-radius: 8px 8px 0 0;
+    opacity: 0.85;
   }
   .board {
     display: grid;
@@ -136,11 +234,6 @@
     align-items: flex-start;
     gap: var(--s12);
     margin-bottom: var(--s16);
-  }
-  .card h2 {
-    margin: 0;
-    font-size: 17px;
-    letter-spacing: -0.02em;
   }
   .reset {
     border: 0;
@@ -260,14 +353,19 @@
   @media (min-width: 768px) {
     .tools-inner, .wrap { width: min(1280px, calc(100% - 48px)); }
     h1 { font-size: 32px; }
-    .glance { grid-template-columns: 1fr 1fr; gap: var(--s16); }
+    .glance, .kpi-strip { grid-template-columns: 1fr 1fr; gap: var(--s16); }
+    .score-grid, .history-list, .trend-list { grid-template-columns: 1fr 1fr; gap: var(--s16); }
     .board { grid-template-columns: 1fr 1fr; gap: var(--s24); }
     .span-2 { grid-column: 1 / -1; }
     .channel-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s16); }
-    .card { padding: var(--s24); }
+    .card, .score-card, .history-card, .trend-card, .kpi-card { padding: var(--s24); }
   }
   @media (min-width: 1200px) {
     .glance { grid-template-columns: 1fr 1fr 1fr; }
+    .kpi-strip { grid-template-columns: repeat(5, 1fr); }
+    .score-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .history-list { grid-template-columns: 1fr 1fr; }
+    .trend-list { grid-template-columns: 1fr 1fr 1fr; }
     .board { grid-template-columns: 1fr 1fr; }
     .span-2 { grid-column: auto; }
     .channels-card { grid-column: 1 / -1; }
@@ -312,6 +410,27 @@
 
     <div class="status" id="status">Loading schedule…</div>
     <div class="error" id="error" hidden></div>
+    <div class="error" id="metrics-error" hidden></div>
+
+    <section class="scoreboard" id="scoreboard" hidden aria-labelledby="score-h">
+      <div class="card-head">
+        <div>
+          <h2 id="score-h">Weekly Scoreboard</h2>
+          <p class="sub" id="score-meta">Week-over-week results</p>
+        </div>
+      </div>
+      <div class="kpi-strip" id="kpi-strip"></div>
+      <p class="footnote" id="score-note"></p>
+      <div class="card-head score-subhead">
+        <h2>Channel week-over-week</h2>
+      </div>
+      <div class="score-grid" id="score-grid"></div>
+      <div class="card-head score-subhead">
+        <h2>Week-over-week history</h2>
+      </div>
+      <div class="trend-list" id="trend-list"></div>
+      <div class="history-list" id="history-list"></div>
+    </section>
 
     <div class="board" id="board" hidden>
       <section class="card span-2" aria-labelledby="prep-h">
@@ -347,6 +466,7 @@
   var GROUPS = ['Daily/Weekday', 'Weekly', 'Monthly'];
   var statusEl = document.getElementById('status');
   var errorEl = document.getElementById('error');
+  var metricsErrorEl = document.getElementById('metrics-error');
   var boardEl = document.getElementById('board');
   var schedule = null;
 
@@ -370,6 +490,246 @@
     if (className) node.className = className;
     if (text) node.textContent = text;
     return node;
+  }
+
+  function isNum(value) {
+    return typeof value === 'number' && isFinite(value);
+  }
+
+  function fmt(value, kind) {
+    if (!isNum(value)) return '—';
+    if (kind === 'pct') return String(value) + '%';
+    if (kind === 'signed') return (value > 0 ? '+' : '') + value.toLocaleString('en-US');
+    return value.toLocaleString('en-US');
+  }
+
+  function deltaInfo(current, prior) {
+    if (!isNum(current)) return { text: '—', up: false };
+    if (!isNum(prior)) return { text: 'Baseline', up: false };
+    if (prior === 0) return { text: current === 0 ? '0%' : 'Baseline', up: false };
+    var pct = Math.round(((current - prior) / Math.abs(prior)) * 100);
+    return { text: (pct > 0 ? '+' : '') + pct + '%', up: pct > 0 };
+  }
+
+  function socialViews(week) {
+    var parts = [
+      week.instagram && week.instagram.views,
+      week.tiktok && week.tiktok.views,
+      week.youtube && week.youtube.views
+    ];
+    if (parts.some(function (value) { return !isNum(value); })) return null;
+    return parts[0] + parts[1] + parts[2];
+  }
+
+  function metricRow(label, current, prior, kind, priorLabel) {
+    var row = el('div', 'metric');
+    var top = el('div', 'metric-top');
+    var left = el('div');
+    left.appendChild(el('span', 'k', label));
+    left.appendChild(el('div', 'now', fmt(current, kind)));
+    var delta = deltaInfo(current, prior);
+    var pill = el('span', 'delta' + (delta.up ? ' delta-up' : ''), delta.text);
+    top.appendChild(left);
+    top.appendChild(pill);
+    row.appendChild(top);
+    row.appendChild(el('div', 'vs', 'Last week ' + (priorLabel || fmt(prior, kind))));
+    return row;
+  }
+
+  function renderKpis(current, prior) {
+    var root = document.getElementById('kpi-strip');
+    root.innerHTML = '';
+    var views = socialViews(current);
+    var priorViews = prior ? socialViews(prior) : null;
+    var cards = [
+      {
+        k: 'Total Social Views',
+        v: fmt(views),
+        s: 'IG + TikTok + YT · ' + deltaInfo(views, priorViews).text + ' WoW'
+      },
+      {
+        k: 'Layout Tool Views',
+        v: fmt(current.site && current.site.layoutViews),
+        s: deltaInfo(current.site && current.site.layoutViews, prior && prior.site && prior.site.layoutViews).text + ' WoW'
+      },
+      {
+        k: 'X Output',
+        v: fmt(current.x && current.x.posts) + ' posts',
+        s: 'vs ' + fmt(prior && prior.x && prior.x.posts) + ' prior'
+      },
+      {
+        k: 'Kit Open Rate',
+        v: fmt(current.kit && current.kit.openRate, 'pct'),
+        s: fmt(current.kit && current.kit.activeSubscribers) + ' active subs'
+      },
+      {
+        k: 'Checkout Starts',
+        v: fmt(current.site && current.site.checkoutStarts),
+        s: 'vs ' + fmt(prior && prior.site && prior.site.checkoutStarts) + ' prior'
+      }
+    ];
+    cards.forEach(function (card) {
+      var node = el('article', 'kpi-card');
+      node.appendChild(el('span', 'k', card.k));
+      node.appendChild(el('span', 'v', card.v));
+      node.appendChild(el('span', 's', card.s));
+      root.appendChild(node);
+    });
+  }
+
+  function channelCard(title, audience, rows, note) {
+    var card = el('article', 'score-card');
+    card.appendChild(el('h3', 'name', title));
+    card.appendChild(el('p', 'audience', audience));
+    var list = el('div', 'metric-list');
+    rows.forEach(function (row) { list.appendChild(row); });
+    card.appendChild(list);
+    if (note) card.appendChild(el('p', 'footnote', note));
+    return card;
+  }
+
+  function renderScoreGrid(current, prior) {
+    var root = document.getElementById('score-grid');
+    var p = prior || {};
+    root.innerHTML = '';
+    root.appendChild(channelCard(
+      'Instagram',
+      fmt(current.instagram.followers) + ' followers · ' + fmt(current.instagram.netFollowers, 'signed') + ' net ' + (current.instagram.netFollowersWindow || ''),
+      [
+        metricRow('Views', current.instagram.views, p.instagram && p.instagram.views),
+        metricRow('Reach', current.instagram.reach, p.instagram && p.instagram.reach),
+        metricRow('Accounts engaged', current.instagram.engaged, p.instagram && p.instagram.engaged)
+      ],
+      'Followers last reported Dec 25. Views, reach, and engaged cover returned days only; Dec 26 was still lagging.'
+    ));
+    root.appendChild(channelCard(
+      'TikTok',
+      fmt(current.tiktok.followers) + ' followers · ' + fmt(current.tiktok.netFollowers, 'signed') + ' net ' + (current.tiktok.netFollowersWindow || '') + ' vs ' + fmt(p.tiktok && p.tiktok.netFollowers, 'signed') + ' prior 7d',
+      [
+        metricRow('Views', current.tiktok.views, p.tiktok && p.tiktok.views),
+        metricRow('Profile views', current.tiktok.profileViews, p.tiktok && p.tiktok.profileViews)
+      ],
+      'This week’s views and profile views cover 5 returned days. Metricool lag applies.'
+    ));
+    root.appendChild(channelCard(
+      'YouTube',
+      fmt(current.youtube.subscribers) + ' subs · ' + fmt(current.youtube.netSubscribers, 'signed') + ' net ' + (current.youtube.netSubscribersWindow || ''),
+      [
+        metricRow('Views', current.youtube.views, p.youtube && p.youtube.views, null, fmt(p.youtube && p.youtube.views) + ' prior 7d')
+      ],
+      'Views this week cover Dec 20–23 only.'
+    ));
+    root.appendChild(channelCard(
+      'Pinterest',
+      fmt(current.pinterest.followers) + ' followers',
+      [
+        metricRow('Impressions', current.pinterest.impressions, p.pinterest && p.pinterest.impressions),
+        metricRow('Outbound clicks', current.pinterest.outboundClicks, p.pinterest && p.pinterest.outboundClicks)
+      ],
+      'This week’s impressions and outbound clicks cover 5 returned days vs a full prior 7d.'
+    ));
+    root.appendChild(channelCard(
+      'X (@Smart_Home_Bros)',
+      fmt(current.x.followers) + ' followers · Baseline',
+      [
+        metricRow('Posts', current.x.posts, p.x && p.x.posts),
+        metricRow('Impressions', current.x.impressions, p.x && p.x.impressions),
+        metricRow('Likes', current.x.likes, p.x && p.x.likes),
+        metricRow('Replies', current.x.replies, p.x && p.x.replies)
+      ],
+      'X does not provide historical follower counts, so the current total is the baseline.'
+    ));
+    root.appendChild(channelCard(
+      'Kit Email (Tym)',
+      fmt(current.kit.activeSubscribers) + ' active subs · ' + fmt(current.kit.newSubscribers, 'signed') + ' new vs ' + fmt(p.kit && p.kit.newSubscribers) + ' prior · ' + fmt(current.kit.netSubscribers, 'signed') + ' net',
+      [
+        metricRow('Open rate', current.kit.openRate, p.kit && p.kit.openRate, 'pct'),
+        metricRow('Click rate', current.kit.clickRate, p.kit && p.kit.clickRate, 'pct')
+      ],
+      current.kit.broadcast ? current.kit.broadcast + '. No prior-week broadcast was returned.' : 'No broadcast this week.'
+    ));
+    root.appendChild(channelCard(
+      'Site & Funnel (tymhomes.com)',
+      'Layout Tool and Google Search · ' + (current.site.searchProperty || 'www.tymhomes.com'),
+      [
+        metricRow('Layout Tool views', current.site.layoutViews, p.site && p.site.layoutViews),
+        metricRow('CTA clicks', current.site.ctaClicks, p.site && p.site.ctaClicks),
+        metricRow('Checkout starts', current.site.checkoutStarts, p.site && p.site.checkoutStarts),
+        metricRow('Purchases', current.site.purchases, p.site && p.site.purchases),
+        metricRow('Search clicks', current.site.searchClicks, p.site && p.site.searchClicks),
+        metricRow('Search impressions', current.site.searchImpressions, p.site && p.site.searchImpressions)
+      ],
+      'Search figures use www.tymhomes.com. Purchases are recorded event rows; the event may not be fully instrumented.'
+    ));
+  }
+
+  function historyValue(label, value, kind) {
+    var cell = el('div');
+    cell.appendChild(el('span', 'k', label));
+    cell.appendChild(el('div', 'v', fmt(value, kind)));
+    return cell;
+  }
+
+  function renderHistory(weeks) {
+    var trendRoot = document.getElementById('trend-list');
+    var historyRoot = document.getElementById('history-list');
+    trendRoot.innerHTML = '';
+    historyRoot.innerHTML = '';
+    var series = [
+      { key: 'social', label: 'Total Social Views', read: socialViews },
+      { key: 'layout', label: 'Layout Tool Views', read: function (week) { return week.site && week.site.layoutViews; } },
+      { key: 'x', label: 'X Posts', read: function (week) { return week.x && week.x.posts; } }
+    ];
+    series.forEach(function (item) {
+      var card = el('article', 'trend-card');
+      card.appendChild(el('h3', 'name', item.label));
+      var values = weeks.map(item.read);
+      var max = Math.max.apply(null, values.filter(isNum).concat([0]));
+      var bars = el('div', 'trend-bars');
+      values.forEach(function (value) {
+        var bar = document.createElement('span');
+        var height = isNum(value) && max ? Math.max(8, Math.round((value / max) * 48)) : 8;
+        bar.style.height = height + 'px';
+        bar.title = fmt(value);
+        bars.appendChild(bar);
+      });
+      card.appendChild(bars);
+      card.appendChild(el('p', 'footnote', weeks.map(function (week, index) {
+        return week.label + ' ' + fmt(values[index]);
+      }).join(' · ')));
+      trendRoot.appendChild(card);
+    });
+    weeks.forEach(function (week) {
+      var card = el('article', 'history-card');
+      card.appendChild(el('h3', 'name', week.label));
+      card.appendChild(el('p', 'meta', week.weekStart + ' to ' + week.weekEnd + (week.partial ? ' · partial / lag' : '')));
+      var grid = el('div', 'history-metrics');
+      grid.appendChild(historyValue('Social views', socialViews(week)));
+      grid.appendChild(historyValue('IG views', week.instagram && week.instagram.views));
+      grid.appendChild(historyValue('TikTok views', week.tiktok && week.tiktok.views));
+      grid.appendChild(historyValue('YouTube views', week.youtube && week.youtube.views));
+      grid.appendChild(historyValue('Layout views', week.site && week.site.layoutViews));
+      grid.appendChild(historyValue('X posts', week.x && week.x.posts));
+      grid.appendChild(historyValue('Kit subs', week.kit && week.kit.activeSubscribers));
+      grid.appendChild(historyValue('Checkout starts', week.site && week.site.checkoutStarts));
+      card.appendChild(grid);
+      historyRoot.appendChild(card);
+    });
+  }
+
+  function renderMetrics(data) {
+    var weeks = data.weeks || [];
+    if (!weeks.length) throw new Error('No weeks');
+    var current = weeks[weeks.length - 1];
+    var prior = weeks.length > 1 ? weeks[weeks.length - 2] : null;
+    document.getElementById('score-meta').textContent =
+      current.label + ' vs ' + (prior ? prior.label : 'Baseline') + ' · Updated ' + data.updatedAt + ' · ' + data.timezone;
+    document.getElementById('score-note').textContent = data.sourceNote || '';
+    renderKpis(current, prior);
+    renderScoreGrid(current, prior);
+    renderHistory(weeks);
+    document.getElementById('scoreboard').hidden = false;
+    metricsErrorEl.hidden = true;
   }
 
   function readChecks(data) {
@@ -506,6 +866,17 @@
     .then(render)
     .catch(function () {
       showError('Could not load content/schedule.json. Check that the file is published with this page.');
+    });
+
+  fetch('/content/metrics.json', { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('Metrics file missing');
+      return res.json();
+    })
+    .then(renderMetrics)
+    .catch(function () {
+      metricsErrorEl.hidden = false;
+      metricsErrorEl.textContent = 'Could not load content/metrics.json. Check that the file is published with this page.';
     });
 })();
 </script>
