@@ -32,6 +32,8 @@ br.d-only{display:inline}
 .get svg,.sys-grid svg{width:48px;height:48px;color:#1D1D1F;margin:0 auto 22px;display:block}
 .get h3{font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-0.018em;color:#1D1D1F}
 .get p{margin-top:10px;font-size:17px;line-height:1.47;color:#6E6E73;max-width:22em;margin-left:auto;margin-right:auto}
+.get p a,.split-body a,.way-body a,.way-body strong a{color:#0066CC;text-decoration:none}
+.get p a:hover,.split-body a:hover,.way-body a:hover,.way-body strong a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* Downsell band */
 .downsell{background:#F5F5F7;padding:112px 0 120px}
