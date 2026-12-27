@@ -45,6 +45,11 @@
 .guide-desc{
   margin-top:10px;margin-bottom:24px;font-size:15px;line-height:1.47;color:#6E6E73;
 }
+.guide-desc a,.guide-related a{color:#0066CC;text-decoration:none}
+.guide-desc a:hover,.guide-related a:hover{text-decoration:underline;text-underline-offset:3px}
+.guide-related{
+  margin:0 0 20px;font-size:14px;line-height:1.45;color:#6E6E73;
+}
 .guide-cta{
   margin-top:auto;align-self:flex-start;
   display:inline-flex;align-items:center;justify-content:center;

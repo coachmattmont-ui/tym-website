@@ -36,6 +36,8 @@
   font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-0.018em;color:#1D1D1F;
 }
 .believe-card p,.start-card p{margin-top:12px;font-size:17px;line-height:1.47;color:#6E6E73}
+.believe-card a{color:#0066CC;text-decoration:none}
+.believe-card a:hover{text-decoration:underline;text-underline-offset:3px}
 
 .team{background:#fff;padding:112px 0 120px}
 .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
