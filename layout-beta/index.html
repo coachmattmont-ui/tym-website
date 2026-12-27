@@ -269,42 +269,90 @@ body.viewonly select,body.viewonly #projName,body.viewonly #floorName,body.viewo
 body.locked{background:#fff}
 body.locked .beta-banner,body.locked .hdr,body.locked .app,body.locked #accessBanner{display:none !important}
 #buyScreen{display:none}
-body.locked #buyScreen{flex:1;display:block;overflow:auto;padding:0;background:#fff;color:#121212}
+body.locked{overflow-x:hidden}
+body.locked #buyScreen{
+  flex:1;display:block;overflow:auto;overflow-x:hidden;padding:0;
+  background:#fff;color:#1d1d1f;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",sans-serif;
+  font-size:17px;line-height:1.47;letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;
+  scroll-behavior:smooth;
+}
 body.locked #buyScreen[hidden]{display:none !important}
-.sale-nav{display:flex;align-items:center;height:64px;padding:0 20px;border-bottom:1px solid rgba(18,18,18,.12)}
-.sale-nav img{height:34px;width:auto}
-.sale-wrap{max-width:1080px;margin:0 auto;padding:28px 24px 64px}
-.sale-top{display:flex;flex-direction:column;gap:28px}
-.sale-kicker{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7D6232}
-.sale-copy h1{margin:0 0 12px;font-size:clamp(36px,6vw,58px);line-height:1.05;color:#121212}
-.sale-copy .sub{margin:0 0 18px;font-size:17px;color:rgba(18,18,18,.75);max-width:36em}
-.sale-benefits{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.sale-benefits li{padding-left:14px;border-left:2px solid #103747;color:#121212}
-.sale-benefits b{display:block;font-family:Oswald,sans-serif;font-weight:400;font-size:20px}
-.sale-benefits span{color:rgba(18,18,18,.75);font-size:14px}
-.sale-side{display:flex;flex-direction:column;gap:16px}
-.buy-card{width:100%;background:#fff;border:1px solid rgba(18,18,18,.22);border-radius:0;padding:22px}
-.sale-block{margin-top:48px}
-.sale-block h2{margin:0 0 14px;font-size:clamp(28px,4vw,40px)}
-.sale-gets{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.sale-gets li{background:#F3F3F3;padding:12px 14px;color:#121212}
-.sale-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.sale-steps li{display:grid;grid-template-columns:36px 1fr;gap:10px}
-.sale-steps b{font-family:Oswald,sans-serif;font-weight:400;font-size:22px;color:#7D6232}
-.sale-faq details{border-bottom:1px solid rgba(18,18,18,.12);padding:12px 0}
-.sale-faq summary{cursor:pointer;font-family:Oswald,sans-serif;font-weight:400;font-size:20px}
-.sale-faq p{margin:8px 0 0;color:rgba(18,18,18,.75)}
-.sale-trust{display:grid;gap:18px;background:#103747;color:#fff;padding:28px 24px;margin-top:48px}
-.sale-trust h2{color:#fff;margin:0 0 8px}
-.sale-trust p{margin:0;color:rgba(255,255,255,.86)}
-.sale-stats{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.sale-stats strong{display:block;font-family:Oswald,sans-serif;font-weight:400;font-size:28px;color:#fff}
-.sale-stats span{color:#C2A476;font-size:13px}
-.sale-trust img{width:100%;max-height:220px;object-fit:cover}
-@media (min-width:900px){
-  .sale-side{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start}
-  .sale-trust{grid-template-columns:220px 1fr;align-items:center}
-  .sale-stats{grid-template-columns:repeat(4,1fr)}
+body.locked #buyScreen h1,body.locked #buyScreen h2,body.locked #buyScreen h3{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",sans-serif;
+  font-weight:600;letter-spacing:-0.03em;color:#1d1d1f;
+}
+.sale-wrap{width:min(1080px,calc(100% - 32px));max-width:1080px;margin:0 auto;padding:48px 0 64px;box-sizing:border-box}
+.sale-hero{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:840px}
+.sale-kicker{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6e6e73}
+.sale-hero h1{margin:0;font-size:clamp(32px,4.6vw,52px);line-height:1.12;letter-spacing:-0.03em;color:#1d1d1f;max-width:18em}
+.sale-hero .sub{margin:0;font-size:clamp(17px,2vw,21px);line-height:1.45;letter-spacing:-0.012em;color:#6e6e73;max-width:36em}
+.sale-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:8px;width:100%}
+.sale-btn{
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:12px 24px;border:0;border-radius:980px;
+  background:#0071e3;color:#fff;font:inherit;font-size:17px;font-weight:500;
+  letter-spacing:-0.01em;line-height:1.2;text-decoration:none;cursor:pointer;
+  box-sizing:border-box;max-width:100%;text-align:center;
+}
+.sale-btn:hover{background:#0077ed}
+.sale-btn:disabled{opacity:.45;cursor:default}
+.sale-btn[hidden]{display:none !important}
+.sale-preview-link{color:#0071e3;font-size:17px;font-weight:500;text-decoration:none;letter-spacing:-0.01em}
+.sale-preview-link:hover{text-decoration:underline}
+.sale-trust-strip{margin:8px 0 0;color:#6e6e73;font-size:14px;line-height:1.4}
+.sale-lead,.sale-prose{margin:48px 0 0;max-width:640px;display:flex;flex-direction:column;gap:16px}
+.sale-lead p,.sale-prose p{margin:0;font-size:17px;line-height:1.5;color:#1d1d1f}
+.sale-prose ol{margin:0;padding:0 0 0 24px;display:flex;flex-direction:column;gap:8px}
+.sale-prose li{font-size:17px;line-height:1.5;color:#1d1d1f}
+.sale-block{margin-top:64px}
+.sale-block h2{margin:0 0 24px;font-size:clamp(28px,4vw,40px);line-height:1.15;max-width:18em}
+.sale-block .sale-prose{margin-top:0}
+.sale-block .sale-lead-in{margin:0 0 24px;color:#6e6e73;font-size:17px;max-width:40em}
+.sale-preview{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.75fr);gap:24px;align-items:start;
+  margin-top:32px;
+}
+.sale-frame{
+  background:#f5f5f7;border-radius:24px;padding:16px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06);
+  outline:1px solid rgba(0,0,0,.05);outline-offset:-1px;min-width:0;
+}
+#buyScreen .demo{border:0;border-radius:16px;overflow:hidden;background:#fff}
+.buy-card{
+  width:100%;background:#fff;border-radius:24px;padding:24px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.06);
+  outline:1px solid rgba(0,0,0,.06);outline-offset:-1px;box-sizing:border-box;
+}
+.sale-benefits{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sale-benefits li{background:#f5f5f7;border-radius:16px;padding:24px;min-width:0}
+.sale-benefits b{display:block;font-size:21px;font-weight:600;letter-spacing:-0.018em;line-height:1.25;margin:0 0 8px;color:#1d1d1f}
+.sale-benefits li > span{display:block;color:#6e6e73;font-size:15px;line-height:1.45}
+.sale-benefits li.sale-benefit-wide{grid-column:1 / -1}
+.sale-fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.sale-fit article{background:#f5f5f7;border-radius:16px;padding:24px;min-width:0}
+.sale-fit h3{margin:0 0 8px;font-size:21px;line-height:1.25}
+.sale-fit p{margin:0;color:#6e6e73;font-size:15px;line-height:1.4}
+.sale-fit a{color:#0071e3;text-decoration:none}
+.sale-fit a:hover{text-decoration:underline}
+.sale-offer{
+  margin-top:64px;background:#f5f5f7;border-radius:24px;padding:32px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:16px;
+}
+.sale-offer h2{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.15;max-width:18em}
+.sale-offer p{margin:0;color:#1d1d1f;font-size:17px;line-height:1.5;max-width:640px}
+.sale-offer .sale-micro{color:#6e6e73;font-size:14px;line-height:1.4}
+.sale-faq details{border-bottom:1px solid rgba(0,0,0,.08);padding:16px 0}
+.sale-faq summary{cursor:pointer;font-size:17px;font-weight:600;letter-spacing:-0.01em;color:#1d1d1f}
+.sale-faq p{margin:8px 0 0;color:#6e6e73;font-size:15px;line-height:1.4}
+@media (max-width:899px){
+  .sale-wrap{width:min(1080px,calc(100% - 32px));padding:32px 0 48px}
+  .sale-preview,.sale-benefits,.sale-fit{grid-template-columns:1fr}
+  .sale-benefits li.sale-benefit-wide{grid-column:auto}
+  .sale-cta-row{flex-direction:column;align-items:stretch}
+  .sale-btn{width:100%}
+  .sale-offer{padding:24px}
 }
 #roomGuide{position:fixed;left:324px;bottom:16px;width:300px;margin:0;background:#fff;border:1px solid #121212;box-shadow:0 12px 32px rgba(18,18,18,.12);display:flex;flex-direction:column;max-height:min(380px,48vh);z-index:35}
 #roomGuide[hidden]{display:none !important}
@@ -365,19 +413,19 @@ body.locked #guideRestart{display:none !important}
   #roomGuide.is-collapsed .dh-body{display:none}
   #roomGuide.is-collapsed .dh-head{border-bottom:0}
 }
-.buy-card h1{font-size:28px;letter-spacing:.01em;margin:0 0 8px}
-.buy-card .buy-price{font-size:32px;font-weight:400;font-family:Oswald,sans-serif;margin:0 0 12px}
-.buy-card ul{margin:0 0 16px;padding-left:18px;color:rgba(18,18,18,.75);line-height:1.5}
-.buy-card p{margin:0 0 10px;color:rgba(18,18,18,.75);line-height:1.45}
-.buy-card input{width:100%;margin:8px 0 12px;padding:11px 12px;border-radius:0;border:1px solid rgba(18,18,18,.22);background:#F3F3F3;color:#121212}
-.buy-card button{width:100%;padding:12px 14px;border:1px solid #103747;border-radius:0;background:#103747;color:#fff;font-weight:700;cursor:pointer}
+.buy-card h1{font-size:28px;letter-spacing:-0.02em;margin:0 0 8px}
+.buy-card .buy-price{font-size:32px;font-weight:600;letter-spacing:-0.03em;margin:0 0 12px;color:#1d1d1f}
+.buy-card ul{margin:0 0 16px;padding-left:18px;color:#6e6e73;line-height:1.5}
+.buy-card p{margin:0 0 12px;color:#6e6e73;line-height:1.45;font-size:15px}
+.buy-card input{width:100%;margin:8px 0 12px;padding:12px;border-radius:12px;border:0;background:#f5f5f7;color:#1d1d1f;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);box-sizing:border-box}
+.buy-card button{width:100%;padding:12px 16px;border:0;border-radius:980px;background:#0071e3;color:#fff;font-weight:500;font-size:17px;cursor:pointer}
 .buy-card button:disabled{opacity:.45;cursor:default}
-.buy-card button.buy-link{width:auto;display:inline;background:transparent;border:0;color:#103747;font-weight:600;font-size:13px;padding:0}
+.buy-card button.buy-link{width:auto;display:inline;background:transparent;border:0;color:#0071e3;font-weight:500;font-size:14px;padding:0;border-radius:0}
 .buy-code{margin:16px 0 0;text-align:center}
 .buy-signin{margin:0 0 12px;text-align:center}
 #buyPaid{margin:0 0 12px}
 #buyPaid[hidden],#buySignedOut[hidden],#buySignedIn[hidden]{display:none !important}
-#buyResend{margin-top:4px}
+#buyResend{margin-top:8px}
 #quoteView{position:fixed;inset:0;z-index:60;background:#e8e8ed;display:none;overflow:auto}
 #quoteView.on{display:block}
 .quote-wrap{max-width:880px;margin:0 auto;padding:22px 16px 48px}
@@ -482,19 +530,57 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   </div>
 </nav>
   <div class="sale-wrap">
-    <div class="sale-top">
-      <div class="sale-copy">
-        <p class="sale-kicker">Layout Tool</p>
-        <h1 id="buyTitle">Plan it on your floor plan.</h1>
-        <p class="sub">Place the devices on your drawing and watch the list total add up. One project, every floor, <span data-edit-days>30</span> days of editing.</p>
-        <ul class="sale-benefits">
-          <li><b>Your rooms</b><span>The plan is your house, not a sample package.</span></li>
-          <li><b>List price on every device</b><span>Each piece shows its catalog list price as you place it.</span></li>
-          <li><b>Keep the project</b><span>Edit for <span data-edit-days>30</span> days. After that it stays saved to view.</span></li>
-        </ul>
+    <header class="sale-hero">
+      <h1 id="buyTitle">Before You Spend Thousands on a Smart Home, Spend $29 Figuring Out What You Actually Need.</h1>
+      <p class="sub">Upload your floor plan, design your smart home, and compare real pricing instantly. Get the technology you want without wasting money on the technology you don't.</p>
+      <div class="sale-cta-row">
+        <button type="button" class="sale-btn" id="buyGo">Build My Smart Home — $29</button>
       </div>
-      <div class="sale-side">
-        <div class="demo" id="saleDemo" aria-label="Demo of devices placed on a floor plan"></div>
+      <p class="sale-trust-strip">One-time payment. No subscription.</p>
+    </header>
+
+    <div class="sale-lead">
+      <p>The most expensive mistake you can make when building a smart home has nothing to do with the price of the equipment.</p>
+      <p>It’s buying equipment you didn’t actually need in the first place.</p>
+      <p>We’ve seen it happen time and time again.</p>
+      <p>Someone starts building their dream home. They want great sound throughout the house, a killer home theater, smart lighting, and the ability to control everything without juggling six different remotes.</p>
+      <p>Then the quote comes in.</p>
+      <p>Suddenly, they’re trying to figure out what to keep, what to cut, and whether there’s a less expensive way to accomplish the same thing.</p>
+      <p>The problem?</p>
+      <p>Unless you work in the smart home industry, it’s incredibly difficult to know what you’re actually paying for.</p>
+      <p>And even harder to know what you can eliminate without sacrificing the experience you want.</p>
+      <p>Let me give you a quick example.</p>
+      <p>Years ago, a client came to us wanting both video distribution and centralized lighting.</p>
+      <p>Unfortunately, his budget wouldn’t accommodate both.</p>
+      <p>He was ready to give up the lighting.</p>
+      <p>But after asking him a few simple questions, we discovered that all he really wanted from his video system was simple control over his TVs.</p>
+      <p>He didn’t need video distribution at all.</p>
+      <p>We eliminated it, saved him thousands of dollars, and he got to keep the lighting system he was actually excited about.</p>
+      <p>That’s the difference between buying technology and designing an experience.</p>
+      <p>And it’s exactly why we built this tool.</p>
+    </div>
+
+    <section class="sale-block" id="preview">
+      <h2>What if you could design your entire smart home and know what it costs before talking to a salesperson?</h2>
+      <div class="sale-prose">
+        <p>Imagine uploading your floor plan and being able to build your smart home one room at a time.</p>
+        <p>Want speakers in the kitchen?</p>
+        <p>Drag them onto your floor plan.</p>
+        <p>Want a TV on the back patio?</p>
+        <p>Drop one in.</p>
+        <p>Curious how much you’d save by using Alexa instead of Control4?</p>
+        <p>Change the system and watch your pricing update.</p>
+        <p>Want to see the difference between good, better, and best equipment?</p>
+        <p>Compare your options instantly.</p>
+        <p>Add things. Remove things. Upgrade things.</p>
+        <p>Watch your quote update as you go.</p>
+        <p>No waiting for someone to put together a proposal. No wondering how much that extra pair of speakers will cost. No awkward conversations about your budget.</p>
+        <p>Just you, your floor plan, and real pricing.</p>
+      </div>
+      <div class="sale-preview">
+        <div class="sale-frame">
+          <div class="demo" id="saleDemo" aria-label="Demo of devices placed on a floor plan"></div>
+        </div>
         <div class="buy-card">
           <p class="sale-kicker">One payment</p>
           <p class="buy-price" id="buyPrice">$29</p>
@@ -512,7 +598,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
             <button type="button" id="buyResend">Resend sign-in link</button>
             <p id="buyResendMsg"></p>
           </div>
-          <button type="button" id="buyGo">Start My Layout · $29</button>
+          <button type="button" class="sale-btn sale-cta" id="buyGoCard">Build My Smart Home — $29</button>
           <button type="button" id="buySend" hidden>Email me a link</button>
           <p class="buy-code"><button type="button" class="buy-link" id="buyCodeLink">Have an access code?</button></p>
           <div id="buyCodeBox" hidden>
@@ -522,54 +608,47 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
           </div>
         </div>
       </div>
-    </div>
+    </section>
+
     <section class="sale-block">
-      <h2>What you get for <span id="buyPriceInline">$29</span></h2>
-      <ul class="sale-gets">
-        <li>One project, every floor and page in that project.</li>
-        <li><span data-edit-days>30</span> days of editing.</li>
-        <li>The project stays saved, and you can still view it after that.</li>
-        <li>Pay again when you want another <span data-edit-days>30</span> days of editing.</li>
+      <h2>Spend your money on the experience. Not the equipment.</h2>
+      <div class="sale-prose">
+        <p>We’re not here to convince you to buy the cheapest smart home system possible.</p>
+        <p>We’re here to help you accomplish two things:</p>
+        <ol>
+          <li>Avoid spending money on technology you won’t use.</li>
+          <li>Make sure the technology you do buy delivers the experience you’re expecting.</li>
+        </ol>
+        <p>Because saving money on a system that doesn’t do what you want isn’t really saving money.</p>
+        <p>And spending thousands on features you’ll never use doesn’t make your home any smarter.</p>
+        <p>The goal is to find that sweet spot between what you want, what you need, and what you’re comfortable spending.</p>
+        <p>Now you have a tool to help you do exactly that.</p>
+      </div>
+    </section>
+
+    <section class="sale-block">
+      <h2>Here’s what you get for $29.</h2>
+      <ul class="sale-benefits">
+        <li><b>Real pricing before you commit</b><span>Know what your smart home is expected to cost before you start purchasing equipment or committing to a system.</span></li>
+        <li><b>Your home. Your floor plan.</b><span>Upload your actual floor plan and visually design your system room by room. See exactly where your technology goes.</span></li>
+        <li><b>Instant pricing comparisons</b><span>Compare different control systems, equipment options, and price points without waiting for another quote.</span></li>
+        <li><b>Good, better, and best options</b><span>Discover where it makes sense to invest in better equipment and where a more affordable option may accomplish everything you need.</span></li>
+        <li><b>More room in your budget for the things you actually want</b><span>Identify opportunities to eliminate unnecessary technology and put that money toward the features you’re most excited about.</span></li>
+        <li><b>Confidence in your decisions</b><span>Understand what you’re buying, why you’re buying it, and what you should expect from your investment.</span></li>
+        <li class="sale-benefit-wide"><b>One payment. No subscription.</b><span>Get started for just $29.</span></li>
       </ul>
     </section>
-    <section class="sale-block">
-      <h2>How it works</h2>
-      <ol class="sale-steps">
-        <li><b>1</b><div><strong>Upload your plan</strong><p>A PDF of the floor plan you already have.</p></div></li>
-        <li><b>2</b><div><strong>Place your devices</strong><p>Speakers, screens, controls, cameras, and Wi-Fi.</p></div></li>
-        <li><b>3</b><div><strong>See your total</strong><p>List price for each device, added up as you go.</p></div></li>
-      </ol>
-    </section>
-    <section class="sale-block sale-faq">
-      <h2>Questions</h2>
-      <details>
-        <summary>Is there a refund?</summary>
-        <p>Yes. If it's not for you, ask within 72 hours of purchase for a full refund. Email <a href="mailto:design@tymhomes.com">design@tymhomes.com</a>.</p>
-      </details>
-      <details>
-        <summary>What file types?</summary>
-        <p>A PDF floor plan. One file can include every floor.</p>
-      </details>
-      <details>
-        <summary>Do I have to talk to a salesperson?</summary>
-        <p>No. You upload the plan and place the devices yourself. A call is optional. If you want one, it is with a designer, not a pitch.</p>
-      </details>
+
+    <section class="sale-offer">
+      <h2>Before you spend thousands on your smart home, spend $29 figuring out what you actually need.</h2>
+      <p>Think about it.</p>
+      <p>If this tool helps you eliminate just one unnecessary piece of equipment, it could pay for itself many times over.</p>
+      <p>But perhaps more importantly, you’ll be able to move forward with a much clearer picture of what you want your home to do, what equipment you’re considering, and what it’s going to cost.</p>
+      <p>And you can start figuring all of that out today.</p>
+      <button type="button" class="sale-btn sale-cta" id="buyGoFinal">Build My Smart Home — $29</button>
+      <p class="sale-micro">One-time payment. No subscription. No sales appointment required.</p>
     </section>
   </div>
-  <section class="sale-trust">
-    <img src="/images/Brothers.webp" alt="Matt, Greg, and Brad Montgomery at CEDIA Expo" width="640" height="420" loading="lazy">
-    <div>
-      <p class="sale-kicker" style="color:#C2A476">Who you'll work with</p>
-      <h2>Matt, Greg, and Brad.</h2>
-      <p>The Montgomery brothers started Tym in 2009. Today Matt and Greg lead the company.</p>
-      <ul class="sale-stats">
-        <li><strong>2009</strong><span>Installing since</span></li>
-        <li><strong>All 50</strong><span>states designed in</span></li>
-        <li><strong>28M+</strong><span>YouTube views</span></li>
-        <li><strong>500+</strong><span>Smart Home Club members</span></li>
-      </ul>
-    </div>
-  </section>
 <footer class="tym-footer">
   <div class="tym-footer-wrap">
     <div class="tym-footer-grid">
@@ -4564,6 +4643,7 @@ function showPostCheckout(info){
   if(signedOut) signedOut.hidden=true;
   if(signedIn) signedIn.hidden=true;
   if(go) go.hidden=true;
+  document.querySelectorAll('.sale-cta').forEach(btn=>{ btn.hidden=true; });
   const status=document.getElementById('buyStatus');
   if(status) status.textContent='';
 }
@@ -4630,6 +4710,7 @@ function showBuyLanding(){
   document.querySelectorAll('[data-edit-days]').forEach(el=>{ el.textContent=String(days); });
   const inline=document.getElementById('buyPriceInline');
   if(inline) inline.textContent=layoutPriceLabel();
+  document.querySelectorAll('[data-sale-price]').forEach(el=>{ el.textContent=layoutPriceLabel(); });
   const send=document.getElementById('buySend');
   const go=document.getElementById('buyGo');
   if(send) send.disabled=!payConfig.authConfigured || !sb;
@@ -4637,6 +4718,10 @@ function showBuyLanding(){
     go.disabled=!payConfig.paymentsConfigured;
     go.hidden=false;
   }
+  document.querySelectorAll('.sale-cta').forEach(btn=>{
+    btn.disabled=!payConfig.paymentsConfigured;
+    btn.hidden=false;
+  });
   const paid=document.getElementById('buyPaid');
   if(paid) paid.hidden=true;
   applyAccessMode();
@@ -4659,9 +4744,13 @@ async function paintBuyAccount(){
   const who=document.getElementById('buyWho');
   if(who) who.textContent=email?('Signed in as '+email+'.'):'';
   const go=document.getElementById('buyGo');
-  if(go) go.textContent='Start My Layout · '+layoutPriceLabel();
+  if(go) go.textContent='Build My Smart Home — '+layoutPriceLabel();
+  document.querySelectorAll('.sale-cta').forEach(btn=>{
+    btn.textContent='Build My Smart Home — '+layoutPriceLabel();
+  });
   const price=document.getElementById('buyPrice');
   if(price) price.textContent=layoutPriceLabel();
+  document.querySelectorAll('[data-sale-price]').forEach(el=>{ el.textContent=layoutPriceLabel(); });
 }
 function layoutPriceLabel(){
   const cents=payConfig.priceCents||2900;
@@ -5202,12 +5291,14 @@ async function bootAccount(){
   if(buySend) buySend.onclick=()=>openSignIn('Enter the email on your Layout Tool account.');
   const buySignInLink=document.getElementById('buySignInLink');
   if(buySignInLink) buySignInLink.onclick=()=>openSignIn('Enter the email on your Layout Tool account.');
-  const buyGo=document.getElementById('buyGo');
-  if(buyGo) buyGo.onclick=async()=>{
+  const startBuy=async()=>{
     if(!payConfig.paymentsConfigured){ showBuyLanding(); return; }
     try{ sessionStorage.removeItem('yt-buy-started'); }catch(e){}
     sendCheckout();
   };
+  const buyGo=document.getElementById('buyGo');
+  if(buyGo) buyGo.onclick=startBuy;
+  document.querySelectorAll('.sale-cta').forEach(btn=>{ btn.onclick=startBuy; });
   const buyResend=document.getElementById('buyResend');
   if(buyResend) buyResend.onclick=async()=>{
     const msg=document.getElementById('buyResendMsg');
