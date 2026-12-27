@@ -1,0 +1,175 @@
+{
+  "updatedAt": "Dec 26, 2026",
+  "weekLabel": "Week of Dec 28, 2026 – Jan 3, 2027",
+  "timezone": "MT",
+  "prepItems": [
+    {
+      "id": "film-basement-media-room",
+      "title": "Film basement media room TV/outlet/recessed-box project for YouTube",
+      "tag": "YouTube · Long-Form"
+    },
+    {
+      "id": "approve-x-reddit-drafts",
+      "title": "Approve Mon–Fri X + Reddit draft batches as they arrive",
+      "tag": "X & Reddit · Daily"
+    },
+    {
+      "id": "upload-living-room-short",
+      "title": "Upload \"Living Room Home Theater Sound\" Pinterest clip as a YouTube Short",
+      "tag": "YouTube Shorts"
+    },
+    {
+      "id": "club-shop-product-photos",
+      "title": "Take fresh upright photos of TruAudio boxes & Draper 204\" screen for /club-shop/ and FB Marketplace",
+      "tag": "Club Shop · Photos"
+    }
+  ],
+  "cadence": [
+    {
+      "id": "reddit-daily",
+      "group": "Daily/Weekday",
+      "name": "Reddit",
+      "when": "Daily ~9:00 AM MT",
+      "status": "Active",
+      "detail": "@Tym Sales pulls fresh prewire/theater threads and drafts replies with original post + photos for your OK."
+    },
+    {
+      "id": "x-replies",
+      "group": "Daily/Weekday",
+      "name": "X Replies (@Smart_Home_Bros)",
+      "when": "Mon–Fri ~9:00 AM MT",
+      "status": "Active",
+      "detail": "Daily reply batch shown with original posts for quick OK."
+    },
+    {
+      "id": "x-posts",
+      "group": "Daily/Weekday",
+      "name": "X Posts (@Smart_Home_Bros)",
+      "when": "Mon–Fri 9:00 AM, 12:00 PM, 4:00 PM MT",
+      "status": "Active",
+      "detail": "Hook and headline tests (main post link-free; URL in first reply)."
+    },
+    {
+      "id": "x-daily-results",
+      "group": "Daily/Weekday",
+      "name": "X Daily Results",
+      "when": "Mon–Fri ~6:00 PM MT",
+      "status": "Active",
+      "detail": "Quick read on what hit and what to repeat."
+    },
+    {
+      "id": "prewire-push-2027",
+      "group": "Daily/Weekday",
+      "name": "2027 Prewire Push",
+      "when": "Mon, Tue, Thu ~10:00 AM MT",
+      "status": "Active",
+      "detail": "Distribution nudges for /learn/what-to-prewire-smart-home/ + 12-page Cat6A PDF."
+    },
+    {
+      "id": "weekly-social-rundown",
+      "group": "Weekly",
+      "name": "Weekly Social Rundown",
+      "when": "Mondays ~8:00 AM MT",
+      "status": "Active",
+      "detail": "Prior-week performance recap across Instagram, TikTok, YouTube, and X."
+    },
+    {
+      "id": "seo-blog-post",
+      "group": "Weekly",
+      "name": "SEO Blog Post",
+      "when": "Saturdays",
+      "status": "Active",
+      "detail": "Weekly buyer-intent SEO article on tymhomes.com/learn/."
+    },
+    {
+      "id": "search-console-sweep",
+      "group": "Monthly",
+      "name": "Search Console SEO Sweep",
+      "when": "1st of month ~10:00 AM MT",
+      "status": "Active",
+      "detail": "Monthly striking-distance keyword audit across tymhomes.com and trainingzoneutah.com."
+    }
+  ],
+  "channels": [
+    {
+      "id": "blogs",
+      "name": "Blogs",
+      "handle": "tymhomes.com/learn/",
+      "status": "Active",
+      "items": [
+        {
+          "label": "Live Dec 26",
+          "text": "What to Prewire for a Smart Home (2027 Guide) + Cat6A Quick-Guide PDF"
+        },
+        {
+          "label": "Up Next Sat Jan 2",
+          "text": "MicroLED vs. Projector: Which One Wins?"
+        },
+        {
+          "label": "Queued Next",
+          "text": "Theater & Surround Guide (triggers remaining old theater/surround 301 redirects)"
+        }
+      ]
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "handle": "@SmartHomeBrothers",
+      "status": "Up Next",
+      "items": [
+        {
+          "label": "Long-form planned",
+          "text": "Basement media room update (hang TV, move outlet, recessed in-wall box, HDMI drop, AWOL + Aetherion) → cut into short clips"
+        },
+        {
+          "label": "Shorts backlog",
+          "text": "Unused Pinterest project videos (starting with Living Room Home Theater Sound)"
+        }
+      ]
+    },
+    {
+      "id": "short-form-social",
+      "name": "Instagram, TikTok & Pinterest",
+      "handle": "@smarthomebrothers",
+      "status": "Active",
+      "items": [
+        {
+          "label": "Publishing",
+          "text": "Post directly to Instagram (not via Metricool); mirror top clips to TikTok, Reels, YouTube Shorts, and selective X video tests"
+        },
+        {
+          "label": "Pinterest",
+          "text": "Pinterest video audit queued to mine unused clips + pin high-intent prewire & Layout Tool links"
+        }
+      ]
+    },
+    {
+      "id": "kit-skool",
+      "name": "Kit Email & Skool",
+      "handle": "Smart Home Club",
+      "status": "Manual / On-Demand",
+      "items": [
+        {
+          "label": "Kit",
+          "text": "Lead-magnet signup sequences + weekly organic sends (drafted on demand; no auto-schedule yet)"
+        },
+        {
+          "label": "Skool",
+          "text": "Share /club-shop/ open-box drops + $29 Layout Tool & $150 Design Call offers"
+        }
+      ]
+    },
+    {
+      "id": "training-zone",
+      "name": "Training Zone",
+      "handle": "@TZone Sales",
+      "status": "Queued",
+      "items": [
+        {
+          "label": "This week",
+          "text": "No recurring weekly social schedule yet (Mon Dec 28 SEO/ChatGPT listing follow-up & Tue Dec 29 site/Podium check scheduled)"
+        }
+      ]
+    }
+  ]
+}

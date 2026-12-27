@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Content Schedule &amp; Prep Board</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: rgba(0,0,0,.08);
+    --blue: #0071e3;
+    --blue-soft: #e8f1fc;
+    --green: #0f7b3a;
+    --green-soft: #e8f6ee;
+    --amber: #8a5a00;
+    --amber-soft: #fff4de;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.04);
+    --radius: 18px;
+    --s8: 8px;
+    --s12: 12px;
+    --s16: 16px;
+    --s24: 24px;
+    --s32: 32px;
+    --s48: 48px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+  }
+  button, input { font: inherit; }
+  a { color: inherit; }
+  .tools {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+  .tools-inner, .wrap {
+    width: min(1280px, calc(100% - 32px));
+    margin: 0 auto;
+  }
+  .tools-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s8) var(--s16);
+    padding: var(--s12) 0;
+  }
+  .tools-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tools nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s8);
+  }
+  .tools a {
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 13px;
+    padding: var(--s8) var(--s12);
+    border-radius: 999px;
+    background: var(--bg);
+  }
+  .wrap { padding: var(--s24) 0 var(--s48); }
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+  .sub { margin: var(--s8) 0 0; color: var(--muted); font-size: 14px; }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s16);
+    margin-bottom: var(--s24);
+  }
+  .glance {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s8);
+  }
+  .glance-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: var(--s16);
+  }
+  .glance-card .k {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: var(--s8);
+  }
+  .glance-card .v {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s16);
+    align-items: start;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: var(--s16);
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--s12);
+    margin-bottom: var(--s16);
+  }
+  .card h2 {
+    margin: 0;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+  .reset {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: var(--s8) 0;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .reset:hover { color: var(--ink); }
+  .prep-list, .cadence-group, .channel-list, .channel-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s12);
+  }
+  .prep-item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: var(--s12);
+    align-items: start;
+    padding: var(--s12);
+    border-radius: 12px;
+    background: var(--bg);
+    cursor: pointer;
+  }
+  .prep-item input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--blue);
+  }
+  .prep-item.done .prep-title {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .prep-title {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .tag, .when {
+    display: inline-block;
+    margin-top: var(--s8);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .group-label {
+    margin: var(--s16) 0 var(--s8);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .cadence-group:first-child .group-label { margin-top: 0; }
+  .cadence-item, .channel {
+    padding: var(--s12);
+    border-radius: 12px;
+    background: var(--bg);
+    min-width: 0;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--s8);
+  }
+  .name {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .handle {
+    margin: var(--s8) 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .detail, .channel-items p {
+    margin: var(--s8) 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .channel-items { margin-top: var(--s12); }
+  .channel-item strong {
+    display: block;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .pill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: var(--s8) var(--s12);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .pill-active { background: var(--green-soft); color: var(--green); }
+  .pill-up-next { background: var(--blue-soft); color: var(--blue); }
+  .pill-manual { background: var(--amber-soft); color: var(--amber); }
+  .pill-queued { background: #ececef; color: var(--muted); }
+  .status, .error {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: var(--s16);
+    color: var(--muted);
+    margin-bottom: var(--s16);
+  }
+  .error { color: #9b1c1c; }
+  [hidden] { display: none !important; }
+  @media (min-width: 768px) {
+    .tools-inner, .wrap { width: min(1280px, calc(100% - 48px)); }
+    h1 { font-size: 32px; }
+    .glance { grid-template-columns: 1fr 1fr; gap: var(--s16); }
+    .board { grid-template-columns: 1fr 1fr; gap: var(--s24); }
+    .span-2 { grid-column: 1 / -1; }
+    .channel-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s16); }
+    .card { padding: var(--s24); }
+  }
+  @media (min-width: 1200px) {
+    .glance { grid-template-columns: 1fr 1fr 1fr; }
+    .board { grid-template-columns: 1fr 1fr; }
+    .span-2 { grid-column: auto; }
+    .channels-card { grid-column: 1 / -1; }
+    .channel-list { grid-template-columns: 1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="tools">
+    <div class="tools-inner">
+      <span class="tools-label">Internal</span>
+      <nav aria-label="Private tools">
+        <a href="/funnels-m9k4x7/">Funnels</a>
+        <a href="/club-shop/">Club Shop</a>
+        <a href="/learn/">Learn Hub</a>
+        <a href="/layout/">Layout Tool</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <h1>Content Schedule &amp; Prep Board</h1>
+        <p class="sub" id="week-meta">Loading this week’s schedule…</p>
+      </div>
+      <div class="glance" id="glance" hidden>
+        <div class="glance-card">
+          <span class="k">Prep remaining</span>
+          <span class="v" id="glance-prep">—</span>
+        </div>
+        <div class="glance-card">
+          <span class="k">Running now</span>
+          <span class="v" id="glance-active">—</span>
+        </div>
+        <div class="glance-card">
+          <span class="k">Coming up next</span>
+          <span class="v" id="glance-next">—</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="status" id="status">Loading schedule…</div>
+    <div class="error" id="error" hidden></div>
+
+    <div class="board" id="board" hidden>
+      <section class="card span-2" aria-labelledby="prep-h">
+        <div class="card-head">
+          <div>
+            <h2 id="prep-h">Prep checklist</h2>
+            <p class="sub" id="prep-count">Saved on this device</p>
+          </div>
+          <button class="reset" type="button" id="reset">Reset</button>
+        </div>
+        <div class="prep-list" id="prep-list"></div>
+      </section>
+
+      <section class="card" aria-labelledby="cadence-h">
+        <div class="card-head">
+          <h2 id="cadence-h">Weekly cadence</h2>
+        </div>
+        <div id="cadence"></div>
+      </section>
+
+      <section class="card channels-card" aria-labelledby="channels-h">
+        <div class="card-head">
+          <h2 id="channels-h">Content pipeline</h2>
+        </div>
+        <div class="channel-list" id="channels"></div>
+      </section>
+    </div>
+  </main>
+
+<script>
+(function () {
+  var STORAGE_PREFIX = 'tym-content-prep:';
+  var GROUPS = ['Daily/Weekday', 'Weekly', 'Monthly'];
+  var statusEl = document.getElementById('status');
+  var errorEl = document.getElementById('error');
+  var boardEl = document.getElementById('board');
+  var schedule = null;
+
+  function weekKey(data) {
+    return String(data.weekLabel || data.updatedAt || 'current');
+  }
+
+  function storageKey(data, id) {
+    return STORAGE_PREFIX + weekKey(data) + ':' + id;
+  }
+
+  function pillClass(status) {
+    if (status === 'Active') return 'pill pill-active';
+    if (status === 'Up Next') return 'pill pill-up-next';
+    if (status === 'Manual / On-Demand') return 'pill pill-manual';
+    return 'pill pill-queued';
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function readChecks(data) {
+    var checks = {};
+    (data.prepItems || []).forEach(function (item) {
+      checks[item.id] = localStorage.getItem(storageKey(data, item.id)) === '1';
+    });
+    return checks;
+  }
+
+  function updatePrepCount(data) {
+    var checks = readChecks(data);
+    var total = (data.prepItems || []).length;
+    var done = (data.prepItems || []).filter(function (item) { return checks[item.id]; }).length;
+    document.getElementById('prep-count').textContent = done + ' of ' + total + ' done · saved on this device';
+    document.getElementById('glance-prep').textContent = (total - done) + ' left this week';
+  }
+
+  function renderPrep(data) {
+    var root = document.getElementById('prep-list');
+    var checks = readChecks(data);
+    root.innerHTML = '';
+    (data.prepItems || []).forEach(function (item) {
+      var label = el('label', 'prep-item' + (checks[item.id] ? ' done' : ''));
+      var input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = !!checks[item.id];
+      input.setAttribute('data-id', item.id);
+      var copy = el('span');
+      copy.appendChild(el('span', 'prep-title', item.title));
+      copy.appendChild(el('span', 'tag', item.tag));
+      label.appendChild(input);
+      label.appendChild(copy);
+      root.appendChild(label);
+    });
+    updatePrepCount(data);
+  }
+
+  function renderCadence(data) {
+    var root = document.getElementById('cadence');
+    root.innerHTML = '';
+    GROUPS.forEach(function (group) {
+      var items = (data.cadence || []).filter(function (item) { return item.group === group; });
+      if (!items.length) return;
+      var wrap = el('div', 'cadence-group');
+      wrap.appendChild(el('div', 'group-label', group));
+      items.forEach(function (item) {
+        var card = el('article', 'cadence-item');
+        var row = el('div', 'row');
+        row.appendChild(el('h3', 'name', item.name));
+        row.appendChild(el('span', pillClass(item.status), item.status));
+        card.appendChild(row);
+        card.appendChild(el('div', 'when', item.when));
+        card.appendChild(el('p', 'detail', item.detail));
+        wrap.appendChild(card);
+      });
+      root.appendChild(wrap);
+    });
+  }
+
+  function renderChannels(data) {
+    var root = document.getElementById('channels');
+    root.innerHTML = '';
+    (data.channels || []).forEach(function (channel) {
+      var card = el('article', 'channel');
+      var row = el('div', 'row');
+      row.appendChild(el('h3', 'name', channel.name));
+      row.appendChild(el('span', pillClass(channel.status), channel.status));
+      card.appendChild(row);
+      if (channel.handle) card.appendChild(el('p', 'handle', channel.handle));
+      var list = el('div', 'channel-items');
+      (channel.items || []).forEach(function (item) {
+        var block = el('div', 'channel-item');
+        block.appendChild(el('strong', '', item.label));
+        block.appendChild(el('p', '', item.text));
+        list.appendChild(block);
+      });
+      card.appendChild(list);
+      root.appendChild(card);
+    });
+  }
+
+  function renderGlance(data) {
+    var active = []
+      .concat((data.cadence || []).filter(function (item) { return item.status === 'Active'; }).map(function (item) { return item.name; }))
+      .concat((data.channels || []).filter(function (item) { return item.status === 'Active'; }).map(function (item) { return item.name; }));
+    var next = (data.channels || []).filter(function (item) { return item.status === 'Up Next'; });
+    document.getElementById('glance-active').textContent = active.length ? active.length + ' active tracks' : 'None marked active';
+    document.getElementById('glance-next').textContent = next.length ? next.map(function (item) { return item.name; }).join(', ') : 'Nothing queued as up next';
+    document.getElementById('glance').hidden = false;
+  }
+
+  function render(data) {
+    schedule = data;
+    document.getElementById('week-meta').textContent =
+      data.weekLabel + ' · Updated ' + data.updatedAt + ' · ' + data.timezone;
+    renderPrep(data);
+    renderCadence(data);
+    renderChannels(data);
+    renderGlance(data);
+    statusEl.hidden = true;
+    errorEl.hidden = true;
+    boardEl.hidden = false;
+  }
+
+  function showError(message) {
+    statusEl.hidden = true;
+    errorEl.hidden = false;
+    errorEl.textContent = message;
+  }
+
+  document.getElementById('prep-list').addEventListener('change', function (event) {
+    var input = event.target;
+    if (!schedule || !input || input.type !== 'checkbox') return;
+    var id = input.getAttribute('data-id');
+    localStorage.setItem(storageKey(schedule, id), input.checked ? '1' : '0');
+    input.closest('.prep-item').classList.toggle('done', input.checked);
+    updatePrepCount(schedule);
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!schedule) return;
+    (schedule.prepItems || []).forEach(function (item) {
+      localStorage.removeItem(storageKey(schedule, item.id));
+    });
+    renderPrep(schedule);
+  });
+
+  fetch('/content/schedule.json', { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('Schedule file missing');
+      return res.json();
+    })
+    .then(render)
+    .catch(function () {
+      showError('Could not load content/schedule.json. Check that the file is published with this page.');
+    });
+})();
+</script>
+</body>
+</html>
