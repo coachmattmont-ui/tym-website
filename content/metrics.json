@@ -1,0 +1,161 @@
+{
+  "updatedAt": "Dec 26, 2026",
+  "timezone": "MT",
+  "sourceNote": "Verified pull Saturday Dec 26, 2026 evening MT. Dec 26 is a partial day. Metricool can lag 1–3 days. Null means the source did not return a usable value.",
+  "weeks": [
+    {
+      "weekStart": "2026-12-13",
+      "weekEnd": "2026-12-19",
+      "label": "Dec 13–19",
+      "partial": false,
+      "notes": [
+        "Instagram, TikTok, and Pinterest prior-week follower counts were not usable.",
+        "Instagram views cover 4 returned days only.",
+        "X follower history is unavailable.",
+        "No Kit broadcast was returned for this week."
+      ],
+      "instagram": {
+        "followers": null,
+        "followersAsOf": null,
+        "netFollowers": null,
+        "netFollowersWindow": null,
+        "views": 1157,
+        "viewsDays": 4,
+        "reach": 1787,
+        "reachDays": 7,
+        "engaged": 75,
+        "engagedDays": 7
+      },
+      "tiktok": {
+        "followers": null,
+        "followersAsOf": null,
+        "netFollowers": -43,
+        "netFollowersWindow": "7d",
+        "views": 38463,
+        "viewsDays": 7,
+        "profileViews": 186,
+        "profileViewsDays": 7
+      },
+      "youtube": {
+        "subscribers": 57700,
+        "subscribersAsOf": "2026-12-19",
+        "netSubscribers": 12,
+        "netSubscribersWindow": "7d",
+        "views": 89847,
+        "viewsDays": 7,
+        "viewsWindow": "Dec 13–19"
+      },
+      "pinterest": {
+        "followers": null,
+        "followersAsOf": null,
+        "impressions": 49240,
+        "impressionsDays": 7,
+        "outboundClicks": 23,
+        "outboundClicksDays": 7
+      },
+      "x": {
+        "followers": null,
+        "followersNote": "X does not provide historical follower counts.",
+        "posts": 0,
+        "impressions": 0,
+        "likes": 0,
+        "replies": 0
+      },
+      "kit": {
+        "activeSubscribers": 141,
+        "newSubscribers": 0,
+        "netSubscribers": 0,
+        "openRate": null,
+        "clickRate": null,
+        "broadcast": null
+      },
+      "site": {
+        "layoutViews": 21,
+        "ctaClicks": 9,
+        "checkoutStarts": 0,
+        "purchases": 0,
+        "searchProperty": "www.tymhomes.com",
+        "searchClicks": 3,
+        "searchImpressions": 257
+      }
+    },
+    {
+      "weekStart": "2026-12-20",
+      "weekEnd": "2026-12-26",
+      "label": "Dec 20–26",
+      "partial": true,
+      "notes": [
+        "Dec 26 is a partial day.",
+        "Metricool 1–3d lag: Instagram views/reach/engaged cover Dec 20–25; TikTok views and profile views cover 5 returned days; YouTube views and net subs cover Dec 20–23; Pinterest impressions and outbound clicks cover 5 returned days.",
+        "Instagram net followers +78 covers Dec 20–25.",
+        "TikTok net followers +8 covers 5 returned days.",
+        "Kit growth windows use America/New_York day boundaries.",
+        "Search Console figures are the www.tymhomes.com URL-prefix property; Dec 26 is incomplete."
+      ],
+      "instagram": {
+        "followers": 53182,
+        "followersAsOf": "2026-12-25",
+        "netFollowers": 78,
+        "netFollowersWindow": "Dec 20–25",
+        "views": 106324,
+        "viewsDays": 6,
+        "reach": 70629,
+        "reachDays": 6,
+        "engaged": 695,
+        "engagedDays": 6
+      },
+      "tiktok": {
+        "followers": 118056,
+        "followersAsOf": "2026-12-25",
+        "netFollowers": 8,
+        "netFollowersWindow": "5d",
+        "views": 107053,
+        "viewsDays": 5,
+        "profileViews": 787,
+        "profileViewsDays": 5
+      },
+      "youtube": {
+        "subscribers": 57700,
+        "subscribersAsOf": "2026-12-26",
+        "netSubscribers": 9,
+        "netSubscribersWindow": "Dec 20–23",
+        "views": 47726,
+        "viewsDays": 4,
+        "viewsWindow": "Dec 20–23"
+      },
+      "pinterest": {
+        "followers": 5650,
+        "followersAsOf": "2026-12-25",
+        "impressions": 33387,
+        "impressionsDays": 5,
+        "outboundClicks": 18,
+        "outboundClicksDays": 5
+      },
+      "x": {
+        "followers": 1634,
+        "followersNote": "Current profile count; week-over-week follower growth cannot be computed from X.",
+        "posts": 72,
+        "impressions": 1854,
+        "likes": 16,
+        "replies": 22
+      },
+      "kit": {
+        "activeSubscribers": 137,
+        "newSubscribers": 5,
+        "netSubscribers": -4,
+        "openRate": 62.5,
+        "clickRate": 4.17,
+        "broadcast": "Dec 26 Prewire broadcast"
+      },
+      "site": {
+        "layoutViews": 40,
+        "ctaClicks": 16,
+        "checkoutStarts": 3,
+        "purchases": 0,
+        "searchProperty": "www.tymhomes.com",
+        "searchClicks": 5,
+        "searchImpressions": 400
+      }
+    }
+  ]
+}
