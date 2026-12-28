@@ -132,7 +132,7 @@ Highest-priority images to get real:
 
 ## Layout Tool account save and payments
 
-Cloud save, reopen, and the priced quote for `/layout-beta/` use Cloudflare Pages Functions in `/functions` plus Supabase and Stripe test mode. Instant Quote stays free. Full steps, the SQL migration, and every variable are in `layout-beta/README.md`.
+Cloud save, reopen, and the priced quote for `/layout/` use Cloudflare Pages Functions in `/functions` plus Supabase and Stripe test mode. Instant Quote stays free. Full steps, the SQL migration, and every variable are in `layout/README.md`. `/layout-beta/` 301s to `/layout/`.
 
 Set these on the Pages project for Production and Preview. Encrypt the service role key, the Stripe secret, and the webhook secret.
 

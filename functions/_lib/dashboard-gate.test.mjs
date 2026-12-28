@@ -76,7 +76,7 @@ test('protected paths cover both dashboards and their data, not public routes', 
   ]) {
     assert.equal(isProtectedDashboardPath(path), true, path);
   }
-  for (const path of ['/', '/api/event', '/api/dashboard-unlock', '/layout-beta/', '/club-shop/', '/guides/']) {
+  for (const path of ['/', '/api/event', '/api/dashboard-unlock', '/layout/', '/layout-beta/', '/club-shop/', '/guides/']) {
     assert.equal(isProtectedDashboardPath(path), false, path);
   }
 });

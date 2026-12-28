@@ -146,9 +146,9 @@ test('checkout origins allow apex, www, and local hosts only', () => {
   assert.equal(allowedCheckoutOrigin('https://www.tymhomes.com'), 'https://www.tymhomes.com');
   assert.equal(allowedCheckoutOrigin('https://evil.example'), '');
   assert.equal(allowedCheckoutOrigin('http://tymhomes.com'), '');
-  assert.match(checkoutSuccessUrl('https://www.tymhomes.com', PROJECT), /^https:\/\/www\.tymhomes\.com\/layout-beta\/\?checkout=success/);
-  assert.match(checkoutCancelUrl('https://tymhomes.com', PROJECT), /^https:\/\/tymhomes\.com\/layout-beta\/\?checkout=cancel/);
-  assert.equal(layoutReturnUrl('https://www.tymhomes.com', PROJECT), 'https://www.tymhomes.com/layout-beta/?project_id=' + PROJECT);
+  assert.match(checkoutSuccessUrl('https://www.tymhomes.com', PROJECT), /^https:\/\/www\.tymhomes\.com\/layout\/\?checkout=success/);
+  assert.match(checkoutCancelUrl('https://tymhomes.com', PROJECT), /^https:\/\/tymhomes\.com\/layout\/\?checkout=cancel/);
+  assert.equal(layoutReturnUrl('https://www.tymhomes.com', PROJECT), 'https://www.tymhomes.com/layout/?project_id=' + PROJECT);
   assert.equal(maskEmail('Buyer@Example.com'), 'b***@example.com');
 });
 
@@ -171,7 +171,7 @@ test('unsigned checkout starts Stripe without a session and keeps the request or
     const stripeBody = state.stripeCreates[0];
     assert.equal(stripeBody.includes('customer_email'), false);
     assert.equal(stripeBody.includes('metadata%5Buser_id%5D'), false);
-    assert.match(stripeBody, new RegExp('success_url=' + encodeURIComponent(origin + '/layout-beta/')));
+    assert.match(stripeBody, new RegExp('success_url=' + encodeURIComponent(origin + '/layout/')));
     assert.match(stripeBody, /metadata%5Breturn_origin%5D=/);
     assert.equal(stripeBody.includes('dealer'), false);
     assert.equal(JSON.stringify(body).includes('dealer'), false);
@@ -222,7 +222,7 @@ test('webhook creates a new user from the Stripe email, grants once, and sends o
   assert.equal(state.otp.length, 1);
   assert.equal(state.otp[0].body.email, 'buyer@example.com');
   assert.match(state.otp[0].url, /redirect_to=/);
-  assert.match(decodeURIComponent(state.otp[0].url), /https:\/\/www\.tymhomes\.com\/layout-beta\/\?project_id=/);
+  assert.match(decodeURIComponent(state.otp[0].url), /https:\/\/www\.tymhomes\.com\/layout\/\?project_id=/);
   assert.equal(JSON.stringify(state.entitlements[0]).includes('buyer@example.com'), false);
 
   const replay = await handleWebhook(new Request('https://tymhomes.com/api/stripe-webhook', {

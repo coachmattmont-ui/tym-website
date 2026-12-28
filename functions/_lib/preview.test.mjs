@@ -40,7 +40,7 @@ test('production never honors preview unlock', async () => {
 });
 
 test('the page only unlocks after the server agrees', () => {
-  const html = fs.readFileSync(new URL('../../layout-beta/index.html', import.meta.url), 'utf8');
+  const html = fs.readFileSync(new URL('../../layout/index.html', import.meta.url), 'utf8');
   assert.match(html, /\/api\/preview-unlock/);
   assert.match(html, /preview_unlock/);
   assert.match(html, /source!=='preview_unlock'/);

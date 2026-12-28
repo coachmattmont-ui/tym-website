@@ -1,8 +1,8 @@
 # Layout Tool: account save and single-use editing
 
-The Layout Tool at `/layout-beta/` does not open until a project is purchased. There is no free design mode. Instant Quote (`/quote-tool/`) stays free. At the end of that quote, a card links to the Layout Tool with the room names and a good or better starting point. It does not send prices or dealer cost.
+The Layout Tool at `/layout/` does not open until a project is purchased. There is no free design mode. Instant Quote (`/quote-tool/`) stays free. At the end of that quote, a card links to the Layout Tool with the room names and a good or better starting point. It does not send prices or dealer cost.
 
-The shareable buy URL is `/layout/buy`. It lands on `/layout-beta/?buy=1` and keeps any `rooms` and `tier` query. Promo pages can use either URL.
+The shareable buy URL is `/layout/buy`. It lands on `/layout/?buy=1` and keeps any `rooms` and `tier` query. Promo pages can use either URL. The old `/layout-beta/` path 301s to `/layout/` and keeps the query string.
 
 One payment unlocks **one project**, including every floor and page in it:
 
@@ -10,7 +10,7 @@ One payment unlocks **one project**, including every floor and page in it:
 - Edit it for 30 days.
 - Export the priced quote.
 
-After 30 days the project stays in the account and can be viewed, but edits are rejected in the page and in the database. Paying again opens another 30 days and reprices every line from the current list-price catalog. The catalog in `layout-beta/index.html` is list price only. Dealer cost is not stored and is not shown.
+After 30 days the project stays in the account and can be viewed, but edits are rejected in the page and in the database. Paying again opens another 30 days and reprices every line from the current list-price catalog. The catalog in `layout/index.html` is list price only. Dealer cost is not stored and is not shown.
 
 A later dealer subscription can grant access by inserting `entitlements.kind = 'subscription'` and setting `projects.edit_until`. That billing is not built here.
 
@@ -41,7 +41,7 @@ Set these on the Cloudflare Pages project (Production and Preview). Mark the thr
 ## Supabase
 
 1. Create a project. Authentication, Email, enable email sign-in. Magic link is enough. Leave phone off.
-2. Authentication, URL configuration. Add every origin the tool is opened from, with path `/layout-beta/`. Include production (`https://tymhomes.com/layout-beta/` and `https://www.tymhomes.com/layout-beta/`), the Pages preview URL, and `http://localhost:8788/layout-beta/` if you use Wrangler locally. Magic-link redirects after checkout use the same `/layout-beta/` path, with `project_id` on the query.
+2. Authentication, URL configuration. Add every origin the tool is opened from, with path `/layout/`. Include production (`https://tymhomes.com/layout/` and `https://www.tymhomes.com/layout/`), the Pages preview URL, and `http://localhost:8788/layout/` if you use Wrangler locally. Keep the old `/layout-beta/` URLs in that allow-list until in-flight magic-link emails expire; those requests 301 to `/layout/` and keep the query. Magic-link redirects after checkout use the `/layout/` path, with `project_id` on the query.
 3. Open the SQL editor and run, in order: `supabase/migrations/20261125120000_layout_projects.sql`, `20261125130000_layout_projects_function_search_path.sql`, `20261126160000_plan_pdf_storage_policies.sql`, and `20261126180000_plan_pdf_upsert_rls.sql`. The last one is what lets a second save replace the floor plan without a row-level security error.
 4. Copy the project URL, anon key, and service role key into the Pages variables above.
 
@@ -94,9 +94,9 @@ node --test functions/_lib/billing.test.mjs
 
 - With no purchase, the page is a purchase screen: one project, every floor, 30 days of editing, kept to view, pay again to edit, and the price from `YT_SINGLE_USE_PRICE_CENTS`.
 - **Have an access code?** checks `YT_TEST_ACCESS_CODE` on the server. A match opens a new 30-day project the same way a payment does, with entitlement `source` `test_code`. Tries are limited. If Supabase is not configured, the same code opens **Test mode** in this browser instead (localStorage and IndexedDB), still for 30 days. The code is not stored in the browser.
-- On a Cloudflare Pages preview only, `/layout-beta/?preview_unlock=1` asks the server to open that same Test mode. The server allows it only when `CF_PAGES` is set, `CF_PAGES_BRANCH` is not `main`, and the host is a `*.tym-website.pages.dev` preview. Production hosts ignore it and keep the purchase screen.
+- On a Cloudflare Pages preview only, `/layout/?preview_unlock=1` asks the server to open that same Test mode. The server allows it only when `CF_PAGES` is set, `CF_PAGES_BRANCH` is not `main`, and the host is a `*.tym-website.pages.dev` preview. Production hosts ignore it and keep the purchase screen.
 - **Start My Layout** opens Stripe Checkout. Sign-in is not required first. After payment, the buyer gets an email link and can resend it from the confirmation screen. Existing accounts can still sign in from that screen.
-- Checkout success, cancel, and sign-in redirects stay on the same host the buyer used, including `tymhomes.com` and `www.tymhomes.com`. `/layout/` and `/layout/buy` still land on `/layout-beta/`.
+- Checkout success, cancel, and sign-in redirects stay on the same host the buyer used, including `tymhomes.com` and `www.tymhomes.com`. `/layout/` is the canonical tool URL. `/layout/buy` lands on `/layout/?buy=1`. `/layout-beta` and `/layout-beta/` 301 to `/layout/` and keep the query string.
 - An open edit window goes straight into the tool. An expired project opens view only, with **Unlock editing**.
 - The priced quote download is available during the open window.
 - The old preview password no longer blocks the page. Payment is the gate.
