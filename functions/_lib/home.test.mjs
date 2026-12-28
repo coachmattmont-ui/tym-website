@@ -55,14 +55,21 @@ test('homepage serves the variant, sets a private 90-day cookie, and falls back 
   assert.match(fell.headers.get('set-cookie'), /tym_hp=b/);
 });
 
-test('layout redirects to the tool and leaves the buy path alone', () => {
-  const moved = layoutRedirect(new Request('https://tymhomes.com/layout/?buy=1&rooms=kitchen'));
-  assert.equal(moved.status, 302);
-  assert.equal(moved.headers.get('location'), 'https://tymhomes.com/layout-beta/?buy=1&rooms=kitchen');
+test('layout-beta 301s to the canonical tool and leaves /layout/ alone', () => {
+  assert.equal(layoutRedirect(new Request('https://tymhomes.com/layout/?buy=1&rooms=kitchen')), null);
+  assert.equal(layoutRedirect(new Request('https://tymhomes.com/layout/')), null);
   assert.equal(layoutRedirect(new Request('https://tymhomes.com/layout/buy/?rooms=2')), null);
-  assert.equal(layoutRedirect(new Request('https://tymhomes.com/layout-beta/')), null);
-  const www = layoutRedirect(new Request('https://www.tymhomes.com/layout/?checkout=success&session_id=cs_test_abc'));
-  assert.equal(www.headers.get('location'), 'https://www.tymhomes.com/layout-beta/?checkout=success&session_id=cs_test_abc');
+  const moved = layoutRedirect(new Request('https://tymhomes.com/layout-beta/?buy=1&rooms=kitchen'));
+  assert.equal(moved.status, 301);
+  assert.equal(moved.headers.get('location'), 'https://tymhomes.com/layout/?buy=1&rooms=kitchen');
+  const bare = layoutRedirect(new Request('https://tymhomes.com/layout-beta?token=magic-link'));
+  assert.equal(bare.status, 301);
+  assert.equal(bare.headers.get('location'), 'https://tymhomes.com/layout/?token=magic-link');
+  const www = layoutRedirect(new Request('https://www.tymhomes.com/layout-beta/?checkout=success&session_id=cs_test_abc'));
+  assert.equal(www.status, 301);
+  assert.equal(www.headers.get('location'), 'https://www.tymhomes.com/layout/?checkout=success&session_id=cs_test_abc');
+  const asset = layoutRedirect(new Request('https://tymhomes.com/layout-beta/quote-model.js'));
+  assert.equal(asset.headers.get('location'), 'https://tymhomes.com/layout/quote-model.js');
 });
 
 test('events accept the four names and store without echoing secrets', async () => {
@@ -100,22 +107,22 @@ test('events accept the four names and store without echoing secrets', async () 
   assert.equal(bad.status, 400);
   const viewed = await handleEvent(new Request('https://tymhomes.com/api/event', {
     method: 'POST',
-    body: JSON.stringify({ name: 'demo_viewed', variant: 'b', path: '/layout-beta/' })
+    body: JSON.stringify({ name: 'demo_viewed', variant: 'b', path: '/layout/' })
   }), {});
   assert.equal(viewed.status, 202);
   const started = await handleEvent(new Request('https://tymhomes.com/api/event', {
     method: 'POST',
-    body: JSON.stringify({ name: 'guide_started', variant: 'b', path: '/layout-beta/guide/intro' })
+    body: JSON.stringify({ name: 'guide_started', variant: 'b', path: '/layout/guide/intro' })
   }), {});
   assert.equal(started.status, 202);
   const restarted = await handleEvent(new Request('https://tymhomes.com/api/event', {
     method: 'POST',
-    body: JSON.stringify({ name: 'guide_restart', variant: 'b', path: '/layout-beta/guide/intro' })
+    body: JSON.stringify({ name: 'guide_restart', variant: 'b', path: '/layout/guide/intro' })
   }), {});
   assert.equal(restarted.status, 202);
   const pdf = await handleEvent(new Request('https://tymhomes.com/api/event', {
     method: 'POST',
-    body: JSON.stringify({ name: 'pdf_download', variant: 'b', path: '/layout-beta/' })
+    body: JSON.stringify({ name: 'pdf_download', variant: 'b', path: '/layout/' })
   }), {});
   assert.equal(pdf.status, 202);
 });
@@ -191,8 +198,10 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /522485526738484/);
     assert.match(html, /phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr/);
   }
-  const tool = fs.readFileSync(new URL('../../layout-beta/index.html', import.meta.url), 'utf8');
-  assert.match(tool, /<title>Layout Tool \| SmartHome Brothers<\/title>/);
+  const tool = fs.readFileSync(new URL('../../layout/index.html', import.meta.url), 'utf8');
+  assert.match(tool, /<title>Smart Home Layout &amp; Budget Tool \(\$29\) \| SmartHome Brothers by TYM<\/title>/);
+  assert.match(tool, /rel="canonical" href="https:\/\/tymhomes.com\/layout\/"/);
+  assert.equal(tool.includes('noindex'), false);
   assert.equal(tool.includes('Layout Tool — Beta'), false);
   assert.match(tool, /\/assets\/sale-demo\.css\?v=/);
   assert.match(tool, /\/assets\/sale-demo\.js\?v=/);
@@ -332,8 +341,8 @@ test('both homepage files keep the approved homepage', () => {
   const chromeCss = fs.readFileSync(new URL('../../assets/chrome-apple.css', import.meta.url), 'utf8');
   assert.match(navCss, /\.nav-menu\{[^}]*gap:32px[^}]*white-space:nowrap/);
   assert.match(chromeCss, /header\.nav \.nav-menu\{[^}]*gap:32px[^}]*white-space:nowrap/);
-  const layoutBeta = fs.readFileSync(new URL('../../layout-beta/index.html', import.meta.url), 'utf8');
-  assert.equal(layoutBeta.includes('href="/club/">Club'), false);
+  const layoutPage = fs.readFileSync(new URL('../../layout/index.html', import.meta.url), 'utf8');
+  assert.equal(layoutPage.includes('href="/club/">Club'), false);
   const about = fs.readFileSync(new URL('../../about/index.html', import.meta.url), 'utf8');
   assert.match(about, /<title>About Tym: Smart Home Design Since 2009 \| Tym<\/title>/);
   assert.match(about, /rel="canonical" href="https:\/\/tymhomes.com\/about\/"/);

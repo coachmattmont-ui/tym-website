@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27/%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Layout Tool | SmartHome Brothers</title>
+<title>Smart Home Layout &amp; Budget Tool ($29) | SmartHome Brothers by TYM</title>
+<meta name="description" content="Plan lighting, audio, Wi-Fi, and cameras on your floor plan and see list pricing. The Smart Home Layout &amp; Budget Tool is $29 for one project, with 30 days of editing.">
+<link rel="canonical" href="https://tymhomes.com/layout/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Smart Home Layout &amp; Budget Tool ($29) | SmartHome Brothers by TYM">
+<meta property="og:description" content="Plan lighting, audio, Wi-Fi, and cameras on your floor plan and see list pricing. The Smart Home Layout &amp; Budget Tool is $29 for one project, with 30 days of editing.">
+<meta property="og:url" content="https://tymhomes.com/layout/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tymhomes.com/images/DesigniPad.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@400&display=swap" rel="stylesheet">
@@ -390,7 +398,8 @@ body.locked #buyScreen .sale-band-dark h2,body.locked #buyScreen .sale-band-dark
   .sale-letter p,.sale-letter li,.sale-close p,.sale-lead-in,.sale-points p{font-size:18px}
   .sale-cta-row,.sale-band .sale-cta-center{flex-direction:column;align-items:stretch}
   .sale-btn{width:100%}
-  .sale-hero h1{max-width:none;font-size:26px}
+  .sale-hero h1{max-width:none;font-size:26px;text-wrap:balance}
+  .sale-hero .sub{text-wrap:balance}
 }
 #roomGuide{position:fixed;left:324px;bottom:16px;width:300px;margin:0;background:#fff;border:1px solid #121212;box-shadow:0 12px 32px rgba(18,18,18,.12);display:flex;flex-direction:column;max-height:min(380px,48vh);z-index:35}
 #roomGuide[hidden]{display:none !important}
@@ -2758,7 +2767,7 @@ async function downloadClientPdf(){
     a.download=(name.replace(/[^\w\-]+/g,'_')||'layout')+'.pdf';
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
-    if(window.tymTrack) window.tymTrack('pdf_download', {path:'/layout-beta/'});
+    if(window.tymTrack) window.tymTrack('pdf_download', {path:'/layout/'});
     ph('pdf_download', {});
   } finally {
     clientPdfBusy=false;
@@ -4933,7 +4942,7 @@ function guideSetObject(rec){
   try{ localStorage.setItem('yt-layout-guide', JSON.stringify(all)); }catch(e){}
 }
 function guideTrack(name, stepId){
-  if(window.tymTrack) window.tymTrack(name, {path:'/layout-beta/guide/'+(stepId||'intro')});
+  if(window.tymTrack) window.tymTrack(name, {path:'/layout/guide/'+(stepId||'intro')});
 }
 function guideDefaultRoom(){
   const hit=rooms.find(r=>/great\s*room|family|living/i.test(r.name||''));

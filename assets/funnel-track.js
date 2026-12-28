@@ -56,7 +56,8 @@
     if (!url) return false;
     if (url.origin !== location.origin) return false;
     var path = url.pathname || '';
-    return path === '/layout' || path === '/layout/' || path.indexOf('/layout/') === 0;
+    return path === '/layout' || path === '/layout/' || path.indexOf('/layout/') === 0
+      || path === '/layout-beta' || path === '/layout-beta/' || path.indexOf('/layout-beta/') === 0;
   }
 
   function isCallHref(href) {

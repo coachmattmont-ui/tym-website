@@ -325,7 +325,7 @@ test('project names are labels, not multi-line notes', () => {
 });
 
 test('layout page does not import the qualify engine and reprices from the current key', () => {
-  const html = fs.readFileSync(new URL('../../layout-beta/index.html', import.meta.url), 'utf8');
+  const html = fs.readFileSync(new URL('../../layout/index.html', import.meta.url), 'utf8');
   assert.equal(/<script[^>]+src=[^>]*YTEngine/i.test(html), false);
   assert.match(html, /id="buyScreen"/);
   assert.match(html, /Pay with Stripe/);
@@ -348,7 +348,7 @@ test('layout page does not import the qualify engine and reprices from the curre
   sandbox.globalThis = sandbox;
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  vm.runInContext(fs.readFileSync(new URL('../../layout-beta/yt-access.js', import.meta.url), 'utf8'), sandbox);
+  vm.runInContext(fs.readFileSync(new URL('../../layout/yt-access.js', import.meta.url), 'utf8'), sandbox);
   const now = Date.parse('2026-01-01T00:00:00Z');
   assert.equal(sandbox.YTAccess.editWindowOpen('2026-02-01T00:00:00Z', now), true);
   assert.equal(sandbox.YTAccess.editWindowOpen('2025-01-01T00:00:00Z', now), false);

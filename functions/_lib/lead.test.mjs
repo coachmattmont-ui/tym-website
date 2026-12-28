@@ -24,7 +24,7 @@ test('quote totals leave out price TBD and dealer fields', () => {
   sandbox.globalThis = sandbox;
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  vm.runInContext(fs.readFileSync(new URL('../../layout-beta/quote-model.js', import.meta.url), 'utf8'), sandbox);
+  vm.runInContext(fs.readFileSync(new URL('../../layout/quote-model.js', import.meta.url), 'utf8'), sandbox);
   const model = sandbox.YTQuote.buildQuote({
     projectName: 'Kitchen plan',
     control: 'Josh.ai',
