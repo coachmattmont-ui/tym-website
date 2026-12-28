@@ -6,11 +6,11 @@
 }
 .fb-hero .eyebrow{margin-bottom:16px}
 .fb-hero h1{
-  font-size:clamp(36px,4.6vw,60px);font-weight:600;line-height:1.08;letter-spacing:-0.03em;color:#1D1D1F;
-  max-width:13em;text-wrap:balance;
+  font-size:clamp(32px,4.2vw,52px);font-weight:600;line-height:1.08;letter-spacing:-0.03em;color:#1D1D1F;
+  max-width:16em;text-wrap:balance;
 }
 .fb-hero .sub{
-  margin-top:20px;max-width:34em;font-size:21px;line-height:1.4;letter-spacing:-0.012em;color:#6E6E73;
+  margin-top:20px;max-width:34em;font-size:21px;line-height:1.4;letter-spacing:-0.012em;color:#6E6E73;text-wrap:balance;
 }
 .fb-checks{margin:28px 0 0;display:flex;flex-direction:column;gap:12px}
 .fb-checks li{

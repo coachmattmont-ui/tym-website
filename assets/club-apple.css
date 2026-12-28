@@ -12,7 +12,7 @@
   max-width:12em;text-wrap:balance;
 }
 .club-hero .sub{
-  margin-top:20px;max-width:28em;font-size:21px;line-height:1.4;letter-spacing:-0.012em;color:#6E6E73;
+  margin-top:20px;max-width:28em;font-size:21px;line-height:1.4;letter-spacing:-0.012em;color:#6E6E73;text-wrap:balance;
 }
 .club-cta{
   margin-top:32px;display:inline-flex;align-items:center;justify-content:center;
