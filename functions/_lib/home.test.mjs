@@ -299,12 +299,13 @@ test('both homepage files keep the approved homepage', () => {
   assert.equal(guides.includes('/assets/redesign.css'), false);
   assert.match(guides, /Free smart home and theater guides\./);
   assert.match(guides, /Found us from an older post or video\? Every guide is right here — free to download, no email needed\./);
-  assert.match(guides, /How To Prewire Your Smart Home/);
+  assert.equal(guides.includes('How To Prewire Your Smart Home'), false);
+  assert.equal(guides.includes('wire-your-smart-home'), false);
   assert.match(guides, /Home Theater Pro Tips/);
   assert.match(guides, /Prewire Quick Guide/);
-  assert.match(guides, /href="\/downloads\/wire-your-smart-home\.pdf" download/);
   assert.match(guides, /href="\/downloads\/home-theater-guide\.pdf" download/);
   assert.match(guides, /href="\/downloads\/prewire-quick-guide\.pdf" download/);
+  assert.equal((guides.match(/class="guide-card"/g) || []).length, 2);
   assert.match(guides, /Join the Free Club ›/);
   assert.match(guides, /Try the Free Quote Tool ›/);
   assert.equal(guides.includes('Want them emailed to you?'), false);
@@ -325,6 +326,7 @@ test('both homepage files keep the approved homepage', () => {
   const guidesCss = fs.readFileSync(new URL('../../assets/guides-apple.css', import.meta.url), 'utf8');
   assert.match(guidesCss, /\.guide-cta\{[^}]*margin-top:auto/);
   assert.match(guidesCss, /\.guide-desc\{[^}]*margin-bottom:24px/);
+  assert.match(guidesCss, /\.guides-grid\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(guidesCss, /@media \(max-width:834px\)/);
   const navCss = fs.readFileSync(new URL('../../assets/home-apple.css', import.meta.url), 'utf8');
   const chromeCss = fs.readFileSync(new URL('../../assets/chrome-apple.css', import.meta.url), 'utf8');

@@ -212,9 +212,16 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   const guides = parseJsonLd(read('guides/index.html'), 'guides');
   assert.ok(findByType(guides, 'CollectionPage').length >= 1);
   const guidesRaw = JSON.stringify(guides);
-  assert.match(guidesRaw, /https:\/\/tymhomes\.com\/downloads\/wire-your-smart-home\.pdf/);
+  assert.equal(guidesRaw.includes('wire-your-smart-home'), false);
   assert.match(guidesRaw, /https:\/\/tymhomes\.com\/downloads\/home-theater-guide\.pdf/);
   assert.match(guidesRaw, /https:\/\/tymhomes\.com\/downloads\/prewire-quick-guide\.pdf/);
+  const collection = findByType(guides, 'CollectionPage')[0];
+  assert.equal(collection.mainEntity.numberOfItems, 2);
+
+  const bundle = parseJsonLd(read('free-bundle/index.html'), 'free-bundle');
+  const bundleRaw = JSON.stringify(bundle);
+  assert.equal(bundleRaw.includes('wire-your-smart-home'), false);
+  assert.match(bundleRaw, /https:\/\/tymhomes\.com\/downloads\/prewire-quick-guide\.pdf/);
 });
 
 test('robots.txt still disallows the layout beta path', () => {
