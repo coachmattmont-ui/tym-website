@@ -98,8 +98,10 @@ test('funnel aggregation math counts steps, conversion, and top pages', () => {
 
   assert.equal(stats.topPages[0].path, '/layout-beta/');
   assert.equal(stats.topPages[0].count, 2);
+  assert.equal(stats.topPages.some((row) => row.path === '/layout/' && row.count === 1), true);
   assert.equal(stats.topClicks.some((row) => row.name === 'cta_layout_click' && row.count === 2), true);
   assert.equal(pathOnly('/layout'), '/layout/');
+  assert.equal(pathOnly('/layout-beta'), '/layout-beta/');
   assert.equal(cleanRange('nope'), '30d');
 });
 

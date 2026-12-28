@@ -3,6 +3,11 @@
 # Destinations below have no query string, so Cloudflare keeps the incoming one.
 # Static rules come first. Splats and the www host rule are at the bottom.
 
+# --- Layout Tool graduated from /layout-beta/ to the canonical /layout/ URL ---
+# Destinations have no query string, so Cloudflare keeps session_id, token, and other incoming params.
+/layout-beta                                                /layout/  301
+/layout-beta/                                               /layout/  301
+
 # --- Instant quote moved from /qualify/ (emails, ads, and posts still use the old URL) ---
 /qualify                                                    /quote-tool/  301
 /qualify/                                                   /quote-tool/  301

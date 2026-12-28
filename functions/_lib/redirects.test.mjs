@@ -92,3 +92,35 @@ test('retired prewire ebook 301s in one hop to the Quick Guide PDF', () => {
     assert.equal(html.includes('wire-your-smart-home'), false, rel);
   }
 });
+
+test('layout-beta 301s in one hop to the canonical /layout/ URL', () => {
+  const { rules } = parseRedirects();
+  const dest = '/layout/';
+  const sources = ['/layout-beta', '/layout-beta/'];
+  const bySource = new Map(rules.map((parts) => [parts[0], parts]));
+  const firstSplat = rules.findIndex((parts) => parts[0].includes('*') || parts[0].includes(':'));
+  assert.ok(firstSplat > 0);
+
+  for (const source of sources) {
+    const matches = rules.filter((parts) => parts[0] === source);
+    assert.equal(matches.length, 1, `${source} must have exactly one redirect rule`);
+    assert.equal(matches[0][1], dest, source);
+    assert.equal(matches[0][2], '301', source);
+    assert.equal(matches[0][1].includes('?'), false, source);
+    const index = rules.findIndex((rule) => rule[0] === source);
+    assert.ok(index >= 0 && index < firstSplat, `${source} must stay in the static section`);
+  }
+
+  assert.equal(bySource.has('/layout'), false, '/layout must serve 200, not redirect');
+  assert.equal(bySource.has('/layout/'), false, '/layout/ must serve 200, not redirect');
+  assert.equal(fs.existsSync(new URL('../../layout-beta/index.html', import.meta.url)), false);
+  assert.equal(fs.existsSync(new URL('../../layout/index.html', import.meta.url)), true);
+
+  const layout = fs.readFileSync(new URL('../../layout/index.html', import.meta.url), 'utf8');
+  assert.match(layout, /rel="canonical" href="https:\/\/tymhomes\.com\/layout\/"/);
+  assert.equal(layout.includes('/layout-beta'), false);
+
+  const buy = fs.readFileSync(new URL('../../layout/buy/index.html', import.meta.url), 'utf8');
+  assert.match(buy, /\/layout\/\?/);
+  assert.equal(buy.includes('/layout-beta'), false);
+});

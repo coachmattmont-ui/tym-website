@@ -1,6 +1,7 @@
 import { stampAssetVersion } from './_lib/asset-version.js';
 import { applyContactEmail } from './_lib/contact-email.js';
 import { gateDashboardRequest } from './_lib/dashboard-gate.js';
+import { layoutRedirect } from './_lib/layout-route.js';
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -8,6 +9,8 @@ export async function onRequest(context) {
     url.hostname = 'tymhomes.com';
     return Response.redirect(url.toString(), 301);
   }
+  const moved = layoutRedirect(context.request);
+  if (moved) return moved;
   const gated = await gateDashboardRequest(
     context.request,
     context.env || {},

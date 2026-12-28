@@ -85,6 +85,7 @@ function countWhere(rows, pred) {
   return n;
 }
 
+// Keep /layout-beta/ so historical funnel events still count after the canonical move.
 const LAYOUT_PATHS = ['/layout/', '/layout-beta/', '/layout/buy/'];
 const CALL_PATHS = ['/work-with-us/', '/design-service/', '/theater/', '/home-theater-surround-sound/dolby-atmos/'];
 const PREWIRE_PATHS = ['/learn/what-to-prewire-smart-home/', '/guides/'];
