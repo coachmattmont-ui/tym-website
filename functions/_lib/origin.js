@@ -32,7 +32,7 @@ export function checkoutOriginFromRequest(request) {
 
 export function layoutReturnUrl(origin, projectId) {
   const base = allowedCheckoutOrigin(origin) || 'https://tymhomes.com';
-  const path = '/layout-beta/';
+  const path = '/layout/';
   if (projectId) return base + path + '?project_id=' + encodeURIComponent(projectId);
   return base + path;
 }
@@ -40,11 +40,11 @@ export function layoutReturnUrl(origin, projectId) {
 export function checkoutSuccessUrl(origin, projectId) {
   const base = allowedCheckoutOrigin(origin);
   if (!base) return '';
-  return base + '/layout-beta/?checkout=success&project_id=' + encodeURIComponent(projectId) + '&session_id={CHECKOUT_SESSION_ID}';
+  return base + '/layout/?checkout=success&project_id=' + encodeURIComponent(projectId) + '&session_id={CHECKOUT_SESSION_ID}';
 }
 
 export function checkoutCancelUrl(origin, projectId) {
   const base = allowedCheckoutOrigin(origin);
   if (!base) return '';
-  return base + '/layout-beta/?checkout=cancel&project_id=' + encodeURIComponent(projectId);
+  return base + '/layout/?checkout=cancel&project_id=' + encodeURIComponent(projectId);
 }

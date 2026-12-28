@@ -92,3 +92,29 @@ test('retired prewire ebook 301s in one hop to the Quick Guide PDF', () => {
     assert.equal(html.includes('wire-your-smart-home'), false, rel);
   }
 });
+
+test('layout-beta URLs 301 in one hop to the canonical /layout/ tool', () => {
+  const { rules } = parseRedirects();
+  const bySource = new Map(rules.map((parts) => [parts[0], parts]));
+  const firstSplat = rules.findIndex((parts) => parts[0].includes('*') || parts[0].includes(':'));
+  assert.ok(firstSplat > 0);
+
+  for (const source of ['/layout-beta', '/layout-beta/']) {
+    const parts = bySource.get(source);
+    assert.ok(parts, source);
+    assert.equal(parts[1], '/layout/');
+    assert.equal(parts[2], '301');
+    assert.equal(parts[1].includes('?'), false);
+    const index = rules.findIndex((rule) => rule[0] === source);
+    assert.ok(index >= 0 && index < firstSplat, `${source} must stay in the static section`);
+  }
+
+  assert.equal(bySource.has('/layout'), false);
+  assert.equal(bySource.has('/layout/'), false);
+  assert.equal(fs.existsSync(new URL('../../layout-beta/index.html', import.meta.url)), false);
+  assert.equal(fs.existsSync(new URL('../../layout/index.html', import.meta.url)), true);
+
+  const buy = fs.readFileSync(new URL('../../layout/buy/index.html', import.meta.url), 'utf8');
+  assert.match(buy, /\/layout\/\?/);
+  assert.equal(buy.includes('/layout-beta/'), false);
+});

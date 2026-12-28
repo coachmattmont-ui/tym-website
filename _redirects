@@ -3,6 +3,14 @@
 # Destinations below have no query string, so Cloudflare keeps the incoming one.
 # Static rules come first. Splats and the www host rule are at the bottom.
 
+# --- Layout Tool graduated from /layout-beta/ to the canonical /layout/ URL ---
+# Remove layout-beta/ static files so Pages does not serve them ahead of these 301s.
+# Destinations have no query string, so Cloudflare keeps session_id, token, and other params.
+/layout-beta                                                /layout/  301
+/layout-beta/                                               /layout/  301
+/layout-beta/quote-model.js                                 /layout/quote-model.js  301
+/layout-beta/yt-access.js                                   /layout/yt-access.js  301
+
 # --- Instant quote moved from /qualify/ (emails, ads, and posts still use the old URL) ---
 /qualify                                                    /quote-tool/  301
 /qualify/                                                   /quote-tool/  301

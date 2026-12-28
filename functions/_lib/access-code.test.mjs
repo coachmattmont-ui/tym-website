@@ -102,7 +102,7 @@ test('with Supabase the code creates a project entitlement flagged test_code', a
 });
 
 test('the page asks for an access code without embedding a secret', () => {
-  const html = fs.readFileSync(new URL('../../layout-beta/index.html', import.meta.url), 'utf8');
+  const html = fs.readFileSync(new URL('../../layout/index.html', import.meta.url), 'utf8');
   assert.match(html, /Have an access code\?/);
   assert.match(html, /\/api\/test-access/);
   assert.equal(html.includes('YT_TEST_ACCESS_CODE'), false);

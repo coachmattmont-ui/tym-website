@@ -224,8 +224,17 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   assert.match(bundleRaw, /https:\/\/tymhomes\.com\/downloads\/prewire-quick-guide\.pdf/);
 });
 
-test('robots.txt still disallows the layout beta path', () => {
-  assert.match(read('robots.txt'), /Disallow: \/layout-beta\//);
+test('layout tool is indexable and private dashboards stay disallowed', () => {
+  assert.equal(read('robots.txt').includes('Disallow: /layout'), false);
+  assert.equal(read('robots.txt').includes('/layout-beta'), false);
+  assert.match(read('sitemap.xml'), /https:\/\/tymhomes\.com\/layout\//);
+  assert.equal(read('sitemap.xml').includes('/layout-beta'), false);
+  const layout = read('layout/index.html');
+  assert.match(layout, /rel="canonical" href="https:\/\/tymhomes\.com\/layout\/"/);
+  assert.match(layout, /name="robots" content="index, follow"/);
+  assert.equal(layout.includes('noindex'), false);
+  assert.equal(fs.existsSync(path.join(ROOT, 'layout-beta/index.html')), false);
+  assert.equal(fs.existsSync(path.join(ROOT, 'layout/index.html')), true);
   assert.match(read('robots.txt'), /Disallow: \/funnels\//);
   assert.match(read('robots.txt'), /Disallow: \/funnels-m9k4x7\//);
   assert.match(read('robots.txt'), /Disallow: \/club-shop\//);
