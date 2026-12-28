@@ -199,6 +199,22 @@ test('quote tool signups get their own header', () => {
   ].join('\n'));
   assert.equal(/theater/i.test(text), false);
   assert.equal(text.includes('$10k'), false);
+
+  const withPhone = formatKitLead({
+    form: '10094626',
+    subscriber: {
+      id: 77,
+      first_name: 'Sam Rivera',
+      email_address: 'sam@example.com',
+      fields: {
+        estimate: '$18,400',
+        package: 'Sonos, Lutron Caseta, Alexa',
+        phone: '8015550100',
+        source: 'yourtech'
+      }
+    }
+  }).text;
+  assert.match(withPhone, /sam@example.com · \(801\) 555-0100/);
 });
 
 test('the shared warm-up form does not call a quote request a theater lead', () => {
@@ -461,6 +477,36 @@ test('free download signups (9445280 and 10294616) never send an alert', async (
       assert.equal(calls.filter(c => !c.url.startsWith('https://api.kit.com/')).length, 0, form);
     }
   }
+});
+
+test('a quote tool webhook without phone loads the subscriber so Slack can show it', async () => {
+  const calls = [];
+  const fetchImpl = async (url, options = {}) => {
+    calls.push({ url: String(url), body: options.body });
+    if (String(url).startsWith('https://api.kit.com/')) {
+      return new Response(JSON.stringify({
+        subscriber: {
+          id: 77,
+          first_name: 'Sam Rivera',
+          email_address: 'sam@example.com',
+          fields: { estimate: '$18,400', package: 'Sonos, Lutron Caseta, Alexa', phone: '8015550100', source: 'yourtech' }
+        }
+      }), { status: 200 });
+    }
+    return new Response('ok', { status: 200 });
+  };
+  const res = await handleKitLead(request('POST', TOKEN, {
+    subscriber: {
+      id: 77,
+      first_name: 'Sam Rivera',
+      email_address: 'sam@example.com',
+      fields: { estimate: '$18,400', package: 'Sonos, Lutron Caseta, Alexa', source: 'yourtech' }
+    }
+  }, '10094626'), env(), fetchImpl);
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).posted, 1);
+  assert.ok(calls.find(call => call.url.startsWith('https://api.kit.com/v4/subscribers/77')));
+  assert.match(JSON.parse(calls.find(call => call.url === SLACK).body).text, /\(801\) 555-0100/);
 });
 
 test('Quote Tool and package order leads are sent', async () => {

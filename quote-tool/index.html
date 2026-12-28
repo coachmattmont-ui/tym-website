@@ -60,8 +60,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .chip.add{border-style:dashed}
 .chip .x{margin-left:2px;opacity:.6;font-weight:800}
 .other-row{display:flex;gap:8px;margin-top:10px}
-input[type=text],input[type=email]{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);font-size:16px;background:#fff;color:var(--ink);outline:none}
-input[type=text]:focus,input[type=email]:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+input[type=text],input[type=email],input[type=tel]{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);font-size:16px;background:#fff;color:var(--ink);outline:none}
+input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.email-hint{display:block;width:100%;margin:8px 0 0;padding:10px 12px;min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14.5px;font-weight:650;text-align:left;cursor:pointer;line-height:1.35}
+.email-hint[hidden]{display:none!important}
 .btn{appearance:none;border:0;border-radius:16px;padding:16px 20px;font-size:16.5px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--brand),#6a4cf0);box-shadow:0 8px 20px rgba(79,110,247,.35);width:100%}
 .btn:active{transform:translateY(1px)}
 .btn.alt{background:#fff;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
@@ -254,9 +256,10 @@ html,body{background:var(--tym-bg);color:var(--tym-text);font-family:var(--tym-f
 .card,.rc{background:var(--tym-bg-card);border:1px solid var(--tym-border);box-shadow:0 8px 24px rgba(18,18,18,.05)}
 .card h2{font-size:16px;color:var(--tym-text)}
 /* Inputs */
-input[type=text],input[type=email]{background:var(--tym-bg-soft);color:var(--tym-text);border:1px solid var(--tym-border-strong);border-radius:var(--tym-radius)}
+input[type=text],input[type=email],input[type=tel]{background:var(--tym-bg-soft);color:var(--tym-text);border:1px solid var(--tym-border-strong);border-radius:var(--tym-radius)}
 input::placeholder{color:var(--tym-text-muted)}
-input[type=text]:focus,input[type=email]:focus{border-color:var(--tym-accent);box-shadow:0 0 0 3px rgba(16,55,71,.2)}
+input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus{border-color:var(--tym-accent);box-shadow:0 0 0 3px rgba(16,55,71,.2)}
+.email-hint{border-color:var(--tym-border-strong);background:var(--tym-bg-soft);color:var(--tym-accent-strong);border-radius:var(--tym-radius)}
 input[type=range]{background:var(--tym-border-strong)}
 input[type=range]::-webkit-slider-thumb{background:var(--tym-accent);border-color:var(--tym-text);box-shadow:none}
 input[type=range]::-moz-range-thumb{background:var(--tym-accent);border-color:var(--tym-text)}
@@ -1495,6 +1498,73 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   }
   const $app = document.getElementById('app');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  const EMAIL_DOMAIN_TYPOS = {
+    'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com',
+    'gmaill.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cm': 'gmail.com',
+    'gmail.om': 'gmail.com', 'gmail.comm': 'gmail.com', 'gmail.cmo': 'gmail.com', 'gmail.ocm': 'gmail.com',
+    'gmail.cim': 'gmail.com', 'gmaik.com': 'gmail.com', 'gemail.com': 'gmail.com',
+    'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmai.com': 'hotmail.com',
+    'hotmail.co': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'hotmail.cm': 'hotmail.com',
+    'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.co': 'yahoo.com', 'yahoo.con': 'yahoo.com',
+    'yhaoo.com': 'yahoo.com', 'yahho.com': 'yahoo.com',
+    'outlok.com': 'outlook.com', 'outloo.com': 'outlook.com', 'outllok.com': 'outlook.com',
+    'outlook.co': 'outlook.com', 'outlook.con': 'outlook.com',
+    'iclod.com': 'icloud.com', 'icoud.com': 'icloud.com', 'icloud.co': 'icloud.com', 'icloud.con': 'icloud.com',
+    'iclould.com': 'icloud.com'
+  };
+  const EMAIL_PROVIDER_TYPOS = {
+    gmial: 'gmail', gmai: 'gmail', gamil: 'gmail', gnail: 'gmail', gmaill: 'gmail', gmaik: 'gmail', gemail: 'gmail',
+    hotmial: 'hotmail', hotmal: 'hotmail', hotmai: 'hotmail',
+    yaho: 'yahoo', yahooo: 'yahoo', yhaoo: 'yahoo', yahho: 'yahoo',
+    outlok: 'outlook', outloo: 'outlook', outllok: 'outlook',
+    iclod: 'icloud', icoud: 'icloud', iclould: 'icloud'
+  };
+  const EMAIL_TLD_TYPOS = { con: 'com', cmo: 'com', ocm: 'com', comm: 'com', cim: 'com', vom: 'com', xom: 'com' };
+  function emailOk(value) { return EMAIL_RE.test(String(value || '').trim()); }
+  function cleanPhone(value) { return String(value || '').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); }
+  function suggestEmail(value) {
+    const email = String(value || '').trim();
+    const at = email.lastIndexOf('@');
+    if (at < 1 || at === email.length - 1) return '';
+    const local = email.slice(0, at);
+    const domain = email.slice(at + 1).toLowerCase();
+    if (!local || /\s/.test(local) || !domain || domain.indexOf('.') < 0) return '';
+    if (EMAIL_DOMAIN_TYPOS[domain]) return local + '@' + EMAIL_DOMAIN_TYPOS[domain];
+    const parts = domain.split('.');
+    if (parts.length < 2) return '';
+    const host = parts[0];
+    const tld = parts.slice(1).join('.');
+    const fixedHost = EMAIL_PROVIDER_TYPOS[host] || '';
+    const fixedTld = EMAIL_TLD_TYPOS[tld] || '';
+    if (!fixedHost && !fixedTld) return '';
+    const next = (fixedHost || host) + '.' + (fixedTld || tld);
+    return next === domain ? '' : local + '@' + next;
+  }
+  function bindEmailHint(input, hint) {
+    if (!input || !hint) return;
+    const refresh = () => {
+      const suggestion = suggestEmail(input.value);
+      if (!suggestion) { hint.hidden = true; hint.textContent = ''; return; }
+      hint.hidden = false;
+      hint.textContent = 'Did you mean ' + suggestion + '?';
+    };
+    hint.onclick = () => {
+      const suggestion = suggestEmail(input.value);
+      if (!suggestion) return;
+      input.value = suggestion;
+      hint.hidden = true;
+      hint.textContent = '';
+      input.focus();
+    };
+    input.addEventListener('input', refresh);
+    input.addEventListener('blur', refresh);
+    refresh();
+  }
+  function contactKnown() {
+    if (state.lead && state.lead.email) return { name: state.lead.name || '', email: state.lead.email, phone: state.lead.phone || '' };
+    return state.callContact || {};
+  }
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -1557,7 +1627,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   }
   function refreshScreen() {
     const ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
-    const filled = $$('#app input[type=text], #app input[type=email]').some((i) => i.value && i.id !== 'otherInput' && i.id !== 'sqft');
+    const filled = $$('#app input[type=text], #app input[type=email], #app input[type=tel]').some((i) => i.value && i.id !== 'otherInput' && i.id !== 'sqft');
     if (typing || filled || document.getElementById('schedOverlay')) { if (++DISC.dirty < 12) setTimeout(refreshScreen, 1000); return; }
     DISC.dirty = 0; const y = window.scrollY;
     if (state.step === 2) mountS2(); else if (state.step === 3) renderS3(); else if (state.step === 'finetune') renderFT(); else return;
@@ -1696,16 +1766,18 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
     sub = 'Unlocks instantly on screen. No spam, ever.';
     return '<div class="card gate" id="gate">' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '<h2>' + title + '</h2>' +
       '<div class="field"><input type="text" id="lname" placeholder="First name" autocomplete="given-name" value="' + esc(l.name || '') + '"></div>' +
-      '<div class="field"><input type="email" id="lemail" placeholder="Email address" autocomplete="email" value="' + esc(l.email || '') + '"></div>' +
+      '<div class="field"><input type="email" id="lemail" placeholder="Email address" autocomplete="email" inputmode="email" value="' + esc(l.email || '') + '"><button type="button" class="email-hint" id="lemailHint" hidden></button></div>' +
+      '<div class="field"><input type="tel" id="lphone" placeholder="Phone (optional)" autocomplete="tel" inputmode="tel" value="' + esc(l.phone || '') + '"></div>' +
       '<button class="btn" id="lsend">' + btn + '</button><div class="fine" id="lerr">' + sub + '</div></div>';
   }
   function bindGate(res) {
     const b = $('#lsend'); if (!b) return;
+    bindEmailHint($('#lemail'), $('#lemailHint'));
     b.onclick = () => {
-      const name = $('#lname').value.trim(), email = $('#lemail').value.trim();
+      const name = $('#lname').value.trim(), email = $('#lemail').value.trim(), phone = cleanPhone($('#lphone') && $('#lphone').value);
       if (!name) { $('#lerr').textContent = 'Please add your first name.'; $('#lname').focus(); return; }
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('#lerr').textContent = 'Please enter a valid email address.'; $('#lemail').focus(); return; }
-      submitLead(name, email, res, res.band === 'entry' ? 'email_gate_sub50k' : 'breakdown_only');
+      if (!emailOk(email)) { $('#lerr').textContent = 'Please enter a valid email address.'; $('#lemail').focus(); return; }
+      submitLead(name, email, phone, res, res.band === 'entry' ? 'email_gate_sub50k' : 'breakdown_only');
       proceedAfterLead();
     };
   }
@@ -1737,7 +1809,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
     const est = res.band === 'stark' && R.low != null ? Math.round((R.low + R.high) / 2) : Math.round(T.yourPrice || 0);
     const num = (x) => { const n = parseInt(x, 10); return isNaN(n) ? null : n; };
     return { email: lead.email || null, name: lead.name || null, route: lead.route || null, band: lead.band || null, path: lead.path || null,
-      sqft: num(lead.sqft), estimate: est, payload: Object.assign({}, lead, kitLead(lead) ? { kit: kitFields(kitLead(lead), res) } : {}) };
+      sqft: num(lead.sqft), estimate: est, payload: Object.assign({}, lead, lead.phone ? { phone: lead.phone } : {}, kitLead(lead) ? { kit: kitFields(kitLead(lead), res) } : {}) };
   }
   function supabaseRequest(row) {
     return { url: SUPABASE_URL + '/rest/v1/leads', init: { method: 'POST', keepalive: true,
@@ -1774,7 +1846,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   }
   function kitLead(lead) {
     const who = (lead && lead.email) ? lead : (state.callContact && state.callContact.email ? state.callContact : (state.lead && state.lead.email ? state.lead : null));
-    return who ? Object.assign({}, lead, { email: who.email, name: (lead && lead.name) || who.name }) : null;
+    return who ? Object.assign({}, lead, { email: who.email, name: (lead && lead.name) || who.name, phone: (lead && lead.phone) || who.phone || '' }) : null;
   }
   function kitFields(lead, res) {
     const T = res.totals || {}, M = res.meta || {}, L = M.lighting || {}, mi = M.mediaInfo, I = state.inputs || {};
@@ -1784,6 +1856,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
       : '';
     return {
       first_name: String(lead.name || '').trim().split(/\s+/)[0] || '',
+      phone: cleanPhone(lead.phone),
       estimate: estText,
       estimate_text: estText,
       range_text: E.formatRange(res.range),
@@ -1798,7 +1871,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   function kitRequest(lead, res) {
     const k = kitFields(lead, res);
     const f = { email_address: lead.email };
-    Object.keys(k).forEach((n) => { f['fields[' + n + ']'] = k[n]; });
+    Object.keys(k).forEach((n) => { if (n === 'phone' && !k[n]) return; f['fields[' + n + ']'] = k[n]; });
     return { url: 'https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions',
       init: { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(f).toString() } };
   }
@@ -1819,8 +1892,10 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
       try { fetch(LEAD_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(lead) }).catch(() => {}); } catch (e) {}
     }
   }
-  function submitLead(name, email, res, route) {
-    const lead = leadPayload(route, res, { name: name, email: email });
+  function submitLead(name, email, phone, res, route) {
+    const extra = { name: name, email: email };
+    if (phone) extra.phone = phone;
+    const lead = leadPayload(route, res, extra);
     state.lead = lead;
     storeAndPost(lead, true, res);
   }
@@ -1836,7 +1911,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
         if (where === 'screen2') go('finetune'); else if (where === 'finetune') showToast('Test mode', 'Call booking skipped.'); else go(3);
         return;
       }
-      const known = state.lead && state.lead.email ? { name: state.lead.name, email: state.lead.email } : (state.callContact || {});
+      const known = contactKnown();
       if (known.email) {
         storeAndPost(leadPayload('ds_call_clicked', res, Object.assign({ where: where }, known)), false, res);
         openScheduler(res, where, known);
@@ -1849,18 +1924,22 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
     ov.innerHTML = '<div class="sched-box"><div class="sched-top"><b>Book your $150 30-minute Design Call</b><button type="button" class="sched-x" id="schedClose" aria-label="Close">\u2715</button></div>' +
       '<div class="callstep"><p class="fine" style="margin:4px 0 10px">Where should we send the call details?</p>' +
       '<div class="field"><input type="text" id="cname" placeholder="First name" autocomplete="given-name"></div>' +
-      '<div class="field"><input type="email" id="cemail" placeholder="Email address" autocomplete="email"></div>' +
+      '<div class="field"><input type="email" id="cemail" placeholder="Email address" autocomplete="email" inputmode="email"><button type="button" class="email-hint" id="cemailHint" hidden></button></div>' +
+      '<div class="field"><input type="tel" id="cphone" placeholder="Phone (optional)" autocomplete="tel" inputmode="tel"></div>' +
       '<button class="btn green" id="cgo">Pick a time</button><div class="fine" id="cerr" style="text-align:center;margin-top:8px">No spam, ever.</div></div></div>';
     document.body.appendChild(ov); document.body.style.overflow = 'hidden';
+    bindEmailHint($('#cemail'), $('#cemailHint'));
     const close = () => { ov.remove(); document.body.style.overflow = ''; };
     $('#schedClose').onclick = close;
     ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
     $('#cgo').onclick = () => {
-      const name = $('#cname').value.trim(), email = $('#cemail').value.trim();
+      const name = $('#cname').value.trim(), email = $('#cemail').value.trim(), phone = cleanPhone($('#cphone') && $('#cphone').value);
       if (!name) { $('#cerr').textContent = 'Please add your first name.'; $('#cname').focus(); return; }
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('#cerr').textContent = 'Please enter a valid email address.'; $('#cemail').focus(); return; }
-      state.callContact = { name: name, email: email };
-      storeAndPost(leadPayload('ds_call_clicked', res, { where: where, name: name, email: email }), false, res);
+      if (!emailOk(email)) { $('#cerr').textContent = 'Please enter a valid email address.'; $('#cemail').focus(); return; }
+      state.callContact = phone ? { name: name, email: email, phone: phone } : { name: name, email: email };
+      const extra = { where: where, name: name, email: email };
+      if (phone) extra.phone = phone;
+      storeAndPost(leadPayload('ds_call_clicked', res, extra), false, res);
       openScheduler(res, where, state.callContact);
     };
     setTimeout(() => { const n = $('#cname'); if (n) n.focus(); }, 50);
@@ -1901,7 +1980,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
     const ov = document.getElementById('schedOverlay'); if (ov) ov.remove();
     document.body.style.overflow = '';
     showToast("You're booked \u2713", 'A calendar invite is on its way to your email.');
-    if (!state.lead && ctx.known && ctx.known.email) state.lead = { name: ctx.known.name, email: ctx.known.email };
+    if (!state.lead && ctx.known && ctx.known.email) state.lead = { name: ctx.known.name, email: ctx.known.email, phone: ctx.known.phone || '' };
     if (ctx.where === 'screen2') {
       if (calc('alexa').band === 'stark') state.thanks = true;
       setTimeout(() => { if (state.step === 2) go('finetune'); }, BOOKED_ADVANCE_MS);
@@ -2036,7 +2115,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   }
   function finishFT() {
     const res = calc();
-    const known = state.lead && state.lead.email ? { name: state.lead.name, email: state.lead.email } : (state.callContact || {});
+    const known = contactKnown();
     storeAndPost(leadPayload('finetune_done', res, Object.assign({ where: 'finetune' }, known)), false, res);
     go(3);
   }
@@ -2163,7 +2242,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
     $$('.js-call').forEach((a) => a.addEventListener('click', () => dsTrack('ds_cta_click')));
     $$('.js-offer').forEach((a) => a.addEventListener('click', () => {
       dsTrack('ds_cta_click');
-      const known = state.lead && state.lead.email ? { name: state.lead.name, email: state.lead.email } : (state.callContact || {});
+      const known = contactKnown();
       storeAndPost(leadPayload('ds_offer_clicked', res, Object.assign({ where: a.dataset.where || where }, known)), false, res);
     }));
   }
@@ -2274,7 +2353,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   function mattSummaryBlock() { return ''; }
   function mattFull() { return ''; }
   function bindMatt() {}
-  window.YT_APP = { state: state, go: go, calc: calc, leadRow: leadRow, supabaseRequest: supabaseRequest, kitRequest: kitRequest, dsArm: dsArm, designBand: designBand };
+  window.YT_APP = { state: state, go: go, calc: calc, leadRow: leadRow, supabaseRequest: supabaseRequest, kitRequest: kitRequest, dsArm: dsArm, designBand: designBand, emailOk: emailOk, suggestEmail: suggestEmail, cleanPhone: cleanPhone };
   discPrefetch();
   go(state.step || 1);
 })();

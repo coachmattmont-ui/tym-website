@@ -38,7 +38,7 @@ Create one webhook per form. Do not use a "new subscriber" event.
 | --- | --- | --- | --- |
 | `9802203` | `9802203` | Theater quote (qualified) | https://tymhomes.com/theater-quote/ |
 | `9802227` | `9802227` | Theater warm-up. The same form is used by the not-a-fit quote request; `source` = `Quote Request` posts as a quote request, not a theater lead. | https://tymhomes.com/theater-quote/ and https://tymhomes.com/not-a-fit/ |
-| `10094626` | `10094626` | Quote Tool / YourTech Estimate | https://tymhomes.com/quote-tool/ |
+| `10094626` | `10094626` | Quote Tool / YourTech Estimate. Optional phone posts as `fields[phone]`. Add the existing Phone custom field to this form so Kit stores it. | https://tymhomes.com/quote-tool/ |
 | `10294616` | `10294616` | Free guides download. The webhook may still arrive; this endpoint ignores it and does not alert. | https://tymhomes.com/guides/ |
 | `9445280` | `9445280` | Prewire checklist and wiring bundle. The webhook may still arrive; this endpoint ignores it and does not alert. | https://tymhomes.com/free-bundle/ |
 | `9860945` | `9860945` | Aetherion Max package order | https://tymhomes.com/packages/aetherion-max/ |

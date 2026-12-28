@@ -297,7 +297,7 @@ export function formatKitLead({ form, eventFormId, subscriber }) {
 function needsLookup(profile, fields) {
   if (!profile) return false;
   if (profile.kind === 'theater') return !field(fields, 'budget') || !field(fields, 'phone');
-  if (profile.kind === 'estimate') return !field(fields, 'estimate', 'estimate_text', 'range_text', 'package');
+  if (profile.kind === 'estimate') return !field(fields, 'estimate', 'estimate_text', 'range_text', 'package') || !field(fields, 'phone');
   if (profile.kind === 'package') return !field(fields, 'package') || !field(fields, 'phone');
   if (profile.kind === 'request') return !field(fields, 'source') && !field(fields, 'quote_details');
   return Object.keys(asFieldMap(fields)).length === 0;
