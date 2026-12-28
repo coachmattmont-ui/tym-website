@@ -1,7 +1,7 @@
 {
-  "updatedAt": "Dec 26, 2026",
+  "updatedAt": "Dec 28, 2026",
   "timezone": "MT",
-  "sourceNote": "Verified pull Saturday Dec 26, 2026 evening MT. Dec 26 is a partial day. Metricool can lag 1–3 days. Null means the source did not return a usable value.",
+  "sourceNote": "Verified pull Monday Dec 28, 2026 morning MT. Dec 20–26 is complete, but Metricool still lags on TikTok, YouTube, and Pinterest. Null means the source did not return a usable value. The Dec 20–26 row was refreshed in place because the Dec 26 seed was a partial pull of the same week; no overlapping week was appended.",
   "weeks": [
     {
       "weekStart": "2026-12-13",
@@ -83,32 +83,35 @@
       "weekStart": "2026-12-20",
       "weekEnd": "2026-12-26",
       "label": "Dec 20–26",
-      "partial": true,
+      "partial": false,
       "notes": [
-        "Dec 26 is a partial day.",
-        "Metricool 1–3d lag: Instagram views/reach/engaged cover Dec 20–25; TikTok views and profile views cover 5 returned days; YouTube views and net subs cover Dec 20–23; Pinterest impressions and outbound clicks cover 5 returned days.",
-        "Instagram net followers +78 covers Dec 20–25.",
-        "TikTok net followers +8 covers 5 returned days.",
-        "Kit growth windows use America/New_York day boundaries.",
-        "Search Console figures are the www.tymhomes.com URL-prefix property; Dec 26 is incomplete."
+        "Refreshed Monday Dec 28, 2026 morning MT. Dec 20–26 is now a complete Sunday–Saturday week.",
+        "Metricool still lags: TikTok views and profile views cover Dec 20–24 (5 days); TikTok net followers +58 covers only Dec 23 and Dec 25; YouTube views and net subscribers cover Dec 20–24 (5 days); Pinterest impressions and outbound clicks cover Dec 20–25 (6 days).",
+        "Instagram views, reach, engaged, and net followers cover all 7 days. Instagram net followers +99 = 200 gained minus 101 lost.",
+        "YouTube subscriber count stayed 57,700 through Dec 26; Metricool reported 57,800 on Dec 27, outside this week.",
+        "Kit growth windows use America/New_York day boundaries. Kit cancellations were returned as -9; stored here as net +2.",
+        "Search Console figures are the www.tymhomes.com URL-prefix property. Dec 27 is still incomplete and is not included in this week.",
+        "layout_purchase_completed did not appear as an event name; purchases are recorded as 0.",
+        "X posts include originals, replies, and quotes. Follower count is the current profile count on Dec 28, not a historical week-end count.",
+        "Kit active subscribers 143 is the growth-stats count at the end of Dec 26. Current active subscribers on Monday Dec 28 morning MT are 148, after 5 new subscribers on Dec 27."
       ],
       "instagram": {
-        "followers": 53182,
-        "followersAsOf": "2026-12-25",
-        "netFollowers": 78,
-        "netFollowersWindow": "Dec 20–25",
-        "views": 106324,
-        "viewsDays": 6,
-        "reach": 70629,
-        "reachDays": 6,
-        "engaged": 695,
-        "engagedDays": 6
+        "followers": 53223,
+        "followersAsOf": "2026-12-26",
+        "netFollowers": 99,
+        "netFollowersWindow": "Dec 20–26",
+        "views": 123204,
+        "viewsDays": 7,
+        "reach": 82050,
+        "reachDays": 7,
+        "engaged": 890,
+        "engagedDays": 7
       },
       "tiktok": {
         "followers": 118056,
         "followersAsOf": "2026-12-25",
-        "netFollowers": 8,
-        "netFollowersWindow": "5d",
+        "netFollowers": 58,
+        "netFollowersWindow": "2d",
         "views": 107053,
         "viewsDays": 5,
         "profileViews": 787,
@@ -117,44 +120,44 @@
       "youtube": {
         "subscribers": 57700,
         "subscribersAsOf": "2026-12-26",
-        "netSubscribers": 9,
-        "netSubscribersWindow": "Dec 20–23",
-        "views": 47726,
-        "viewsDays": 4,
-        "viewsWindow": "Dec 20–23"
+        "netSubscribers": 20,
+        "netSubscribersWindow": "Dec 20–24",
+        "views": 62419,
+        "viewsDays": 5,
+        "viewsWindow": "Dec 20–24"
       },
       "pinterest": {
         "followers": 5650,
-        "followersAsOf": "2026-12-25",
-        "impressions": 33387,
-        "impressionsDays": 5,
-        "outboundClicks": 18,
-        "outboundClicksDays": 5
+        "followersAsOf": "2026-12-26",
+        "impressions": 39252,
+        "impressionsDays": 6,
+        "outboundClicks": 20,
+        "outboundClicksDays": 6
       },
       "x": {
-        "followers": 1634,
-        "followersNote": "Current profile count; week-over-week follower growth cannot be computed from X.",
-        "posts": 72,
-        "impressions": 1854,
-        "likes": 16,
-        "replies": 22
+        "followers": 1637,
+        "followersNote": "Current profile count on Monday Dec 28, 2026 morning MT: 1,637. X does not provide historical follower counts. The Dec 26 snapshot recorded 1,634.",
+        "posts": 80,
+        "impressions": 5370,
+        "likes": 35,
+        "replies": 33
       },
       "kit": {
-        "activeSubscribers": 137,
-        "newSubscribers": 5,
-        "netSubscribers": -4,
-        "openRate": 62.5,
+        "activeSubscribers": 143,
+        "newSubscribers": 11,
+        "netSubscribers": 2,
+        "openRate": 75,
         "clickRate": 4.17,
         "broadcast": "Dec 26 Prewire broadcast"
       },
       "site": {
-        "layoutViews": 40,
-        "ctaClicks": 16,
+        "layoutViews": 44,
+        "ctaClicks": 20,
         "checkoutStarts": 3,
         "purchases": 0,
         "searchProperty": "www.tymhomes.com",
         "searchClicks": 5,
-        "searchImpressions": 400
+        "searchImpressions": 414
       }
     }
   ]
