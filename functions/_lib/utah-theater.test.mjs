@@ -38,11 +38,11 @@ test('Utah home theater page is indexable static HTML with the approved copy and
   assert.equal(page.includes('4.1'), false);
   assert.equal(/Google rating/i.test(page), false);
   assert.match(page, /href="\/theater\/">Theaters</);
-  assert.equal(page.includes('href="/utah/home-theater-installation/"'), false);
+  assert.match(page, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);
   assert.match(sitemap, /https:\/\/tymhomes\.com\/utah\/home-theater-installation\//);
-  assert.match(theater, /href="\/utah\/home-theater-installation\/"/);
+  assert.match(theater, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);
   assert.match(home, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);
-  assert.match(home, /href="\/utah\/landscape-speakers\/">Landscape Speakers</);
+  assert.match(home, /href="\/utah\/landscape-speakers\/">Utah Landscape Speakers</);
   assert.equal(home.includes('class="soon"'), false);
 });
 

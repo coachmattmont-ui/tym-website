@@ -6,10 +6,10 @@ html{scroll-behavior:smooth}
 .hp-home.mk h1,.hp-home.mk h2,.hp-home.mk h3{text-wrap:balance}
 .hp-home.mk p,.hp-home.mk li,.hp-home.mk blockquote{text-wrap:pretty}
 
-/* Keep the live 4-column /theater/ footer. homepage-apple.css is written for the 5-column homepage footer. */
-.hp-home.mk .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+/* /theater/ uses the shared 5-column public footer. */
+.hp-home.mk .footer-grid{grid-template-columns:1.5fr 1fr 1fr 1fr 1.15fr;gap:32px}
 @media (max-width:1023px){
-  .hp-home.mk .footer-grid{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .hp-home.mk .footer-grid{grid-template-columns:1.4fr 1fr 1fr;row-gap:32px}
 }
 @media (max-width:759px){
   .hp-home.mk .footer-col a,.hp-home.mk .contact a{min-height:0;display:inline}

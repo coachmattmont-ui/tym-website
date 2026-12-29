@@ -226,7 +226,7 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /<details>/);
     assert.match(html, /Utah Installations/);
     assert.match(html, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);
-    assert.match(html, /href="\/utah\/landscape-speakers\/">Landscape Speakers</);
+    assert.match(html, /href="\/utah\/landscape-speakers\/">Utah Landscape Speakers</);
     assert.equal(html.includes('class="soon"'), false);
     assert.equal(html.includes('footer-note'), false);
     assert.equal(html.includes('Local Utah pages are coming'), false);
@@ -407,7 +407,8 @@ test('both homepage files keep the approved homepage', () => {
   assert.match(navCss, /\.nav-menu\{[^}]*gap:32px[^}]*white-space:nowrap/);
   assert.match(chromeCss, /header\.nav \.nav-menu\{[^}]*gap:32px[^}]*white-space:nowrap/);
   const layoutPage = fs.readFileSync(new URL('../../layout/index.html', import.meta.url), 'utf8');
-  assert.equal(layoutPage.includes('href="/club/">Club'), false);
+  assert.match(layoutPage, /href="\/club\/">Club</);
+  assert.match(layoutPage, /Utah Installations/);
   const about = fs.readFileSync(new URL('../../about/index.html', import.meta.url), 'utf8');
   assert.match(about, /<title>About Tym: Smart Home Design Since 2009 \| Tym<\/title>/);
   assert.match(about, /rel="canonical" href="https:\/\/tymhomes.com\/about\/"/);
