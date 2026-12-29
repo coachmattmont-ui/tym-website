@@ -58,7 +58,7 @@
 .utah-hub .final h2{max-width:16em;margin:0 auto}
 .utah-hub .mk-actions-center{margin-top:36px}
 .utah-hub .final .mk-since{
-  margin-top:28px;font-size:15px;font-weight:500;letter-spacing:.02em;
+  margin-top:28px;font-size:15px;font-weight:500;letter-spacing:.02em;text-transform:none;
   color:rgba(255,255,255,.86);
 }
 .utah-hub .final .mk-since a{color:#fff;text-decoration:underline;text-underline-offset:3px}
