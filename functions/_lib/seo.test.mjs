@@ -179,21 +179,25 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
 
   const design = parseJsonLd(read('design-service/index.html'), 'design-service');
   const designService = findByType(design, 'Service')[0];
+  assert.equal(designService.name, '30-Minute Design Call');
   assert.equal(designService.url, 'https://tymhomes.com/design-service/');
   assert.equal(designService.provider['@id'], 'https://tymhomes.com/#organization');
-  assert.ok(designService.hasOfferCatalog);
+  assert.equal(designService.areaServed, 'US');
   const offerNames = [];
   walk(designService, (node) => {
     if (typesOf(node).includes('Offer') && node.name) offerNames.push(node.name);
   });
-  ['30-Minute Design Call', 'Private Consulting', 'Design + Equipment', 'Select Turnkey Installations']
-    .forEach((name) => assert.ok(offerNames.includes(name), `design-service missing offer ${name}`));
+  assert.ok(offerNames.includes('30-Minute Design Call'), 'design-service missing offer 30-Minute Design Call');
   const prices = [];
   walk(designService, (node) => {
     if (node.price) prices.push(String(node.price));
   });
   assert.ok(prices.includes('150'));
-  assert.ok(prices.includes('10000'));
+  const designFaq = findByType(design, 'FAQPage')[0];
+  assert.ok(designFaq, 'design-service page is missing FAQPage JSON-LD');
+  assert.equal(designFaq.mainEntity.length, 6);
+  assert.equal(designFaq.mainEntity[0].name, 'What do I get from a Design Call?');
+  assert.equal(findByType(design, 'AggregateRating').length, 0);
 
   const about = parseJsonLd(read('about/index.html'), 'about');
   assert.ok(findByType(about, 'AboutPage').length >= 1);
