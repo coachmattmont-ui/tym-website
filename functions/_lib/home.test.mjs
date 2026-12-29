@@ -555,7 +555,8 @@ test('restored Dolby Atmos page is indexable and the held Atmos URLs 301 to it',
   assert.equal(page.includes('noindex'), false);
   assert.match(page, /Dolby Atmos speaker placement: 5\.1\.2, 5\.1\.4 and 5\.2\.4 explained/);
   assert.match(page, /Book a Design Call - \$150/);
-  assert.match(page, /https:\/\/calendly\.com\/smartdesigns\/design-service-call/);
+  assert.match(page, /href="\/design-service\/">Book a Design Call - \$150</);
+  assert.equal(page.includes('https://calendly.com/smartdesigns/design-service-call'), false);
   assert.match(page, /href="\/guides\/">Download our free guides</);
   assert.equal(page.includes('Planning speakers after the drywall is up'), false);
   assert.equal(page.includes('Notes for Matt'), false);
