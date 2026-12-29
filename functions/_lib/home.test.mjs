@@ -159,9 +159,12 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /The \$29 Layout Tool is for smart home planning only/);
     assert.match(html, /The Montgomery brothers started Tym in 2009; today Matt and Greg lead the company/);
     assert.match(html, /since 2009/i);
-    assert.match(html, /4\.1/);
-    assert.match(html, /40/);
+    assert.equal(html.includes('4.1'), false);
+    assert.equal(/stars across/i.test(html), false);
+    assert.equal(/Google reviews/i.test(html), false);
+    assert.equal(/aggregateRating/i.test(html), false);
     assert.match(html, /Aussie K Lighting/);
+    assert.match(html, /The time savings was ridiculous! The time it would have taken me to do the research and lay it all out is too much\. I highly recommend the Tym team!/);
     assert.match(html, /images\/learn\/prewire-2027\/living-room-shades\.jpg/);
     assert.match(html, /images\/DesigniPad\.webp/);
     assert.match(html, /images\/MattandGreg\.webp/);
