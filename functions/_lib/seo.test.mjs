@@ -228,6 +228,7 @@ test('layout tool is indexable and private dashboards stay disallowed', () => {
   assert.equal(read('robots.txt').includes('Disallow: /layout'), false);
   assert.equal(read('robots.txt').includes('/layout-beta'), false);
   assert.match(read('sitemap.xml'), /https:\/\/tymhomes\.com\/layout\//);
+  assert.match(read('sitemap.xml'), /https:\/\/tymhomes\.com\/utah\/landscape-speakers\//);
   assert.equal(read('sitemap.xml').includes('/layout-beta'), false);
   const layout = read('layout/index.html');
   assert.match(layout, /rel="canonical" href="https:\/\/tymhomes\.com\/layout\/"/);
