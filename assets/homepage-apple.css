@@ -264,7 +264,6 @@
 /* Homepage footer: keep shared chrome, add room for future Utah pages without dead links */
 .hp-home .footer-grid{grid-template-columns:1.5fr 1fr 1fr 1fr 1.15fr;gap:32px}
 .hp-home .footer-col .soon{color:#6E6E73}
-.hp-home .footer-note{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#6E6E73}
 
 @media (max-width:1023px){
   .hp-home .hero-grid{grid-template-columns:1fr;gap:40px}
