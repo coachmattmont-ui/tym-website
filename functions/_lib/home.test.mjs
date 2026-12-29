@@ -157,7 +157,8 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /Book a Design Call/);
     assert.match(html, /href="\/layout\/"/);
     assert.match(html, /href="\/design-service\/"/);
-    assert.match(html, /href="\/theater-quote\/"/);
+    assert.match(html, /<a class="path" href="\/theater\/">\s*<div class="ph"><img src="\/images\/theater-dedicated\.webp"/);
+    assert.equal(html.includes('/theater-quote/'), false);
     assert.match(html, /href="\/learn\/what-to-prewire-smart-home\/"/);
     assert.match(html, /The \$29 Layout Tool is for smart home planning only/);
     assert.match(html, /The Montgomery brothers started Tym in 2009; today Matt and Greg lead the company/);
