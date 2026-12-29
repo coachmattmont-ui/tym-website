@@ -123,6 +123,13 @@
     flex: 1;
     padding-bottom: 60px;
   }
+  .hp-field {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
   .form-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -387,6 +394,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <input type="tel" name="phone" id="phone" placeholder="Your phone number" required autocomplete="tel" inputmode="tel">
       </div>
 
+      <div class="hp-field" aria-hidden="true"><label for="website">Website</label><input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></div>
       <button type="submit" class="btn" id="submit-btn">Continue</button>
       <p class="fineprint">We respect your inbox. No spam, ever.</p>
     </form>
@@ -474,15 +482,16 @@ function isQualified(ready, budget, stage) {
 
 function buildSubmission(answers) {
   const qualified = isQualified(answers.ready, answers.budget, answers.stage);
-  const stageLabel = STAGE_LABELS[answers.stage] || answers.stage;
-  const body = new URLSearchParams({
-    'email_address':      answers.email,
-    'fields[first_name]': answers.firstName,
-    'fields[phone]':      answers.phone,
-    'fields[budget]':     answers.budget,
-    'fields[stage]':      stageLabel,
-    'fields[source]':     qualified ? 'Theater Qualified' : 'Theater Warm-Up'
-  }).toString();
+  const body = {
+    form: 'theater-quote',
+    name: answers.firstName,
+    email: answers.email,
+    phone: answers.phone,
+    ready: answers.ready,
+    budget: answers.budget,
+    stage: answers.stage,
+    website: answers.website || ''
+  };
   const redirectUrl = qualified
     ? CALENDLY_URL +
       '?name=' + encodeURIComponent(answers.firstName) +
@@ -495,6 +504,7 @@ function buildSubmission(answers) {
   return {
     qualified: qualified,
     kitFormId: qualified ? KIT_FORM_QUALIFIED : KIT_FORM_WARMUP,
+    url: '/api/site-lead',
     body: body,
     redirectUrl: redirectUrl
   };
@@ -537,7 +547,8 @@ document.getElementById('qualify-form').addEventListener('submit', async functio
     budget: q2.value,
     stage: q3.value,
     email: email,
-    phone: phone
+    phone: phone,
+    website: (this.querySelector('input[name="website"]') || {}).value || ''
   });
 
   // Meta Pixel — fire Lead when a prospect qualifies (before Calendly redirect)
@@ -545,17 +556,18 @@ document.getElementById('qualify-form').addEventListener('submit', async functio
     fbq('track', 'Lead', { content_name: 'Theater Qualifier' });
   }
 
-  // Fire-and-forget to the right Kit form (no-cors mode; submission works even though we can't read response)
   try {
-    await fetch('https://app.kit.com/forms/' + submission.kitFormId + '/subscriptions', {
+    const res = await fetch(submission.url, {
       method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: submission.body
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(submission.body)
     });
+    if (!res.ok) throw new Error('lead failed');
   } catch (err) {
-    // Even if Kit fails, continue with the redirect
-    console.error('Kit submission error:', err);
+    btn.disabled = false;
+    btn.textContent = 'Continue';
+    alert('The request did not go through. Try again in a moment.');
+    return;
   }
 
   window.location.href = submission.redirectUrl;

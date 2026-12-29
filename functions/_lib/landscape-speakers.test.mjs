@@ -46,13 +46,14 @@ test('landscape speakers page is indexable static HTML with the approved copy an
   assert.match(sitemap, /https:\/\/tymhomes\.com\/utah\/landscape-speakers\//);
 });
 
-test('yard form posts to the theater-quote Kit path with a landscape source and phone', () => {
+test('yard form posts to the same-origin lead function with a landscape source and phone', () => {
   assert.match(page, /id="l-phone"[^>]*type="tel"/);
-  assert.match(page, /KIT_FORM_ID = '9802227'/);
-  assert.match(page, /https:\/\/app\.kit\.com\/forms\/' \+ KIT_FORM_ID \+ '\/subscriptions/);
+  assert.match(page, /LEAD_URL = '\/api\/site-lead'/);
+  assert.match(page, /name="website"/);
   assert.equal(page.includes('action="#"'), false);
   assert.equal(page.includes('onsubmit="return false"'), false);
-  assert.equal(lead.kitUrl, 'https://app.kit.com/forms/9802227/subscriptions');
+  assert.equal(page.includes('app.kit.com/forms/'), false);
+  assert.equal(lead.leadUrl, '/api/site-lead');
   assert.equal(lead.isPlausiblePhone('(801) 555-0123'), true);
   assert.equal(lead.isPlausiblePhone('555'), false);
   const submission = lead.buildSubmission({
@@ -67,12 +68,12 @@ test('yard form posts to the theater-quote Kit path with a landscape source and 
     gear: 'none',
     when: 'asap'
   });
-  const fields = Object.fromEntries(new URLSearchParams(submission.body));
-  assert.equal(fields.email_address, 'ada@example.com');
-  assert.equal(fields['fields[first_name]'], 'Ada Lovelace');
-  assert.equal(fields['fields[phone]'], '(801) 555-0123');
-  assert.equal(fields['fields[source]'], 'Utah landscape speakers');
-  assert.equal(fields['fields[zip]'], 'Draper');
-  assert.match(fields['fields[quote_details]'], /Wired: Yes/);
-  assert.match(fields['fields[quote_details]'], /Photos selected: yard\.jpg/);
+  assert.equal(submission.url, '/api/site-lead');
+  assert.equal(submission.body.form, 'utah-landscape');
+  assert.equal(submission.body.email, 'ada@example.com');
+  assert.equal(submission.body.name, 'Ada Lovelace');
+  assert.equal(submission.body.phone, '(801) 555-0123');
+  assert.equal(submission.body.city, 'Draper');
+  assert.match(submission.details, /Wired: Yes/);
+  assert.match(submission.details, /Photos selected: yard\.jpg/);
 });
