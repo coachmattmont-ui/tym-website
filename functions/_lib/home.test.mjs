@@ -209,6 +209,9 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr/);
     assert.match(html, /<details>/);
     assert.match(html, /Utah Installations/);
+    assert.equal(html.includes('footer-note'), false);
+    assert.equal(html.includes('Local Utah pages are coming'), false);
+    assert.equal(html.includes('They stay out of the national top nav'), false);
   }
   const homeCss = fs.readFileSync(new URL('../../assets/homepage-apple.css', import.meta.url), 'utf8');
   assert.match(homeCss, /text-wrap:balance/);
