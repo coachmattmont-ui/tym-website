@@ -245,6 +245,24 @@ test('the shared warm-up form does not call a quote request a theater lead', () 
   assert.match(text, /Notes: Media room, already framed/);
 });
 
+test('Utah home theater signups on the warm-up form keep their own Slack source', () => {
+  const text = formatKitLead({
+    form: '9802227',
+    subscriber: payload({
+      budget: '',
+      source: 'Utah Home Theater Installation',
+      zip: 'Draper',
+      quote_details: 'Utah home theater installation | City/ZIP: Draper | Wired: Yes'
+    }).subscriber
+  }).text;
+  assert.match(text, /^\*New Utah home theater lead\*/);
+  assert.equal(text.includes('New theater lead'), false);
+  assert.equal(text.includes('New quote request'), false);
+  assert.match(text, /Source: https:\/\/tymhomes.com\/utah\/home-theater-installation\//);
+  assert.match(text, /City: Draper/);
+  assert.match(text, /Wired: Yes/);
+});
+
 test('a subscriber with no form is not labeled a theater lead', () => {
   const text = formatKitLead({
     subscriber: { id: 9, first_name: 'Ash', email_address: 'ash@example.com', fields: {} }
