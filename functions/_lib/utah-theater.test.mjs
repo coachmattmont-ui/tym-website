@@ -41,7 +41,9 @@ test('Utah home theater page is indexable static HTML with the approved copy and
   assert.equal(page.includes('href="/utah/home-theater-installation/"'), false);
   assert.match(sitemap, /https:\/\/tymhomes\.com\/utah\/home-theater-installation\//);
   assert.equal(theater.includes('/utah/home-theater-installation/'), false);
-  assert.equal(home.includes('href="/utah/home-theater-installation/"'), false);
+  assert.match(home, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);
+  assert.match(home, /href="\/utah\/landscape-speakers\/">Landscape Speakers</);
+  assert.equal(home.includes('class="soon"'), false);
 });
 
 test('the room form posts to the same Kit warm-up form as the theater quote path', () => {

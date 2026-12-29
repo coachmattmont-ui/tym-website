@@ -225,6 +225,9 @@ test('both homepage files keep the approved homepage', () => {
     assert.match(html, /phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr/);
     assert.match(html, /<details>/);
     assert.match(html, /Utah Installations/);
+    assert.match(html, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);
+    assert.match(html, /href="\/utah\/landscape-speakers\/">Landscape Speakers</);
+    assert.equal(html.includes('class="soon"'), false);
     assert.equal(html.includes('footer-note'), false);
     assert.equal(html.includes('Local Utah pages are coming'), false);
     assert.equal(html.includes('They stay out of the national top nav'), false);
