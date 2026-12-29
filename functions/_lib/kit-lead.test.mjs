@@ -217,6 +217,23 @@ test('quote tool signups get their own header', () => {
   assert.match(withPhone, /sam@example.com · \(801\) 555-0100/);
 });
 
+test('landscape speaker leads keep the warm-up form and get their own Slack label', () => {
+  const formatted = formatKitLead({
+    form: '9802227',
+    subscriber: payload({
+      source: 'Utah landscape speakers',
+      zip: 'Draper',
+      quote_details: 'Wired: Yes · Yard finished: Yes · Speakers: Need help picking'
+    }).subscriber
+  });
+  assert.equal(formatted.profile.kind, 'landscape');
+  assert.match(formatted.text, /^\*New Utah landscape speakers lead\*/);
+  assert.equal(formatted.text.includes('New theater lead'), false);
+  assert.match(formatted.text, /Interest: Utah landscape speakers/);
+  assert.match(formatted.text, /City: Draper/);
+  assert.match(formatted.text, /Source: https:\/\/tymhomes.com\/utah\/landscape-speakers\//);
+});
+
 test('the shared warm-up form does not call a quote request a theater lead', () => {
   const text = formatKitLead({
     form: '9802227',
@@ -394,8 +411,11 @@ test('form ids match the pages that post to Kit', () => {
   const bundle = read('../../free-bundle/index.html');
   const order = read('../../packages/aetherion-max/index.html');
   const notAFit = read('../../not-a-fit/index.html');
+  const landscape = read('../../utah/landscape-speakers/index.html');
   assert.match(theater, /KIT_FORM_QUALIFIED = '9802203'/);
   assert.match(theater, /KIT_FORM_WARMUP\s+= '9802227'/);
+  assert.match(landscape, /KIT_FORM_ID = '9802227'/);
+  assert.match(landscape, /Utah landscape speakers/);
   assert.match(quote, /KIT_FORM_ID = '10094626'/);
   assert.equal(guides.includes('KIT_FORM_ID'), false);
   assert.equal(guides.includes('10294616'), false);
