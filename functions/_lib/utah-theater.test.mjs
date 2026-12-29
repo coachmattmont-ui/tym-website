@@ -40,7 +40,7 @@ test('Utah home theater page is indexable static HTML with the approved copy and
   assert.match(page, /href="\/theater\/">Theaters</);
   assert.equal(page.includes('href="/utah/home-theater-installation/"'), false);
   assert.match(sitemap, /https:\/\/tymhomes\.com\/utah\/home-theater-installation\//);
-  assert.equal(theater.includes('/utah/home-theater-installation/'), false);
+  assert.match(theater, /href="\/utah\/home-theater-installation\/"/);
   assert.match(home, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);
   assert.match(home, /href="\/utah\/landscape-speakers\/">Landscape Speakers</);
   assert.equal(home.includes('class="soon"'), false);
