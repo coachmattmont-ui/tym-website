@@ -146,6 +146,24 @@ test('a filled honeypot returns success without alerting or writing to Kit', asy
   assert.equal(calls.length, 0);
 });
 
+test('a missing alert destination does not report success', async () => {
+  const { calls, fetchImpl } = capture();
+  const warns = [];
+  const orig = console.warn;
+  console.warn = (msg) => warns.push(String(msg));
+  try {
+    const res = await handleSiteLead(request(utahBody()), { KIT_API_KEY: 'kit_key' }, {
+      fetch: fetchImpl,
+      limiter: () => ({ ok: true })
+    });
+    assert.equal(res.status, 502);
+    assert.equal(calls.length, 0);
+    assert.match(warns.join('\n'), /No Quo or Slack destination configured/);
+  } finally {
+    console.warn = orig;
+  }
+});
+
 test('Quo is preferred when both follow-up settings are present', async () => {
   const { calls, fetchImpl } = capture();
   const res = await handleSiteLead(request(utahBody()), env({

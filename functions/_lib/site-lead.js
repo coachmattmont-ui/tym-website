@@ -286,8 +286,8 @@ export async function handleSiteLead(request, env, deps = {}) {
   }
 
   const alert = await deliverLeadAlert(env || {}, formatted, fetchImpl);
-  if (!alert.ok && alert.reason === 'alert_failed') {
-    return json(502, { error: 'alert_failed', message: 'The request did not go through. Try again in a moment.' });
+  if (!alert.ok) {
+    return json(502, { error: alert.reason || 'alert_failed', message: 'The request did not go through. Try again in a moment.' });
   }
 
   const kit = await upsertKitLead(env || {}, lead, packed, fetchImpl);
