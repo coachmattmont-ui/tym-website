@@ -12,6 +12,8 @@ html{scroll-behavior:smooth}
   .hp-home.mk .footer-grid{grid-template-columns:1.4fr 1fr 1fr;row-gap:32px}
 }
 @media (max-width:759px){
+  .hp-home.mk .footer-grid{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .hp-home.mk .footer-brand{grid-column:1 / -1}
   .hp-home.mk .footer-col a,.hp-home.mk .contact a{min-height:0;display:inline}
   .hp-home.mk .quote-btn{min-height:0;padding:11px 18px}
 }

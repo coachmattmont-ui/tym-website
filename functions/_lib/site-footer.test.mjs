@@ -61,7 +61,7 @@ test('every public HTML page uses the canonical footer', () => {
   const canonical = siteFooterHtml();
   const homepage = siteFooterHtml({ trackHp: true });
   const css = fs.readFileSync(path.join(ROOT, 'assets/site-footer.css'), 'utf8');
-  assert.match(css, /html body footer\.footer \.footer-grid/);
+  assert.match(css, /html body footer\.footer \.footer-grid\.footer-grid/);
   assert.match(css, /grid-template-columns:1\.5fr 1fr 1fr 1fr 1\.15fr/);
 
   for (const file of htmlFiles()) {
