@@ -299,7 +299,8 @@ test('both homepage files keep the approved homepage', () => {
   assert.equal(theater.includes('href="https://tymhomes.com/theater-quote/"'), false);
   assert.equal(/4\.\d\s*(Google|stars|rating)/i.test(theater), false);
   assert.match(theater, /Smart home &amp; theater design, Utah-based, delivered nationwide\./);
-  assert.equal(theater.includes('Utah Installations'), false);
+  assert.match(theater, /Utah Installations/);
+  assert.match(theater, /href="\/utah\/landscape-speakers\/">Utah Landscape Speakers</);
   assert.match(smartHome, /<title>Smart Home Design: Control and Lighting \| Tym<\/title>/);
   assert.match(smartHome, /rel="canonical" href="https:\/\/tymhomes.com\/smart-home\/"/);
   assert.match(smartHome, /images\/bocaraton\.webp/);
