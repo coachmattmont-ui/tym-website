@@ -1,0 +1,65 @@
+/* /smart-home/ hub. Load after home-apple.css, homepage-apple.css, and theater-hub-apple.css.
+   Shared hub layout lives in theater-hub-apple.css. These rules are smart-home only. */
+
+/* homepage-apple.css paints .check as a filled circle. Hub checkmarks are outline icons. */
+.hp-home.shub .check{background:none;border-radius:0;width:20px;height:20px}
+.hp-home.shub .check svg{width:20px;height:20px}
+
+.mk .split .fine{margin:16px 0 0;font-size:14px;line-height:1.5;color:#6E6E73;max-width:34em}
+.mk .qs{list-style:none;margin:6px 0 18px;padding:0;display:grid;gap:8px}
+.mk .qs li{font-size:19px;line-height:1.4;color:#1D1D1F;font-weight:500}
+
+/* Smart home hub mockup (v1). Same system as the theater hub, plus smart-home-only pieces. */
+
+/* Hero: the live /smart-home/ photo is bright, so the shade is a touch stronger for white text. */
+.mk.shub .sh-hero .hero-photo{object-position:50% 50%}
+.mk.shub .sh-hero .hero-shade{background:linear-gradient(180deg,rgba(8,10,14,.62) 0%,rgba(8,10,14,.50) 45%,rgba(8,10,14,.66) 100%)}
+.mk.shub .sh-hero h1{max-width:15em}
+
+/* Path card: iPad image sits on white */
+.mk.shub .pcard .ph.contain.pad{background:#fff;padding:22px}
+.mk.shub .pcard .ph.contain.pad img{box-shadow:none;border-radius:8px;width:100%;height:auto}
+
+/* Approach questions */
+.mk.shub .sh-qs{margin:22px 0 0}
+.mk.shub .hub-points{margin-top:24px}
+
+/* Experiences */
+.mk.shub .exp6{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 24px}
+.mk.shub .exp{min-width:0}
+.mk.shub .exp .ph{aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:#F5F5F7}
+.mk.shub .exp .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mk.shub .exp h3{margin:18px 0 6px;font-size:21px;font-weight:600;letter-spacing:-0.018em;line-height:1.25;color:#1D1D1F}
+.mk.shub .exp p{margin:0;font-size:16px;line-height:1.45;color:#6E6E73;max-width:26em}
+
+/* Layout Tool image */
+.mk.shub .split-media.contain{background:#fff;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:36px}
+.mk.shub .split-media.contain img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:10px}
+
+/* Guides: three cards */
+.mk.shub .guides3{grid-template-columns:repeat(3,1fr);max-width:980px;margin:0 auto}
+
+@media (max-width:1023px){
+  .mk.shub .exp6{grid-template-columns:repeat(2,1fr)}
+  .mk.shub .guides3{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:759px){
+  .mk.shub .sh-hero .hero-photo{object-position:62% 50%}
+  .mk.shub .sh-hero h1{font-size:38px;max-width:9em}
+  .mk.shub .sh-hero .sub{max-width:19em}
+  .mk.shub .exp6{grid-template-columns:1fr;gap:36px;max-width:440px;margin:0 auto}
+  .mk.shub .guides3{grid-template-columns:1fr}
+  .mk.shub .split-media.contain{padding:20px}
+}
+
+/* Mobile path card: let the landscape iPad image fill the narrow photo column */
+@media (max-width:759px){
+  .mk .pcard .ph.contain.pad{padding:8px}
+}
+
+/* iPad image has a black surround; scale it up so the Layout Tool reads at card size */
+.mk.shub .pcard .ph.contain.pad{overflow:hidden}
+.mk.shub .pcard .ph.contain.pad img{transform:scale(1.22)}
+@media (max-width:759px){
+  .mk.shub .pcard .ph.contain.pad img{transform:scale(1.5)}
+}

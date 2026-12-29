@@ -167,10 +167,15 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
 
   const smart = parseJsonLd(read('smart-home/index.html'), 'smart-home');
   const smartService = findByType(smart, 'Service')[0];
-  assert.equal(smartService.name, 'Smart Home & Lighting Design');
+  assert.equal(smartService.name, 'Smart Home Design, Planning, and Equipment');
   assert.equal(smartService.url, 'https://tymhomes.com/smart-home/');
   assert.equal(smartService.areaServed, 'US');
   assert.equal(smartService.provider['@id'], 'https://tymhomes.com/#organization');
+  const smartFaq = findByType(smart, 'FAQPage')[0];
+  assert.ok(smartFaq, 'smart-home page is missing FAQPage JSON-LD');
+  assert.equal(smartFaq.mainEntity.length, 6);
+  assert.equal(smartFaq.mainEntity[0].name, 'Where should I start if I don’t know what I want yet?');
+  assert.equal(findByType(smart, 'AggregateRating').length, 0);
 
   const design = parseJsonLd(read('design-service/index.html'), 'design-service');
   const designService = findByType(design, 'Service')[0];
