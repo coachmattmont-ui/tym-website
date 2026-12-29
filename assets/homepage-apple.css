@@ -193,16 +193,6 @@
 .hp-home .two-goals .n{font-size:14px;font-weight:600;color:#0066CC;padding-top:3px}
 .hp-home .story .link-arrow{margin-top:24px}
 
-.hp-home .proof-banner{
-  display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;
-  margin:-24px auto 48px;
-}
-.hp-home .rating-chip{
-  display:inline-flex;align-items:center;gap:8px;
-  background:#fff;border:1px solid #E8E8ED;border-radius:980px;padding:8px 16px;
-  font-size:15px;color:#1D1D1F;
-}
-.hp-home .rating-chip b{font-weight:600}
 .hp-home .reviews{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
 .hp-home .review{
   background:#fff;border-radius:24px;padding:32px;
@@ -322,7 +312,6 @@
   .hp-home .steps-cta .btn{width:100%}
   .hp-home .story-grid{grid-template-columns:1fr;gap:32px}
   .hp-home .story-photo{order:-1}
-  .hp-home .proof-banner{margin:-8px auto 32px}
   .hp-home .faq-wrap .sec-head h2{font-size:28px;max-width:14em}
   .hp-home .faq summary{font-size:17px;padding:16px 0;min-height:52px}
   .hp-home .faq .ans{padding:0 8px 20px 0;font-size:16px}
