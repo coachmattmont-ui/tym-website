@@ -40,7 +40,9 @@ test('landscape speakers page is indexable static HTML with the approved copy an
   assert.match(page, /\/assets\/utah-landscape-home\.css\?v=/);
   assert.match(page, /\/assets\/utah-landscape\.css\?v=/);
   assert.match(page, /href="\/theater\/">Theaters</);
-  assert.equal(page.includes('href="/utah/landscape-speakers/">Landscape'), false);
+  assert.match(page, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);
+  assert.match(page, /href="\/utah\/landscape-speakers\/">Landscape Speakers</);
+  assert.equal(page.includes('class="soon"'), false);
   assert.equal(/Google rating|\d\.\d\s*(?:\/\s*5|stars?|out of 5)/i.test(page), false);
   assert.equal(page.includes('4.1'), false);
   assert.match(sitemap, /https:\/\/tymhomes\.com\/utah\/landscape-speakers\//);
