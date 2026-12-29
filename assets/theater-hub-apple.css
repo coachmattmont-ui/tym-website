@@ -225,6 +225,7 @@ html{scroll-behavior:smooth}
 @media (max-width:759px){
   /* Live homepage-apple.css shrinks section titles to 26px. The approved hub mockup keeps the desktop clamp. */
   .hp-home.mk .sec-head h2{font-size:clamp(32px,3.8vw,52px);max-width:16em}
+  .hp-home.mk .faq-wrap .sec-head h2{font-size:28px;max-width:14em}
   .mk .hub-hero .hero-photo{object-position:50% 40%}
   .mk .hub-hero h1{font-size:38px;max-width:9.5em}
   .mk .hub-hero .sub{max-width:19em}
