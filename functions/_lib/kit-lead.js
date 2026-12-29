@@ -54,6 +54,13 @@ const QUOTE_REQUEST = {
   page: 'https://tymhomes.com/not-a-fit/',
   header: 'New quote request'
 };
+const LANDSCAPE = {
+  formId: '9802227',
+  kind: 'landscape',
+  label: 'Utah landscape speakers',
+  page: 'https://tymhomes.com/utah/landscape-speakers/',
+  header: 'New Utah landscape speakers lead'
+};
 const ESTIMATE = {
   formId: '10094626',
   kind: 'estimate',
@@ -218,6 +225,7 @@ export function resolveProfile(formParam, eventFormId, fields) {
     : (alias ? alias.profile : GENERIC);
   const source = field(fields, 'source');
   if (profile.formId === '9802227' && /quote request/i.test(source)) profile = QUOTE_REQUEST;
+  if (/utah landscape speakers/i.test(source)) profile = LANDSCAPE;
   return profile;
 }
 
@@ -245,6 +253,14 @@ function detailBits(profile, fields, budget) {
     return [
       budget.detail ? 'Budget: ' + budget.detail : '',
       source ? 'Interest: ' + source : '',
+      notes ? 'Notes: ' + notes : ''
+    ].filter(Boolean);
+  }
+  if (profile.kind === 'landscape') {
+    const city = field(fields, 'zip', 'zip_code', 'city');
+    return [
+      'Interest: Utah landscape speakers',
+      city ? 'City: ' + city : '',
       notes ? 'Notes: ' + notes : ''
     ].filter(Boolean);
   }
@@ -300,6 +316,7 @@ function needsLookup(profile, fields) {
   if (profile.kind === 'estimate') return !field(fields, 'estimate', 'estimate_text', 'range_text', 'package') || !field(fields, 'phone');
   if (profile.kind === 'package') return !field(fields, 'package') || !field(fields, 'phone');
   if (profile.kind === 'request') return !field(fields, 'source') && !field(fields, 'quote_details');
+  if (profile.kind === 'landscape') return !field(fields, 'phone') || !field(fields, 'quote_details', 'note', 'notes');
   return Object.keys(asFieldMap(fields)).length === 0;
 }
 
