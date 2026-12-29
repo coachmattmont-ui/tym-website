@@ -50,8 +50,8 @@ html body footer.footer .footer-bottom{margin-top:40px;padding-top:18px;border-t
   html body footer.footer .footer-col a,html body footer.footer .contact a{
     min-height:44px;display:inline-flex;align-items:center;
   }
-  html body footer.footer .footer-heading a{
-    min-height:44px;display:inline-flex;align-items:center;
+  html body footer.footer .footer-col .footer-heading a{
+    min-height:0;display:inline;
   }
   html body footer.footer .quote-btn{min-height:44px;padding:12px 18px}
 }
