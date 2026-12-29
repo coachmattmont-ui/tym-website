@@ -1,20 +1,5 @@
-/* /design-service/ sales letter. Load after home-apple.css and homepage-apple.css.
-   Rules are scoped to this page so other routes stay unchanged. */
-
-html{scroll-behavior:smooth}
-.hp-home.mk.dsh [id]{scroll-margin-top:64px}
-.hp-home.mk.dsh h1,.hp-home.mk.dsh h2,.hp-home.mk.dsh h3{text-wrap:balance}
-.hp-home.mk.dsh p,.hp-home.mk.dsh li,.hp-home.mk.dsh blockquote{text-wrap:pretty}
-
-/* Keep the live 4-column /design-service/ footer. homepage-apple.css is written for the 5-column homepage footer. */
-.hp-home.mk.dsh .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
-@media (max-width:1023px){
-  .hp-home.mk.dsh .footer-grid{grid-template-columns:1fr 1fr;gap:36px 24px}
-}
-@media (max-width:759px){
-  .hp-home.mk.dsh .footer-col a,.hp-home.mk.dsh .contact a{min-height:0;display:inline}
-  .hp-home.mk.dsh .quote-btn{min-height:0;padding:11px 18px}
-}
+/* /design-service/ sales letter. Load after home-apple.css, homepage-apple.css, and theater-hub-apple.css.
+   Shared hub layout lives in theater-hub-apple.css. These rules are design-service only. */
 
 /* Photo hero from the approved mockup */
 .mk.dsh .mk-hero{

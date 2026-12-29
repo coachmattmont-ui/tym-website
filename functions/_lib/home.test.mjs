@@ -326,7 +326,11 @@ test('both homepage files keep the approved homepage', () => {
   assert.match(workWithUs, /id="pricing"/);
   assert.match(workWithUs, /\/assets\/home-apple\.css\?v=/);
   assert.match(workWithUs, /\/assets\/homepage-apple\.css\?v=/);
+  assert.match(workWithUs, /\/assets\/theater-hub-apple\.css\?v=/);
   assert.match(workWithUs, /\/assets\/design-service-apple\.css\?v=/);
+  assert.match(workWithUs, /\/assets\/site-footer\.css/);
+  assert.match(workWithUs, /Utah Installations/);
+  assert.match(workWithUs, /href="\/utah\/landscape-speakers\/">Utah Landscape Speakers</);
   assert.equal(workWithUs.includes('/assets/service-apple.css'), false);
   assert.equal(workWithUs.includes('/assets/home.css'), false);
   assert.equal(workWithUs.includes('/assets/site.css'), false);
