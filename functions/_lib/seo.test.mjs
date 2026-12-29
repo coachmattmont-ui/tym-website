@@ -224,6 +224,16 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   assert.match(bundleRaw, /https:\/\/tymhomes\.com\/downloads\/prewire-quick-guide\.pdf/);
 });
 
+test('Utah home theater installation page publishes LocalBusiness and FAQ schema', () => {
+  const docs = parseJsonLd(read('utah/home-theater-installation/index.html'), 'utah-theater');
+  const businesses = findByType(docs, 'HomeAndConstructionBusiness');
+  assert.ok(businesses.length >= 1);
+  assert.equal(businesses[0].telephone, '+1-801-783-1958');
+  const faqs = findByType(docs, 'FAQPage');
+  assert.ok(faqs.length >= 1);
+  assert.match(read('sitemap.xml'), /https:\/\/tymhomes\.com\/utah\/home-theater-installation\//);
+});
+
 test('layout tool is indexable and private dashboards stay disallowed', () => {
   assert.equal(read('robots.txt').includes('Disallow: /layout'), false);
   assert.equal(read('robots.txt').includes('/layout-beta'), false);

@@ -1,0 +1,254 @@
+/* Utah home theater installation. Load after home-apple.css and homepage-apple.css.
+   All rules are scoped to this page so other routes stay unchanged. */
+
+.utah-ht .lp-hero .hero-copy{max-width:1040px}
+.utah-ht .lp-hero h1{max-width:13em}
+.utah-ht .lp-hero .sub{max-width:34em}
+.utah-ht .lp-eyebrow{
+  margin:0 0 18px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.88);text-shadow:0 1px 12px rgba(0,0,0,.5);
+}
+.utah-ht .lp-hero .mk-since{letter-spacing:.02em;text-transform:none;font-size:15px}
+.utah-ht .lp-hero .mk-since a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.5)}
+.utah-ht .lp-theater .hero-photo{object-position:50% 50%}
+
+.utah-ht h1,.utah-ht h2,.utah-ht h3{text-wrap:balance}
+.utah-ht p,.utah-ht li,.utah-ht blockquote{text-wrap:pretty}
+
+.utah-ht .mk-hero{
+  position:relative;min-height:min(860px,100vh) !important;display:flex !important;
+  align-items:center;justify-content:center;overflow:hidden;background:#0b0d10;color:#fff;text-align:center;
+  padding:0;
+}
+.utah-ht .mk-hero .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.utah-ht .mk-hero .hero-shade{position:absolute;inset:0;background:
+  radial-gradient(ellipse 60% 62% at 50% 48%,rgba(6,9,14,.62) 0%,rgba(6,9,14,.46) 55%,rgba(6,9,14,.30) 100%),
+  linear-gradient(180deg,rgba(6,9,14,.55) 0%,rgba(6,9,14,.22) 30%,rgba(6,9,14,.26) 70%,rgba(6,9,14,.55) 100%)}
+.utah-ht .mk-hero .hero-copy{
+  position:relative;z-index:1;padding:128px 24px 80px;max-width:980px;width:100%;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+.utah-ht .mk-hero h1{
+  margin:0;max-width:12em;
+  font-size:clamp(48px,5.6vw,80px);font-weight:600;line-height:1.05;letter-spacing:-0.03em;
+  color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.45);text-wrap:balance;
+}
+.utah-ht .mk-hero .sub{
+  margin:24px auto 0;max-width:30em;
+  font-size:clamp(19px,1.7vw,24px);font-weight:400;line-height:1.35;letter-spacing:-0.012em;
+  color:rgba(255,255,255,.94);text-shadow:0 1px 18px rgba(0,0,0,.55);text-wrap:balance;
+}
+.utah-ht .mk-actions{margin-top:40px;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
+.utah-ht .btn-light{background:#fff;color:#1D1D1F;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.utah-ht .btn-ghost{
+  color:#fff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.utah-ht .btn-ghost:hover{background:rgba(255,255,255,.22)}
+.utah-ht .mk-since{
+  margin-top:28px;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.86);text-shadow:0 1px 12px rgba(0,0,0,.5);
+}
+.utah-ht .mk-steps .step{padding:36px 32px}
+.utah-ht .mk-quiet{margin-top:40px;text-align:center;font-size:16px;color:#6E6E73}
+.utah-ht .final h2{max-width:16em;margin:0 auto}
+.utah-ht .mk-actions-center{margin-top:36px}
+
+.utah-ht .fit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.utah-ht .fit{background:#fff;border-radius:24px;padding:36px 32px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.05);outline:1px solid rgba(0,0,0,.05);outline-offset:-1px}
+.utah-ht .sec:not(.sec-alt) .fit{background:#F5F5F7;box-shadow:none}
+.utah-ht .fit .q{font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1.25;color:#1D1D1F;margin:0 0 12px}
+.utah-ht .fit p{font-size:17px;line-height:1.5;color:#424245;margin:0}
+.utah-ht .fit-foot{margin:40px auto 0;max-width:40em;text-align:center;font-size:17px;line-height:1.5;color:#424245}
+
+.utah-ht .lp-steps{grid-template-columns:repeat(4,1fr) !important}
+.utah-ht .lp-steps .step{padding:32px 26px}
+.utah-ht .lp-steps .step h3{font-size:21px}
+.utah-ht .step-out{margin:28px auto 0;max-width:44em;text-align:center;font-size:16px;line-height:1.55;color:#6E6E73}
+
+.utah-ht .oneday{background:#1D1D1F;color:#fff;padding:120px 0}
+.utah-ht .oneday-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.utah-ht .oneday .eyebrow{color:#A1A1A6}
+.utah-ht .oneday h2{font-size:clamp(36px,3.8vw,52px);font-weight:600;line-height:1.12;letter-spacing:-0.03em;color:#fff;margin:0 0 24px;max-width:13em}
+.utah-ht .oneday p{font-size:19px;line-height:1.55;color:rgba(255,255,255,.82);margin:0 0 16px}
+.utah-ht .oneday .big{margin-top:32px;font-size:clamp(24px,2.2vw,30px);font-weight:600;letter-spacing:-0.02em;color:#fff;line-height:1.25}
+.utah-ht .oneday figure{margin:0;border-radius:24px;overflow:hidden}
+.utah-ht .oneday figure img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;height:auto}
+
+.utah-ht .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.utah-ht .tier{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.05);outline:1px solid rgba(0,0,0,.05);outline-offset:-1px}
+.utah-ht .tier .ph{aspect-ratio:4/3;overflow:hidden;background:#F5F5F7}
+.utah-ht .tier .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.utah-ht .tier .body{padding:28px 30px 32px}
+.utah-ht .tier .lvl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0066CC}
+.utah-ht .tier h3{font-size:24px;font-weight:600;letter-spacing:-0.02em;margin:8px 0 8px;color:#1D1D1F}
+.utah-ht .tier .for{font-size:17px;line-height:1.45;color:#424245;margin:0 0 18px}
+.utah-ht .tier ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.utah-ht .tier li{display:flex;gap:10px;font-size:16px;line-height:1.4;color:#1D1D1F}
+.utah-ht .tier li .check{flex:none;width:18px;height:18px;margin-top:2px}
+.utah-ht .tier li .check svg{width:18px;height:18px}
+.utah-ht .tiers-foot{margin:36px auto 0;text-align:center;font-size:17px;color:#424245}
+
+.utah-ht .incl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 32px}
+.utah-ht .incl li{font-size:17px;line-height:1.5;color:#424245;display:flex;gap:12px}
+.utah-ht .incl li .check{flex:none;width:20px;height:20px;margin-top:3px}
+.utah-ht .incl li .check svg{width:20px;height:20px}
+.utah-ht .incl li b{color:#1D1D1F;font-weight:600}
+
+.utah-ht .notyet{max-width:760px;margin:0 auto;text-align:center;background:#F5F5F7;border-radius:28px;padding:56px 48px}
+.utah-ht .notyet h2{font-size:clamp(30px,3vw,40px);font-weight:600;letter-spacing:-0.03em;line-height:1.15;margin:0 0 16px;color:#1D1D1F}
+.utah-ht .notyet p{font-size:19px;line-height:1.55;color:#424245;margin:0 auto;max-width:32em}
+
+.utah-ht .areas{display:grid;grid-template-columns:340px 1fr;gap:64px;align-items:center}
+.utah-ht .areas .map svg{width:100%;height:auto;display:block}
+.utah-ht .areas h2{font-size:clamp(32px,3.4vw,46px);font-weight:600;line-height:1.15;letter-spacing:-0.03em;margin:0 0 16px;color:#1D1D1F}
+.utah-ht .areas .intro{font-size:19px;line-height:1.5;color:#424245;margin:0 0 28px}
+.utah-ht .counties{display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}
+.utah-ht .county b{display:block;font-size:17px;color:#1D1D1F;margin-bottom:4px}
+.utah-ht .county span{font-size:15px;line-height:1.5;color:#6E6E73}
+.utah-ht .areas .after{margin:28px 0 0;font-size:16px;color:#424245}
+.utah-ht .areas .after a{color:#0066CC}
+
+.utah-ht .form-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.utah-ht .form-grid h2{font-size:clamp(32px,3.4vw,46px);font-weight:600;line-height:1.15;letter-spacing:-0.03em;margin:0 0 16px;color:#1D1D1F}
+.utah-ht .form-grid .intro{font-size:19px;line-height:1.5;color:#424245;margin:0 0 24px}
+.utah-ht .pts{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:12px}
+.utah-ht .pts li{display:flex;gap:12px;font-size:17px;line-height:1.45;color:#1D1D1F}
+.utah-ht .pts li .check{flex:none;width:20px;height:20px;margin-top:3px}
+.utah-ht .pts li .check svg{width:20px;height:20px}
+.utah-ht .contact-line{font-size:16px;color:#424245}
+.utah-ht .contact-line a{color:#0066CC}
+.utah-ht .form{background:#fff;border-radius:28px;padding:40px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 40px rgba(0,0,0,.07);outline:1px solid rgba(0,0,0,.05);outline-offset:-1px}
+.utah-ht .form h3{font-size:24px;font-weight:600;letter-spacing:-0.02em;margin:0 0 4px}
+.utah-ht .form .fh{font-size:14px;color:#6E6E73;margin:0 0 24px}
+.utah-ht .form fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+.utah-ht .form legend{font-size:15px;font-weight:600;color:#1D1D1F;margin-bottom:10px;padding:0}
+.utah-ht .choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.utah-ht .choices.c3{grid-template-columns:repeat(3,1fr)}
+.utah-ht .choice{position:relative;display:block;cursor:pointer}
+.utah-ht .choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.utah-ht .choice span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 10px;border-radius:12px;border:1px solid #D2D2D7;background:#fff;font-size:15px;color:#1D1D1F;line-height:1.25}
+.utah-ht .choice input:checked+span{border-color:#0066CC;background:#F0F6FF;box-shadow:inset 0 0 0 1px #0066CC}
+.utah-ht .choice input:focus-visible+span{outline:3px solid rgba(0,102,204,.35);outline-offset:2px}
+.utah-ht .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.utah-ht .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.utah-ht .field.full{grid-column:1/-1}
+.utah-ht .field label,.utah-ht .field .lbl{font-size:14px;font-weight:500;color:#424245}
+.utah-ht .field input,.utah-ht .field textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid #D2D2D7;background:#fff;color:#1D1D1F;width:100%;box-sizing:border-box}
+.utah-ht .field textarea{min-height:90px;resize:vertical}
+.utah-ht .upload{display:flex;align-items:center;gap:10px;padding:14px;border:1px dashed #B8B8BE;border-radius:12px;color:#424245;font-size:15px;background:#FAFAFC;cursor:pointer}
+.utah-ht .upload svg{width:20px;height:20px;flex:none}
+.utah-ht .upload small{color:#6E6E73}
+.utah-ht .upload input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.utah-ht .form .btn{margin-top:24px;width:100%;border:0;cursor:pointer;font-family:inherit}
+.utah-ht .form .fine{margin:12px 0 0;font-size:13px;color:#6E6E73;text-align:center}
+.utah-ht .form-error{margin:12px 0 0;font-size:14px;color:#B42318;text-align:center}
+.utah-ht .form-success{padding:12px 0 4px}
+.utah-ht .form-success h3{margin:0 0 10px}
+.utah-ht .form-success p{margin:0;font-size:17px;line-height:1.5;color:#424245}
+.utah-ht .form-success a{color:#0066CC}
+
+.utah-ht .cross{padding:40px 0;background:#fff;border-top:1px solid #EDEDF0}
+.utah-ht .cross .wrap{display:flex;justify-content:center;gap:12px 40px;flex-wrap:wrap;font-size:16px;color:#424245}
+.utah-ht .cross a{color:#0066CC}
+
+.utah-ht .reviews-lp{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.utah-ht .mk-review-side{display:grid;gap:24px}
+.utah-ht .mk-stars{color:#F5B301;font-size:18px;letter-spacing:2px;margin-bottom:10px}
+.utah-ht .review blockquote+blockquote{margin-top:12px}
+.utah-ht .side-photo{margin:0;border-radius:24px;overflow:hidden}
+.utah-ht .side-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+
+.utah-ht .split-incl{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.utah-ht .split-incl .story-photo img{aspect-ratio:4/3;object-fit:cover}
+.utah-ht .incl.one{grid-template-columns:1fr}
+.utah-ht .brand-row .paradigm{font-weight:700;letter-spacing:.12em;font-size:20px;color:#6E6E73}
+
+.utah-ht .lp-hero .mk-since{white-space:nowrap}
+.utah-ht .lp-steps.lp-steps-3{grid-template-columns:repeat(3,1fr) !important}
+.utah-ht .lp-steps-3 + .step-out{font-size:19px;font-weight:500;color:#424245;margin-top:32px}
+.utah-ht .brand-row.lp-brands{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 20px;align-items:center;justify-items:center;margin-top:24px}
+.utah-ht .brand-row.lp-brands .wm{font-size:18px;white-space:nowrap;text-align:center;color:#6E6E73}
+.utah-ht .brand-row.lp-brands .jvc{font-size:21px}
+.utah-ht .brand-row.lp-brands .sonos,.utah-ht .brand-row.lp-brands .paradigm{font-size:16px;letter-spacing:.08em}
+.utah-ht .brand-row.lp-brands .si{font-size:14px;letter-spacing:.04em}
+.utah-ht .brand-row.lp-brands .anthem{font-weight:700;letter-spacing:.06em;font-size:17px}
+.utah-ht .brand-row.lp-brands .kaleidescape{font-weight:600;letter-spacing:.06em;font-size:16px}
+.utah-ht .brand-row.lp-brands .awol{font-weight:800;letter-spacing:.08em}
+.utah-ht .brand-row.lp-brands .epson{font-weight:800;letter-spacing:.02em;font-size:21px}
+.utah-ht .brand-row.lp-brands .draper{font-size:17px}
+
+.utah-ht main a[href^="tel:"]{white-space:nowrap}
+.utah-ht .fit-foot a,.utah-ht .contact-line a{white-space:nowrap}
+.utah-ht .nowrap{white-space:nowrap}
+.utah-ht main .after a.phone-inline{white-space:normal}
+
+/* Theater footer is four columns. homepage-apple.css expects five on .hp-home. */
+.utah-ht .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+
+.utah-ht .eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6E6E73;margin:0 0 14px}
+.utah-ht .sec-head .eyebrow{margin-bottom:12px}
+
+@media (max-width:1023px){
+  .utah-ht .lp-steps{grid-template-columns:repeat(2,1fr) !important}
+  .utah-ht .fit-grid,.utah-ht .tiers{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  .utah-ht .oneday-grid,.utah-ht .form-grid,.utah-ht .areas{grid-template-columns:1fr;gap:40px}
+  .utah-ht .areas .map{max-width:320px}
+  .utah-ht .reviews-lp{grid-template-columns:1fr}
+  .utah-ht .split-incl{grid-template-columns:1fr;gap:36px}
+  .utah-ht .brand-row.lp-brands{grid-template-columns:repeat(5,1fr);gap:24px 10px}
+  .utah-ht .footer-grid{grid-template-columns:1.4fr 1fr 1fr;row-gap:32px}
+}
+@media (min-width:760px) and (max-width:1279px){
+  .utah-ht .brand-row.lp-brands{grid-template-columns:1fr 1.25fr 1fr 1fr 1.1fr;gap:22px 8px}
+  .utah-ht .brand-row.lp-brands .si{font-size:12px;letter-spacing:.01em}
+  .utah-ht .brand-row.lp-brands .kaleidescape{font-size:14px;letter-spacing:.02em}
+}
+@media (max-width:759px){
+  .utah-ht .mk-hero{min-height:720px !important;align-items:flex-end}
+  .utah-ht .mk-hero .hero-photo{object-position:56% 50%}
+  .utah-ht .mk-hero .hero-shade{background:
+    linear-gradient(180deg,rgba(6,9,14,.50) 0%,rgba(6,9,14,.22) 26%,rgba(6,9,14,.58) 56%,rgba(6,9,14,.88) 100%)}
+  .utah-ht .mk-hero .hero-copy{padding:300px 22px 56px}
+  .utah-ht .mk-hero h1{font-size:40px;line-height:1.06;max-width:9em}
+  .utah-ht .mk-hero .sub{margin-top:18px;font-size:19px;max-width:20em}
+  .utah-ht .mk-actions{margin-top:30px;flex-direction:column;gap:12px;width:100%}
+  .utah-ht .mk-actions .btn{width:100%;max-width:320px}
+  .utah-ht .mk-since{margin-top:22px}
+  .utah-ht .sec{padding:76px 0}
+  .utah-ht .sec-head{margin-bottom:36px}
+  .utah-ht .sec-head p{font-size:17px}
+  .utah-ht .final{padding:84px 0}
+  .utah-ht .lp-hero{min-height:760px !important}
+  .utah-ht .lp-hero h1{font-size:38px;max-width:9.5em}
+  .utah-ht .lp-hero .sub{font-size:18px}
+  .utah-ht .lp-eyebrow{font-size:12px;margin-bottom:14px}
+  .utah-ht .lp-theater .hero-photo{object-position:62% 50%}
+  .utah-ht .lp-steps{grid-template-columns:1fr !important}
+  .utah-ht .fit{padding:28px 24px}
+  .utah-ht .oneday{padding:76px 0}
+  .utah-ht .oneday p{font-size:17px}
+  .utah-ht .incl{grid-template-columns:1fr}
+  .utah-ht .notyet{padding:40px 24px}
+  .utah-ht .notyet p{font-size:17px}
+  .utah-ht .counties{grid-template-columns:1fr}
+  .utah-ht .form{padding:28px 20px}
+  .utah-ht .choices,.utah-ht .choices.c3{grid-template-columns:1fr 1fr}
+  .utah-ht .fields{grid-template-columns:1fr}
+  .utah-ht .lp-steps.lp-steps-3{grid-template-columns:1fr !important}
+  .utah-ht .brand-row.lp-brands{grid-template-columns:repeat(2,1fr);gap:24px 16px;margin-top:20px}
+  .utah-ht .brand-row.lp-brands .si{font-size:12px;letter-spacing:.01em}
+  .utah-ht .brand-row.lp-brands .kaleidescape{font-size:14px;letter-spacing:.02em}
+  .utah-ht .brand-row.lp-brands .sony{order:1}
+  .utah-ht .brand-row.lp-brands .jvc{order:2}
+  .utah-ht .brand-row.lp-brands .draper{order:3}
+  .utah-ht .brand-row.lp-brands .sonos{order:4}
+  .utah-ht .brand-row.lp-brands .anthem{order:5}
+  .utah-ht .brand-row.lp-brands .awol{order:6}
+  .utah-ht .brand-row.lp-brands .si{order:7}
+  .utah-ht .brand-row.lp-brands .epson{order:8}
+  .utah-ht .brand-row.lp-brands .paradigm{order:9}
+  .utah-ht .brand-row.lp-brands .kaleidescape{order:10}
+  .utah-ht .footer-grid{grid-template-columns:1fr 1fr;gap:32px 24px}
+  .utah-ht .footer-brand{grid-column:1 / -1}
+}
