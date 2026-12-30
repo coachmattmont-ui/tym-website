@@ -5,10 +5,6 @@ import test from 'node:test';
 const DEST = '/learn/what-to-prewire-smart-home/';
 const THEATER_WIRE_DEST = '/learn/how-to-wire-a-home-theater/';
 const PREWIRE_PATHS = [
-  '/how-to-prewire-distributed-home-audio',
-  '/how-to-prewire-distributed-home-audio/',
-  '/how-to-prewire-video-distribution',
-  '/how-to-prewire-video-distribution/',
   '/how-to-prewire-everything-else',
   '/how-to-prewire-everything-else/',
   '/how-to-prewire-your-smart-home-ebook',
@@ -38,7 +34,27 @@ const REVIVED_PATHS = [
   '/how-to-prewire-surveillance-cameras',
   '/how-to-prewire-surveillance-cameras/',
   '/how-to-prewire-home-security',
-  '/how-to-prewire-home-security/'
+  '/how-to-prewire-home-security/',
+  '/how-much-does-a-smart-home-system-cost',
+  '/how-much-does-a-smart-home-system-cost/',
+  '/control4-vs-savant-which-is-better',
+  '/control4-vs-savant-which-is-better/',
+  '/audio-zones-vs-rooms',
+  '/audio-zones-vs-rooms/',
+  '/can-you-install-a-smart-home-in-an-existing-home',
+  '/can-you-install-a-smart-home-in-an-existing-home/',
+  '/how-to-prewire-distributed-home-audio',
+  '/how-to-prewire-distributed-home-audio/',
+  '/how-to-prewire-video-distribution',
+  '/how-to-prewire-video-distribution/',
+  '/why-its-best-to-keep-home-audio-and-surround-systems-separate',
+  '/why-its-best-to-keep-home-audio-and-surround-systems-separate/',
+  '/what-is-video-distribution',
+  '/what-is-video-distribution/',
+  '/home-theater/4k-ultra-hd-blu-rays',
+  '/home-theater/4k-ultra-hd-blu-rays/',
+  '/how-to-add-amazon-alexa-to-a-control4-system',
+  '/how-to-add-amazon-alexa-to-a-control4-system/'
 ];
 
 function parseRedirects() {
