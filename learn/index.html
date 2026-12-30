@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/home-apple.css?v=herobalance1">
-<link rel="stylesheet" href="/assets/blog-apple.css?v=herobalance1">
+<link rel="stylesheet" href="/assets/home-apple.css?v=learnhub1">
+<link rel="stylesheet" href="/assets/blog-apple.css?v=learnhub1">
 
 <!-- Meta Pixel Code -->
 <script>
@@ -47,7 +47,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
 <!-- End Google tag -->
 <!-- PostHog -->
 <script>
-!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only'});
 </script>
 <!-- End PostHog -->
@@ -156,22 +156,26 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 <section class="learn-hero" aria-labelledby="ln-h">
   <p class="eyebrow">Guides &amp; Articles</p>
   <h1 id="ln-h">Learn</h1>
-  <p class="sub">Straight answers on home theater, media rooms, and smart home planning, with real prices.</p>
+  <p class="sub">Straight answers on home theater, media rooms, and smart&nbsp;home planning, with real prices.</p>
+  <form class="learn-search" role="search" action="/learn/" method="get">
+    <label class="visually-hidden" for="learn-search">Search guides</label>
+    <input id="learn-search" name="q" type="search" placeholder="Search guides, wiring, costs…" autocomplete="off" enterkeyhint="search">
+  </form>
   <div class="learn-filters" role="group" aria-label="Filter by topic">
-    <button type="button" data-topic="All" aria-pressed="true">All</button>
-    <button type="button" data-topic="MicroLED" aria-pressed="false">MicroLED</button>
-    <button type="button" data-topic="Custom Theaters" aria-pressed="false">Custom Theaters</button>
-    <button type="button" data-topic="Media Rooms" aria-pressed="false">Media Rooms</button>
-    <button type="button" data-topic="Smart Home" aria-pressed="false">Smart Home</button>
+    <button type="button" data-category="All" aria-pressed="true">All</button>
+    <button type="button" data-category="Home Theater" aria-pressed="false">Home Theater</button>
+    <button type="button" data-category="Prewire &amp; Wiring" aria-pressed="false">Prewire &amp; Wiring</button>
+    <button type="button" data-category="Smart Home &amp; Audio" aria-pressed="false">Smart Home &amp; Audio</button>
+    <button type="button" data-category="Costs &amp; Pricing" aria-pressed="false">Costs &amp; Pricing</button>
   </div>
 </section>
 
 <section class="learn-feat">
   <div class="wrap">
-    <a class="feat-card" href="/learn/how-to-wire-a-home-theater/" data-topic="Custom Theaters">
+    <a class="feat-card" href="/learn/how-to-wire-a-home-theater/" data-learn-featured data-category="Home Theater|Prewire &amp; Wiring|Costs &amp; Pricing" data-keywords="wire wiring speaker wire subwoofer projector microled hdmi cat6 cost costs theater home theater">
       <div class="ph"><img src="/images/learn/hero-prewire.webp" alt="Home theater prewire with ceiling speaker wires hanging from a coffered ceiling during construction" width="1600" height="1200"></div>
       <div class="copy">
-        <p class="meta">Latest · Custom Theaters · Dec 30, 2026 · 9 min</p>
+        <p class="meta">Latest · Dec 30, 2026 · 9 min</p>
         <h2>How to Wire a Home Theater (and What the Wire Costs)</h2>
         <p>Learn how to wire a home theater, from speaker wire and subwoofers to projectors and MicroLED. See what each wire costs and which ones we use.</p>
         <span class="go">Read article ›</span>
@@ -180,36 +184,82 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </section>
 
-<section class="learn-topics" aria-labelledby="all-h">
-  <div class="wrap">
-    <h2 id="all-h">Read by topic.</h2>
-    <div class="learn-grid" id="learn-grid" data-visible="4">
-      <a class="learn-card" href="/learn/what-to-prewire-smart-home/" data-topic="Smart Home">
-        <div class="th"><img src="/images/learn/prewire-2027/framing-prewire.jpg" alt="Open wood framing on a home under construction, before the walls and ceiling are closed" loading="lazy"></div>
-        <p class="meta">Smart Home · Dec 26, 2026 · 7 min</p>
-        <h3>What to Prewire in Your Smart Home in 2027</h3>
-        <p>My yearly list of what I'd wire in a smart home. Network, TVs, speakers, cameras, shades, and more.</p>
-      </a>
-      <a class="learn-card" href="/learn/whats-next-for-tym/" data-topic="Studio Notes">
-        <div class="th"><img src="/images/learn/smarthome-brothers-back.webp" alt="The SmartHome Brothers back with a stack of TruAudio landscape speaker boxes" loading="lazy"></div>
-        <p class="meta">Studio Notes · Aug 15, 2026 · 2 min</p>
-        <h3>We took a few years off. Now we're back.</h3>
-        <p>Where we've been, why we paused, and what's next: simpler, more fun, and all about sharing with you.</p>
-      </a>
-      <a class="learn-card" href="/learn/awol-ust-projector-cost/" data-topic="Media Rooms">
-        <div class="th"><img src="/images/theater-loft.webp" alt="AWOL ultra short throw projector media room setup" loading="lazy"></div>
-        <p class="meta">Media Rooms · Sep 7, 2026 · 6 min</p>
-        <h3>What does an AWOL ultra short throw projector cost?</h3>
-        <p>A big screen without construction: real 2026 prices for projector, floor-rise screen, surround, and cabinet.</p>
-      </a>
-      <a class="learn-card" href="/home-theater-surround-sound/dolby-atmos/" data-topic="Custom Theaters">
-        <div class="th"><img src="/images/learn/prewire-2027/theater-star-ceiling.jpg" alt="Dedicated home theater with in-ceiling speakers and a star-lit ceiling" loading="lazy"></div>
-        <p class="meta">Custom Theaters · Dec 25, 2026 · 6 min</p>
-        <h3>Dolby Atmos speaker placement: 5.1.2, 5.1.4 and 5.2.4</h3>
-        <p>What the numbers mean, where each speaker goes, and how to plan Atmos before the drywall goes up.</p>
-      </a>
+<section class="learn-browse" aria-labelledby="all-h">
+  <div class="wrap learn-layout">
+    <aside class="learn-side" aria-label="Browse guides by topic">
+      <div class="learn-side-block">
+        <p class="learn-side-label">Topics</p>
+        <div class="learn-side-topics" role="group" aria-label="Topic directory">
+          <button type="button" data-category="All" aria-pressed="true">All guides <span>5</span></button>
+          <button type="button" data-category="Home Theater" aria-pressed="false">Home Theater <span>3</span></button>
+          <button type="button" data-category="Prewire &amp; Wiring" aria-pressed="false">Prewire &amp; Wiring <span>2</span></button>
+          <button type="button" data-category="Smart Home &amp; Audio" aria-pressed="false">Smart Home &amp; Audio <span>1</span></button>
+          <button type="button" data-category="Costs &amp; Pricing" aria-pressed="false">Costs &amp; Pricing <span>2</span></button>
+          <button type="button" data-category="Studio Notes" aria-pressed="false">Studio Notes <span>1</span></button>
+        </div>
+      </div>
+      <div class="learn-side-block">
+        <p class="learn-side-label">All guides</p>
+        <ul class="learn-jump">
+          <li><a href="/learn/how-to-wire-a-home-theater/">How to Wire a Home Theater</a></li>
+          <li><a href="/learn/what-to-prewire-smart-home/">What to Prewire in Your Smart Home</a></li>
+          <li><a href="/home-theater-surround-sound/dolby-atmos/">Dolby Atmos speaker placement</a></li>
+          <li><a href="/learn/awol-ust-projector-cost/">AWOL ultra short throw projector cost</a></li>
+          <li><a href="/learn/whats-next-for-tym/">What's Next for Tym</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="learn-main">
+      <div class="learn-toolbar">
+        <h2 id="all-h">All guides</h2>
+        <p class="learn-count" id="learn-count" aria-live="polite">5 guides</p>
+      </div>
+
+      <!--
+        Add a new Learn card:
+        1. Copy one learn-card block below and paste it at the top of #learn-grid.
+        2. Set href, image, title, excerpt, and the meta date.
+        3. Set data-category to one or more of:
+           Home Theater | Prewire & Wiring | Smart Home & Audio | Costs & Pricing | Studio Notes
+           Separate multiple categories with |
+        4. Set data-keywords to extra search terms (wiring, costs, Atmos, and so on).
+        5. Add a matching <li><a href="..."> title</a></li> in the sidebar .learn-jump list.
+        6. Update the topic counts, JSON-LD ItemList, and sitemap.xml.
+        Keep every card and href in this static HTML file so Google can crawl it.
+      -->
+      <div class="learn-grid" id="learn-grid" data-visible="4">
+        <a class="learn-card" href="/learn/what-to-prewire-smart-home/" data-learn-card data-category="Prewire &amp; Wiring|Smart Home &amp; Audio" data-keywords="prewire pre-wire smart home network tv speakers cameras shades 2027 wiring">
+          <div class="th"><img src="/images/learn/prewire-2027/framing-prewire.jpg" alt="Open wood framing on a home under construction, before the walls and ceiling are closed" loading="lazy"></div>
+          <p class="meta">Prewire &amp; Wiring · Dec 26, 2026 · 7 min</p>
+          <h3>What to Prewire in Your Smart Home in 2027</h3>
+          <p>My yearly list of what I'd wire in a smart home. Network, TVs, speakers, cameras, shades, and more.</p>
+        </a>
+        <a class="learn-card" href="/home-theater-surround-sound/dolby-atmos/" data-learn-card data-category="Home Theater" data-keywords="dolby atmos 5.1.2 5.1.4 5.2.4 speakers placement surround sound theater">
+          <div class="th"><img src="/images/learn/prewire-2027/theater-star-ceiling.jpg" alt="Dedicated home theater with in-ceiling speakers and a star-lit ceiling" loading="lazy"></div>
+          <p class="meta">Home Theater · Dec 25, 2026 · 6 min</p>
+          <h3>Dolby Atmos speaker placement: 5.1.2, 5.1.4 and 5.2.4</h3>
+          <p>What the numbers mean, where each speaker goes, and how to plan Atmos before the drywall goes up.</p>
+        </a>
+        <a class="learn-card" href="/learn/awol-ust-projector-cost/" data-learn-card data-category="Home Theater|Costs &amp; Pricing" data-keywords="awol ust ultra short throw projector cost costs price screen surround cabinet media room">
+          <div class="th"><img src="/images/theater-loft.webp" alt="AWOL ultra short throw projector media room setup" loading="lazy"></div>
+          <p class="meta">Costs &amp; Pricing · Sep 7, 2026 · 6 min</p>
+          <h3>What does an AWOL ultra short throw projector cost?</h3>
+          <p>A big screen without construction: real 2026 prices for projector, floor-rise screen, surround, and cabinet.</p>
+        </a>
+        <a class="learn-card" href="/learn/whats-next-for-tym/" data-learn-card data-category="Studio Notes" data-keywords="tym smart home brothers back studio notes update">
+          <div class="th"><img src="/images/learn/smarthome-brothers-back.webp" alt="The SmartHome Brothers back with a stack of TruAudio landscape speaker boxes" loading="lazy"></div>
+          <p class="meta">Studio Notes · Aug 15, 2026 · 2 min</p>
+          <h3>We took a few years off. Now we're back.</h3>
+          <p>Where we've been, why we paused, and what's next: simpler, more fun, and all about sharing with you.</p>
+        </a>
+      </div>
+
+      <div class="learn-empty" id="learn-empty" hidden>
+        <p>No guides match that search.</p>
+        <button type="button" class="learn-reset" data-learn-reset>Reset filters</button>
+      </div>
     </div>
-    <p class="learn-empty" id="learn-empty" hidden>No guides in this topic yet. Check back soon.</p>
   </div>
 </section>
 
@@ -275,46 +325,9 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   </div>
 </footer>
 
-<script src="/assets/chrome-apple.js?v=learnapple1"></script>
-<script>
-(function(){
-  var buttons=document.querySelectorAll('.learn-filters button');
-  var grid=document.getElementById('learn-grid');
-  var heading=document.getElementById('all-h');
-  var cards=document.querySelectorAll('#learn-grid .learn-card');
-  var featured=document.querySelector('.feat-card');
-  var featSection=document.querySelector('.learn-feat');
-  var empty=document.getElementById('learn-empty');
-  function apply(topic){
-    var shown=0;
-    var gridShown=0;
-    cards.forEach(function(card){
-      var match=topic==='All'||card.getAttribute('data-topic')===topic;
-      card.hidden=!match;
-      if(match){ shown++; gridShown++; }
-    });
-    var featMatch=false;
-    if(featured){
-      featMatch=topic==='All'||featured.getAttribute('data-topic')===topic;
-      featured.hidden=!featMatch;
-      if(featSection) featSection.hidden=!featMatch;
-      if(featMatch) shown++;
-    }
-    grid.setAttribute('data-visible', String(gridShown));
-    grid.hidden=gridShown===0;
-    heading.hidden=gridShown===0 && featMatch;
-    empty.classList.toggle('show', shown===0);
-    empty.hidden=shown!==0;
-    buttons.forEach(function(btn){
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-topic')===topic?'true':'false');
-    });
-  }
-  buttons.forEach(function(btn){
-    btn.addEventListener('click',function(){ apply(btn.getAttribute('data-topic')); });
-  });
-})();
-</script>
-<script src="/assets/hp.js?v=learnapple1"></script>
+<script src="/assets/chrome-apple.js?v=learnhub1"></script>
+<script src="/assets/learn-hub.js?v=learnhub1"></script>
+<script src="/assets/hp.js?v=learnhub1"></script>
 <script src="/assets/funnel-track.js?v=funnel1" defer></script>
 </body>
 </html>
