@@ -220,6 +220,9 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   const learnRaw = JSON.stringify(learn);
   assert.match(learnRaw, /https:\/\/tymhomes\.com\/learn\/whats-next-for-tym\//);
   assert.match(learnRaw, /https:\/\/tymhomes\.com\/learn\/awol-ust-projector-cost\//);
+  assert.match(learnRaw, /https:\/\/tymhomes\.com\/learn\/how-to-wire-a-home-theater\//);
+  assert.match(learnRaw, /https:\/\/tymhomes\.com\/learn\/what-to-prewire-smart-home\//);
+  assert.match(learnRaw, /https:\/\/tymhomes\.com\/home-theater-surround-sound\/dolby-atmos\//);
   assert.equal(/Coming soon/i.test(learnRaw), false);
   assert.equal(/microled-vs-projector/i.test(learnRaw), false);
 
