@@ -37,8 +37,12 @@
 .spec{margin:4px 0 26px;padding:6px 24px;background:#F5F5F7;border:1px solid #E5E5EA;border-radius:20px;list-style:none}
 .spec li{padding:12px 0;border-bottom:1px solid #E5E5EA;font-size:18px;line-height:1.4;color:#1D1D1F;font-weight:500}
 .spec li:last-child{border-bottom:0}
-.spec li span{color:#6E6E73;font-weight:400}
-.spec li.sub{padding-left:20px;font-weight:400;color:#424245}
+.wire-ref{margin:8px 0 26px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #E5E5EA;border-radius:20px;background:#fff}
+.wire-ref table{width:100%;border-collapse:collapse;min-width:0}
+.wire-ref th,.wire-ref td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid #E5E5EA;font-size:16px;line-height:1.4}
+.wire-ref th{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6E6E73;background:#F5F5F7}
+.wire-ref td:first-child{font-weight:600;color:#1D1D1F;width:38%}
+.wire-ref tr:last-child td{border-bottom:0}
 .art-hero.diagram img,.art-fig.diagram img{
   aspect-ratio:16/9;object-fit:contain;background:#F5F5F7;height:auto;
 }
@@ -50,6 +54,8 @@
   .spec{padding:4px 18px}
   .spec li{font-size:16px}
   .art-body h3{font-size:19px}
+  .wire-ref th,.wire-ref td{padding:12px 14px;font-size:15px}
+  .wire-ref td:first-child{width:42%}
 }
 </style>
 
@@ -111,14 +117,17 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Do speaker wires have to be the same length?", "acceptedAnswer": {"@type": "Answer", "text": "No. Just run each speaker wire to the length that makes sense. Wire runs have voltage drop. The idea is that a 50' run and a 150' run lose different amounts of power, so you'll hear a difference. I dare you to try and hear the difference."}},
+        {"@type": "Question", "name": "Do speaker wires have to be the same length?", "acceptedAnswer": {"@type": "Answer", "text": "No. Just run each speaker wire to the length that makes sense. Wire runs have voltage drop. The idea is that a 50' run and a 150' run lose different amounts of power, so you'll hear a difference. It's fine if your runs are different lengths. I dare you to try and hear the difference."}},
         {"@type": "Question", "name": "Is 16/2 speaker wire enough for a home theater?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, 16/2 is technically fine. We use it with an AVR and for secondary surrounds. If you're using a pre-pro and separate amps, or you plan to switch to them later, we run 12/2."}},
-        {"@type": "Question", "name": "How much does speaker wire cost for a 7.1.4 home theater?", "acceptedAnswer": {"@type": "Answer", "text": "Not including labor, 12/2 speaker wire for 7.1.4 Dolby Atmos will cost you $1,300, nearly $800 more than 16/2. On a larger home, with average runs of 150', the 12/2 is nearly $2,000."}}
+        {"@type": "Question", "name": "How much does speaker wire cost for a 7.1.4 home theater?", "acceptedAnswer": {"@type": "Answer", "text": "Not including labor, 12/2 speaker wire for 7.1.4 Dolby Atmos will cost you $1,300, nearly $800 more than 16/2. On a larger home, with average runs of 150', the 12/2 is nearly $2,000."}},
+        {"@type": "Question", "name": "What wire should I run to a TV in a media room?", "acceptedAnswer": {"@type": "Answer", "text": "Run three Cat6A cables, and add 1.25\" conduit and/or OM3 multimode duplex fiber. RG6 coax is optional."}},
+        {"@type": "Question", "name": "Do Dolby Atmos ceiling speakers need different wire?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use the same kind of speaker wire for the Atmos speakers that you use for the other surround speakers."}}
       ]
     }
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body>
 <header class="nav" id="nav">
@@ -149,7 +158,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <img src="/images/Matt.webp" alt="Matt Montgomery">
       <div>
         <div class="bn">Matt Montgomery</div>
-        <div class="bm"><time datetime="2026-12-30">Dec 30, 2026</time> · 6 min read</div>
+        <div class="bm"><time datetime="2026-12-30">Dec 30, 2026</time> · 9 min read</div>
       </div>
     </div>
   </header>
@@ -163,6 +172,44 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   <div class="art-body">
     <p>There are two parts to home theater wiring: where you place the speakers, and the actual wire you use.</p>
     <p>Today, I'm just going to focus on how you wire a media room. We'll tackle the best way to place your speakers in another post.</p>
+    <p>Here's the short list of what we run:</p>
+    <div class="wire-ref">
+      <table>
+        <thead>
+          <tr>
+            <th>Where the wire goes</th>
+            <th>What to run</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Each surround or Atmos speaker</td>
+            <td>One speaker wire: 16/2, 14/2, or 12/2</td>
+          </tr>
+          <tr>
+            <td>Each floor-standing subwoofer</td>
+            <td>One RG6 coax</td>
+          </tr>
+          <tr>
+            <td>Each in-wall or in-ceiling subwoofer</td>
+            <td>One speaker wire</td>
+          </tr>
+          <tr>
+            <td>Projector</td>
+            <td>1.25" flexible conduit, two Cat6A cables, and optional OM3 multimode duplex fiber</td>
+          </tr>
+          <tr>
+            <td>TV in a media room</td>
+            <td>Three Cat6A cables, plus 1.25" conduit and/or OM3 multimode duplex fiber; RG6 coax is optional</td>
+          </tr>
+          <tr>
+            <td>MicroLED screen wall</td>
+            <td>Generally 10+ Cat6A home runs, plus 2 to 3 dedicated outlets</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For help deciding where the speakers go, see our <a href="https://tymhomes.com/home-theater-surround-sound/dolby-atmos/">Dolby Atmos guide</a>.</p>
 
     <nav class="toc" aria-label="On this page">
       <p>On this page</p>
@@ -171,20 +218,20 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <li><a href="#speaker-wire-costs">Speaker Wire Costs</a></li>
         <li><a href="#subwoofer-wire">Subwoofer Wire</a></li>
         <li><a href="#projector-wire">Projector Wire</a></li>
+        <li><a href="#tv-wire">TV Wire</a></li>
         <li><a href="#microled-wire">MicroLED Wire</a></li>
         <li><a href="#running-the-wire">Running the Wire</a></li>
+        <li><a href="#labeling">Labeling and Bundling the Wire</a></li>
         <li><a href="#subwoofer-tips">Subwoofer Tips</a></li>
         <li><a href="#speaker-tips">Speaker Tips</a></li>
         <li><a href="#electrical-wire">Electrical Wire</a></li>
+        <li><a href="#existing-rooms">Wiring Existing Rooms</a></li>
         <li><a href="#faqs">Home Theater Wiring FAQs</a></li>
         <li><a href="#next-steps">Next Steps</a></li>
       </ol>
     </nav>
 
     <h2 id="speaker-wire">Speaker Wire</h2>
-    <ul class="spec">
-      <li>Use 12/2 speaker wire if you can afford it. If you're using an AVR (a surround receiver), 16/2 is fine.</li>
-    </ul>
     <p>You'll see 3 types of speaker wire:</p>
     <ul class="dots">
       <li>16/2</li>
@@ -200,44 +247,69 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <li>If budget isn't an issue at all, or if I'm wiring my own home, I'm using 12/2.</li>
       <li>For secondary surrounds, like 5 in-ceiling speakers in your great room, we're running 16/2.</li>
     </ul>
+    <p>14/2 also works if you're buying high-end speakers or using a preamp and separate amps.</p>
+
+    <h3 id="atmos-speaker-wire">Dolby Atmos speaker wire</h3>
+    <p>Use the same kind of speaker wire for your Dolby Atmos speakers that you'd use for the rest of the surround speakers.</p>
+    <p>Run a separate speaker wire from the receiver to each speaker.</p>
+    <p>In a 5.1.2 system, that's seven speaker runs: five surround speakers and two Atmos speakers.</p>
+    <p>In a 7.1.4 system, that's eleven speaker runs: seven surround speakers and four Atmos speakers.</p>
+    <p>The subwoofers use a different wire, and I'll cover those below.</p>
 
     <h2 id="speaker-wire-costs">Speaker Wire Costs</h2>
     <ul class="spec">
-      <li>If you want to save money on speaker wire, use 16/2. It costs less than half as much as 12/2.</li>
+      <li>If you want to save money on speaker wire, use 16/2. It's less than half the cost of 12/2.</li>
     </ul>
-    <p>Not including labor, 100' of 16/2 is around $50. 100' of 12/2 is closer to $120. It more than doubles your cost.</p>
+    <p>Not including labor, 16/2 is around $50 per 100', compared to $120 per 100' of 12/2. It more than doubles your prewire cost to use 12/2.</p>
     <p>If you're wiring 7.1.4 Dolby Atmos surround, the 12/2 will cost you $1,300, nearly $800 more than the 16/2.</p>
     <p>On a larger home, with average runs of 150', it's nearly $2,000.</p>
     <p>I share that because someone reading this will ask, why ever use 16/2 if 12/2 is best for power? Because there's a real cost trade-off.</p>
+    <p>To estimate your own cost, add up the length of each run from the receiver to the speaker.</p>
+    <p>Then divide that total by 100 and multiply by the price per 100 feet.</p>
 
     <h2 id="subwoofer-wire">Subwoofer Wire</h2>
     <ul class="spec">
       <li>Run RG6 coax to a floor-standing subwoofer. Run speaker wire to an in-wall or in-ceiling subwoofer.</li>
     </ul>
     <p>For in-wall and in-ceiling subs, use one of the speaker wire options I already mentioned: 16/2, 14/2, or 12/2.</p>
+    <p>Run a separate cable for each subwoofer.</p>
+    <p>If you have a subwoofer that goes inside a cabinet or under furniture, confirm with the manufacturer if it takes RG6 or speaker wire.</p>
+    <p>For floor-standing subs, make sure you have an outlet.</p>
 
     <h2 id="projector-wire">Projector Wire</h2>
-    <ul class="spec">
-      <li>We run two Cat6A cables and a 1.25" flexible conduit to the projector. One Cat6A goes to an HDMI extender, and the other is for the network.</li>
-    </ul>
     <p>A projector needs HDMI, a network cable, and sometimes a wire for control. Most new projectors support control over the network.</p>
     <p>For your HDMI, you have a few options:</p>
     <ul class="dots">
-      <li>Run Cat6A and/or fiber and convert it with an HDMI extender</li>
+      <li>Run Cat6A and convert it with an HDMI extender</li>
       <li>Run HDMI</li>
       <li>Run 1.25" flexible conduit and pull wires later</li>
+      <li>Run one multimode duplex fiber (optional)</li>
     </ul>
     <p>Conduit gives you an out. If your Cat6A gets damaged during construction, or your HDMI goes bad, you can pull new wire later.</p>
     <p>Make sure the conduit is 1.25", not the blue smurf tube from Home Depot or Lowe's.</p>
     <p>HDMI goes bad over time, and it gets upgraded. Use the conduit so you have a chance to upgrade it later.</p>
+    <p>Once in a while, your conduit will get damaged, and you won't be able to pull HDMI. For this reason, we'll often run OM3 multimode fiber to leave options open.</p>
     <p>Sometimes, it's just not realistic to run conduit. Concrete supports or other things can get in the way. We've seen it.</p>
     <p>When this happens, we just double up everything and run 1 to 2 HDMI cables during construction. So we have 1 to 2 HDMI cables, plus Cat6A and/or fiber we can use later if we need to upgrade the HDMI.</p>
 
-    <h2 id="microled-wire">MicroLED Wire</h2>
+    <h3 id="before-ceiling">Before the ceiling closes</h3>
+    <p>Bring the projector conduit and cables to the area just above the projector.</p>
+    <p>If the projector mounts on a wall, bring them to the area just behind it. Use a single-gang low-voltage bracket at that location.</p>
+    <p>Let your electrician know where the projector is going so they can put in an outlet. A dedicated outlet is nice to have there.</p>
+    <p>Put blocking between the ceiling joists or beams so there's something solid to mount the projector to.</p>
+    <p>Secure the conduit so another trade doesn't pull it out, and wrap any exposed HDMI ends to keep paint and drywall mud off them.</p>
+
+    <h2 id="tv-wire">TV Wire</h2>
     <ul class="spec">
-      <li>In general, run easily 10+ Cat6A home runs to the screen wall, and plan for 2 to 3 dedicated outlets.</li>
+      <li>For a basic TV location, run three Cat6A cables. RG6 coax is optional.</li>
     </ul>
-    <p>We won't go deep on this right now. If you're planning a MicroLED, or you just want to prewire so you have the option someday, the wiring depends on the maker and the size.</p>
+    <p>If the TV is in your primary media room, or your main viewing area, add 1.25" conduit and/or OM3 multimode duplex fiber.</p>
+    <p>That gives you a way to change the video connection later, just like with a projector.</p>
+    <p>If you're recessing the TV or mounting it flush, install a TV box before the wall closes.</p>
+
+    <h2 id="microled-wire">MicroLED Wire</h2>
+    <p>If you're thinking about prepping for a MicroLED, you'll need a ton of Cat6A. The number varies based on size of screen and manufacturer, so we recommend confirming a few specs with possible vendors and wiring accordingly.</p>
+    <p>You'll typically need 2–3 dedicated outlets and a Cat6A home run per panel.</p>
 
     <h2 id="running-the-wire">Running the Wire</h2>
     <ul class="spec">
@@ -256,6 +328,15 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     <p>Tada! You're a wizard.</p>
     <p>Honestly, wiring a home theater can feel a little scary, but it's pretty straightforward. Here are a few tips to help.</p>
 
+    <h2 id="labeling">Labeling and Bundling the Wire</h2>
+    <ul class="spec">
+      <li>Label both ends of every wire, and keep all the wires for one surround system together.</li>
+    </ul>
+    <p>Label each wire before you cut the bundle.</p>
+    <p>At the receiver, bundle the speaker wires and subwoofer cables for that room together.</p>
+    <p>If the house has more than one surround system, keep each system's bundle separate. It's a lot easier to connect the receivers later.</p>
+    <p>Secure the wires gently. Don't crimp them.</p>
+
     <h2 id="subwoofer-tips">Subwoofer Tips</h2>
     <ul class="spec">
       <li>Place a floor-standing subwoofer right next to an outlet, and the subwoofer will cover all the visible wires.</li>
@@ -263,7 +344,8 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     <p>A floor-standing sub gets its power from the outlet and its signal from the coax. So if the coax is 8' from the nearest outlet, you'll have a long, visible power cable.</p>
     <p>By code, outlets are typically set higher than a sub. Aesthetically, it looks goofy.</p>
     <p>So we'll always ask electricians to put in the outlets they have to by code, and then give us lower outlets for the subs.</p>
-    <p>If you're wiring in-wall subwoofers, be sure to use the pre-install or prewire kits. Most of them are rough to try and install after sheetrock.</p>
+    <p>If you're wiring in-wall subwoofers, be sure to use the pre-install or prewire kits. Most of them are challenging to try and install after sheetrock.</p>
+    <p>Before you settle on an in-wall subwoofer location, check that there's no electrical wire, plumbing, or ductwork in that spot.</p>
 
     <h2 id="speaker-tips">Speaker Tips</h2>
     <ul class="spec">
@@ -275,6 +357,10 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <li>Let the sheetrockers cut out the holes for you, using the brackets as a guide</li>
     </ul>
     <p>If for some reason you need to move a speaker, that extra slack is nice to have. And when you're installing speakers, it's much easier if there's slack.</p>
+    <p>Speaker brackets are usually specific to the speaker brand, so pick your speakers before you prewire.</p>
+    <p>If you don't have speaker brackets, we use vinyl hanger strap from the plumbing section at Home Depot or Lowe's.</p>
+    <p>Cut a piece long enough to span the two studs, fasten both ends, and poke the speaker wire through it to mark the speaker location.</p>
+    <p>For floor-standing or bookshelf speakers, run the speaker wire to a single-gang low-voltage bracket near the speaker.</p>
 
     <h2 id="electrical-wire">Electrical Wire</h2>
     <ul class="spec">
@@ -282,11 +368,18 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     </ul>
     <p>You don't have to go crazy on this one, but try to keep your speaker wire away from electrical wire. It's OK if your speaker wire runs near an electrical wire for a moment.</p>
 
+    <h2 id="existing-rooms">Wiring Existing Rooms</h2>
+    <p>If the room is already finished, you can still go back and add wire.</p>
+    <p>Retrofitting a room isn't as expensive or scary as people think.</p>
+    <p>If you don't want to deal with the mess, wireless surround is another option. Wireless surround has come a long way.</p>
+    <p>If you're in Utah and want help with the install, see our <a href="https://tymhomes.com/utah/home-theater-installation/">Utah home theater installation</a> page.</p>
+    <p>And if you're prewiring the rest of the house at the same time, read <a href="https://tymhomes.com/learn/what-to-prewire-smart-home/">what to prewire in a smart home</a>.</p>
+
     <h2 id="faqs">Home Theater Wiring FAQs</h2>
 
     <h3 class="faq-q" id="same-length">Do speaker wires have to be the same length?</h3>
     <p>No. Just run each speaker wire to the length that makes sense.</p>
-    <p>Wire runs have voltage drop. The idea is that a 50' run and a 150' run lose different amounts of power, so you'll hear a difference.</p>
+    <p>Wire runs have voltage drop. The idea is that a 50' run and a 150' run lose different amounts of power, so you'll hear a difference. It's fine if your runs are different lengths.</p>
     <p>I dare you to try and hear the difference.</p>
 
     <h3 class="faq-q" id="sixteen-two">Is 16/2 speaker wire enough for a home theater?</h3>
@@ -297,11 +390,18 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     <p>Not including labor, 12/2 speaker wire for 7.1.4 Dolby Atmos will cost you $1,300, nearly $800 more than 16/2.</p>
     <p>On a larger home, with average runs of 150', the 12/2 is nearly $2,000.</p>
 
+    <h3 class="faq-q" id="tv-media-room">What wire should I run to a TV in a media room?</h3>
+    <p>Run three Cat6A cables, and add 1.25" conduit and/or OM3 multimode duplex fiber. RG6 coax is optional.</p>
+
+    <h3 class="faq-q" id="atmos-wire">Do Dolby Atmos ceiling speakers need different wire?</h3>
+    <p>No. Use the same kind of speaker wire for the Atmos speakers that you use for the other surround speakers.</p>
+
     <h2 id="next-steps">Next Steps</h2>
     <p><strong>If you're looking to wire your own theater, check out our free Prewire Video Series.</strong> There's a section on wiring your projector and theater. You can find it in the <a href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Smart Home Club</a> on Skool.</p>
     <ul class="dots">
       <li>Download our free <a href="https://tymhomes.com/downloads/home-theater-guide.pdf">Home Theater Guide</a>.</li>
       <li>Want a quote for your theater? Use our <a href="https://tymhomes.com/theater-quote/">Theater Quote Tool</a>.</li>
+      <li>Want help planning your prewire? Book a <a href="/design-service/">30-minute design call</a> for $150.</li>
     </ul>
   </div>
 
@@ -374,6 +474,13 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
           <li><a href="/about/">About</a></li>
           <li><a href="/club/">Club</a></li>
           <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">Utah Installations</div>
+        <ul>
+          <li><a href="/utah/home-theater-installation/">Utah Home Theater Install</a></li>
+          <li><a href="/utah/landscape-speakers/">Utah Landscape Speakers</a></li>
         </ul>
       </div>
     </div>
