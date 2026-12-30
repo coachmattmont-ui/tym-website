@@ -339,6 +339,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/chrome-apple.css?v=learnapple1">
+<link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body class="apple-chrome">
 <header class="nav" id="nav">
@@ -1900,22 +1901,9 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
     storeAndPost(lead, true, res);
   }
   function bindCall(res, where) {
-    $$('.js-call').forEach((a) => a.addEventListener('click', (ev) => {
-      ev.preventDefault();
-      const sk = null;
-      if (sk === '1' || (sk !== '0' && TEST_SKIP_CALENDLY)) {
-        storeAndPost(leadPayload('ds_call_clicked', res, { where: where, testSkip: true }), false, res);
-        state.testSkipped = true;
-        if (!state.lead) state.lead = { name: '', email: '' };
-        if (res.band === 'stark') state.thanks = true;
-        if (where === 'screen2') go('finetune'); else if (where === 'finetune') showToast('Test mode', 'Call booking skipped.'); else go(3);
-        return;
-      }
+    $$('.js-call').forEach((a) => a.addEventListener('click', () => {
       const known = contactKnown();
-      if (known.email) {
-        storeAndPost(leadPayload('ds_call_clicked', res, Object.assign({ where: where }, known)), false, res);
-        openScheduler(res, where, known);
-      } else openCallStep(res, where);
+      storeAndPost(leadPayload('ds_call_clicked', res, Object.assign({ where: where }, known)), false, res);
     }));
   }
   function openCallStep(res, where) {
@@ -2051,7 +2039,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
     let nudgeLink = '';
     if (!state.booked) {
       if (!dsBand) nudgeLink = '<a class="quietlink js-layout" href="' + esc(layoutBuyHref()) + '" target="_blank" rel="noopener">Start my layout \u00b7 <span class="lt-price">' + esc(layoutPrice) + '</span></a>';
-      else if (dsArm() === 'call') nudgeLink = '<a class="quietlink js-call" href="' + esc(CALL_BOOKING_URL) + '" target="_blank" rel="noopener">Book a $150 30-minute Design Call</a>';
+      else if (dsArm() === 'call') nudgeLink = '<a class="quietlink js-call" href="' + esc(DESIGN_SERVICE_PAGE) + '">Book a $150 30-minute Design Call</a>';
       else nudgeLink = '<a class="quietlink js-offer" data-where="finetune" href="' + esc(DESIGN_SERVICE_URL) + '" target="_blank" rel="noopener">Work With Us</a>';
     }
     h += '<div class="card ft-intro"><p>' + esc(nudge) + '</p>' + nudgeLink + '</div>';
@@ -2224,7 +2212,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
     const lead = "We're the Smart Home Brothers. Book a $150 30-minute Design Call, or see Work With Us for consulting and Design + Equipment on larger projects." + (stark ? ' Homes this size are designed room by room and priced as a fixed proposal.' : '');
     let h = '<div class="callout" id="chatCard" data-ds="' + arm + '"><h2>A home this size deserves a real design</h2><p>' + esc(lead) + '</p>';
     if (arm === 'call') {
-      h += '<a class="btn green js-call" id="callBtn" style="display:block;text-align:center;text-decoration:none" href="' + esc(CALL_BOOKING_URL) + '" target="_blank" rel="noopener">Book a $150 30-minute Design Call</a>' +
+      h += '<a class="btn green js-call" id="callBtn" style="display:block;text-align:center;text-decoration:none" href="' + esc(DESIGN_SERVICE_PAGE) + '">Book a $150 30-minute Design Call</a>' +
         '<p class="fine" style="text-align:center">We\'ll tell you straight if Work With Us is the right next step.</p>';
     } else {
       h += '<a class="btn green js-offer" id="offerBtn" data-where="' + where + '" style="display:block;text-align:center;text-decoration:none" href="' + esc(DESIGN_SERVICE_URL) + '" target="_blank" rel="noopener">Work With Us</a>' +
@@ -2397,6 +2385,13 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
           <li><a href="/about/">About</a></li>
           <li><a href="/club/">Club</a></li>
           <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">Utah Installations</div>
+        <ul>
+          <li><a href="/utah/home-theater-installation/">Utah Home Theater Install</a></li>
+          <li><a href="/utah/landscape-speakers/">Utah Landscape Speakers</a></li>
         </ul>
       </div>
     </div>

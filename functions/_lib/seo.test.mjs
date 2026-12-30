@@ -159,31 +159,45 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   assert.equal(theaterService.url, 'https://tymhomes.com/theater/');
   assert.equal(theaterService.areaServed, 'US');
   assert.equal(theaterService.provider['@id'], 'https://tymhomes.com/#organization');
+  const theaterFaq = findByType(theater, 'FAQPage')[0];
+  assert.ok(theaterFaq, 'theater page is missing FAQPage JSON-LD');
+  assert.equal(theaterFaq.mainEntity.length, 5);
+  assert.equal(theaterFaq.mainEntity[0].name, 'Do I need a Design Call if I already know what gear I want?');
+  assert.equal(findByType(theater, 'AggregateRating').length, 0);
 
   const smart = parseJsonLd(read('smart-home/index.html'), 'smart-home');
   const smartService = findByType(smart, 'Service')[0];
-  assert.equal(smartService.name, 'Smart Home & Lighting Design');
+  assert.equal(smartService.name, 'Smart Home Design, Planning, and Equipment');
   assert.equal(smartService.url, 'https://tymhomes.com/smart-home/');
   assert.equal(smartService.areaServed, 'US');
   assert.equal(smartService.provider['@id'], 'https://tymhomes.com/#organization');
+  const smartFaq = findByType(smart, 'FAQPage')[0];
+  assert.ok(smartFaq, 'smart-home page is missing FAQPage JSON-LD');
+  assert.equal(smartFaq.mainEntity.length, 6);
+  assert.equal(smartFaq.mainEntity[0].name, 'Where should I start if I don’t know what I want yet?');
+  assert.equal(findByType(smart, 'AggregateRating').length, 0);
 
   const design = parseJsonLd(read('design-service/index.html'), 'design-service');
   const designService = findByType(design, 'Service')[0];
+  assert.equal(designService.name, '30-Minute Design Call');
   assert.equal(designService.url, 'https://tymhomes.com/design-service/');
   assert.equal(designService.provider['@id'], 'https://tymhomes.com/#organization');
-  assert.ok(designService.hasOfferCatalog);
+  assert.equal(designService.areaServed, 'US');
   const offerNames = [];
   walk(designService, (node) => {
     if (typesOf(node).includes('Offer') && node.name) offerNames.push(node.name);
   });
-  ['30-Minute Design Call', 'Private Consulting', 'Design + Equipment', 'Select Turnkey Installations']
-    .forEach((name) => assert.ok(offerNames.includes(name), `design-service missing offer ${name}`));
+  assert.ok(offerNames.includes('30-Minute Design Call'), 'design-service missing offer 30-Minute Design Call');
   const prices = [];
   walk(designService, (node) => {
     if (node.price) prices.push(String(node.price));
   });
   assert.ok(prices.includes('150'));
-  assert.ok(prices.includes('10000'));
+  const designFaq = findByType(design, 'FAQPage')[0];
+  assert.ok(designFaq, 'design-service page is missing FAQPage JSON-LD');
+  assert.equal(designFaq.mainEntity.length, 6);
+  assert.equal(designFaq.mainEntity[0].name, 'What do I get from a Design Call?');
+  assert.equal(findByType(design, 'AggregateRating').length, 0);
 
   const about = parseJsonLd(read('about/index.html'), 'about');
   assert.ok(findByType(about, 'AboutPage').length >= 1);
@@ -224,10 +238,21 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   assert.match(bundleRaw, /https:\/\/tymhomes\.com\/downloads\/prewire-quick-guide\.pdf/);
 });
 
+test('Utah home theater installation page publishes LocalBusiness and FAQ schema', () => {
+  const docs = parseJsonLd(read('utah/home-theater-installation/index.html'), 'utah-theater');
+  const businesses = findByType(docs, 'HomeAndConstructionBusiness');
+  assert.ok(businesses.length >= 1);
+  assert.equal(businesses[0].telephone, '+1-801-783-1958');
+  const faqs = findByType(docs, 'FAQPage');
+  assert.ok(faqs.length >= 1);
+  assert.match(read('sitemap.xml'), /https:\/\/tymhomes\.com\/utah\/home-theater-installation\//);
+});
+
 test('layout tool is indexable and private dashboards stay disallowed', () => {
   assert.equal(read('robots.txt').includes('Disallow: /layout'), false);
   assert.equal(read('robots.txt').includes('/layout-beta'), false);
   assert.match(read('sitemap.xml'), /https:\/\/tymhomes\.com\/layout\//);
+  assert.match(read('sitemap.xml'), /https:\/\/tymhomes\.com\/utah\/landscape-speakers\//);
   assert.equal(read('sitemap.xml').includes('/layout-beta'), false);
   const layout = read('layout/index.html');
   assert.match(layout, /rel="canonical" href="https:\/\/tymhomes\.com\/layout\/"/);

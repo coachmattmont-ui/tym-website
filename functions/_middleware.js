@@ -1,6 +1,7 @@
 import { stampAssetVersion } from './_lib/asset-version.js';
 import { applyContactEmail } from './_lib/contact-email.js';
 import { gateDashboardRequest } from './_lib/dashboard-gate.js';
+import { applySiteFooter } from './_lib/site-footer.js';
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -17,6 +18,7 @@ export async function onRequest(context) {
   if (!type.includes('text/html') || !gated.body) return gated;
   const sha = context.env && context.env.CF_PAGES_COMMIT_SHA;
   let html = applyContactEmail(await gated.text());
+  html = applySiteFooter(html);
   if (sha) html = stampAssetVersion(html, sha);
   const headers = new Headers(gated.headers);
   headers.delete('content-length');
