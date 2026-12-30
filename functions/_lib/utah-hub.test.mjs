@@ -15,6 +15,14 @@ test('Utah hub page is indexable static HTML with the approved copy and schema',
   assert.equal(page.includes('noindex'), false);
   assert.match(page, /Home theater and outdoor audio installs in Utah/);
   assert.match(page, /Single-day installs from a Utah team since 2009\./);
+  assert.match(page, /id="services-h">Theater or Landscape Speakers\. Let's go\.</);
+  assert.match(page, /<h3>Utah home theater installation<\/h3>/);
+  assert.match(page, /Have a theater room that's ready to go\? We'll help you kit it out\. Most installs done in a single day\./);
+  assert.match(page, /<h3>Utah landscape speakers<\/h3>/);
+  assert.match(page, /Ready to fire up the sound for your Pool and BBQ\? We'll help you build out your outdoor entertainment\. Most installs done in a single day\./);
+  assert.equal(page.includes('class="crumb"'), false);
+  assert.equal(page.includes('class="more"'), false);
+  assert.equal(page.includes('Two installs. One day each.'), false);
   assert.match(page, /href="\/utah\/home-theater-installation\/"/);
   assert.match(page, /href="\/utah\/landscape-speakers\/"/);
   assert.match(page, /Call or text <a href="tel:\+18017831958">\(801\) 783-1958<\/a>/);
