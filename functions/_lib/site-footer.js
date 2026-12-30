@@ -1,4 +1,6 @@
 // Canonical public footer. Pages middleware injects this so future edits happen here.
+import { socialLinksHtml } from './site-social.js';
+
 export const SITE_FOOTER_CSS = '/assets/site-footer.css';
 
 const FOOTER_RE = /<footer class="(?:footer|tym-footer)">[\s\S]*?<\/footer>/;
@@ -35,7 +37,6 @@ export function siteFooterHtml({ trackHp = false } = {}) {
           <li><a href="/learn/">Learn</a></li>
           <li><a href="/guides/">Free Guides</a></li>
           <li><a href="/free-bundle/">Free Wiring Bundle</a></li>
-          <li><a href="https://www.youtube.com/@SmartHomeBrothers" target="_blank" rel="noopener">YouTube</a></li>
           <li><a href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Smart Home Club</a></li>
         </ul>
       </div>
@@ -55,6 +56,7 @@ export function siteFooterHtml({ trackHp = false } = {}) {
         </ul>
       </div>
     </div>
+    ${socialLinksHtml({ className: 'footer-social' })}
     <div class="footer-bottom">© 2026 Tym, LLC · SmartHome Brothers™</div>
   </div>
 </footer>`;

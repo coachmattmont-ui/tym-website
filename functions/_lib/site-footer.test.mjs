@@ -4,6 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { applySiteFooter, extractSiteFooter, siteFooterHtml } from './site-footer.js';
+import { SOCIAL_LINKS, SOCIAL_URLS } from './site-social.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SKIP = new Set([
@@ -37,6 +38,20 @@ test('canonical footer includes Utah Installations and the renamed landscape lin
   assert.match(siteFooterHtml({ trackHp: true }), /class="quote-btn" data-hp="secondary"/);
 });
 
+test('canonical footer publishes eight icon-only social links', () => {
+  const footer = siteFooterHtml();
+  assert.match(footer, /<nav class="footer-social" aria-label="Tym on social media">/);
+  assert.equal(SOCIAL_LINKS.length, 8);
+  SOCIAL_LINKS.forEach((link) => {
+    const label = `Tym on ${link.name}`;
+    assert.match(footer, new RegExp(`href="${link.href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*target="_blank"[^>]*rel="noopener noreferrer"[^>]*aria-label="${label}"[^>]*title="${label}"`));
+    assert.equal(footer.includes(`>${link.name}<`), false, `footer should not spell out ${link.name}`);
+  });
+  assert.equal((footer.match(/<svg /g) || []).length, 8);
+  assert.equal(footer.includes('>YouTube</a>'), false);
+  SOCIAL_URLS.forEach((url) => assert.equal(footer.includes(url), true, url));
+});
+
 test('applySiteFooter rewrites public footers and leaves dashboards alone', () => {
   const about = fs.readFileSync(path.join(ROOT, 'about/index.html'), 'utf8');
   const rewritten = applySiteFooter(about);
@@ -63,6 +78,8 @@ test('every public HTML page uses the canonical footer', () => {
   const css = fs.readFileSync(path.join(ROOT, 'assets/site-footer.css'), 'utf8');
   assert.match(css, /html body footer\.footer \.footer-grid\.footer-grid/);
   assert.match(css, /grid-template-columns:1\.5fr 1fr 1fr 1fr 1\.15fr/);
+  assert.match(css, /html body footer\.footer \.footer-social/);
+  assert.match(css, /grid-template-columns:repeat\(4,44px\)/);
 
   for (const file of htmlFiles()) {
     const name = rel(file);

@@ -70,6 +70,19 @@
   margin:40px auto 0;max-width:32em;text-align:center;
   font-size:15px;line-height:1.5;letter-spacing:-0.01em;color:#6E6E73;
 }
+.about-social{
+  display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;
+  margin:36px auto 0;
+}
+.about-social a{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:980px;flex:0 0 40px;
+  color:#1D1D1F;background:#F5F5F7;text-decoration:none;
+  transition:background .2s,color .2s;
+}
+.about-social a:hover{background:#E8E8ED}
+.about-social a:focus-visible{outline:2px solid #0066CC;outline-offset:2px}
+.about-social svg{width:20px;height:20px;display:block}
 
 .start{background:#F5F5F7;padding:112px 0 120px}
 .start-card{
@@ -114,6 +127,11 @@
   .team-photo{width:100%;height:auto;aspect-ratio:1/1;border-radius:16px}
   .team-card h3{font-size:22px}
   .memorial{margin-top:28px}
+  .about-social{
+    display:grid;grid-template-columns:repeat(4,44px);gap:8px;
+    justify-content:center;margin-top:28px;
+  }
+  .about-social a{width:44px;height:44px;flex-basis:44px}
   .text-link{font-size:17px}
   .contact-line{margin-top:32px;font-size:16px}
 }
