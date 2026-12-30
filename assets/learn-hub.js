@@ -1,5 +1,9 @@
 (function () {
   var search = document.getElementById('learn-search');
+  var searchForm = document.getElementById('learn-search-form');
+  var searchToggle = document.getElementById('learn-search-toggle');
+  var searchClose = document.getElementById('learn-search-close');
+  var controls = document.getElementById('learn-controls');
   var pills = document.querySelectorAll('.learn-filters [data-category]');
   var cards = document.querySelectorAll('[data-learn-card]');
   var featured = document.querySelector('.feat-card');
@@ -42,6 +46,27 @@
     nodes.forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-category') === value ? 'true' : 'false');
     });
+  }
+
+  function setSearchOpen(open, focusInput) {
+    if (!searchForm) return;
+    searchForm.classList.toggle('is-open', open);
+    if (controls) controls.classList.toggle('is-search-open', open);
+    if (searchToggle) searchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    search.tabIndex = open ? 0 : -1;
+    search.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (open && focusInput) search.focus();
+  }
+
+  function openSearch() {
+    setSearchOpen(true, true);
+  }
+
+  function closeSearch(clear) {
+    if (clear) search.value = '';
+    setSearchOpen(false, false);
+    apply();
+    if (searchToggle) searchToggle.focus();
   }
 
   function apply() {
@@ -97,7 +122,7 @@
     category = 'All';
     search.value = '';
     apply();
-    search.focus();
+    closeSearch(false);
   }
 
   pills.forEach(function (btn) {
@@ -107,18 +132,41 @@
   });
   search.addEventListener('input', apply);
   search.addEventListener('search', apply);
-  if (search.form) {
-    search.form.addEventListener('submit', function (event) {
+  if (searchForm) {
+    searchForm.addEventListener('submit', function (event) {
       event.preventDefault();
       apply();
     });
+    searchForm.addEventListener('focusout', function (event) {
+      if (!searchForm.classList.contains('is-open')) return;
+      var next = event.relatedTarget;
+      if (next && searchForm.contains(next)) return;
+      if ((search.value || '').trim()) return;
+      setSearchOpen(false, false);
+    });
   }
+  if (searchToggle) searchToggle.addEventListener('click', openSearch);
+  if (searchClose) {
+    searchClose.addEventListener('click', function () {
+      closeSearch(true);
+    });
+  }
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && searchForm && searchForm.classList.contains('is-open')) {
+      event.preventDefault();
+      closeSearch(true);
+    }
+  });
   resetButtons.forEach(function (btn) {
     btn.addEventListener('click', reset);
   });
 
   var params = new URLSearchParams(window.location.search);
-  if (params.get('q')) search.value = params.get('q');
+  if (params.get('q')) {
+    search.value = params.get('q');
+    setSearchOpen(true, false);
+  }
 
+  search.tabIndex = searchForm && searchForm.classList.contains('is-open') ? 0 : -1;
   apply();
 })();

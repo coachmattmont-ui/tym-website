@@ -157,11 +157,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   <p class="eyebrow">Posts</p>
   <h1 id="ln-h">Learn</h1>
   <p class="sub">Straight answers on home theater, media rooms, and smart&nbsp;home planning, with real prices.</p>
-  <div class="learn-controls">
-    <form class="learn-search" role="search" action="/learn/" method="get">
-      <label class="visually-hidden" for="learn-search">Search posts</label>
-      <input id="learn-search" name="q" type="search" placeholder="Search posts, wiring, costs…" autocomplete="off" enterkeyhint="search">
-    </form>
+  <div class="learn-controls" id="learn-controls">
     <div class="learn-filters" role="group" aria-label="Filter by topic">
       <button type="button" data-category="All" aria-pressed="true">All</button>
       <button type="button" data-category="Home Theater" aria-pressed="false">Home Theater</button>
@@ -169,6 +165,21 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <button type="button" data-category="Smart Home &amp; Audio" aria-pressed="false">Smart Home &amp; Audio</button>
       <button type="button" data-category="Costs &amp; Pricing" aria-pressed="false">Costs &amp; Pricing</button>
     </div>
+    <form class="learn-search" id="learn-search-form" role="search" action="/learn/" method="get">
+      <button type="button" class="learn-search-toggle" id="learn-search-toggle" aria-expanded="false" aria-controls="learn-search" aria-label="Search posts">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="M16.2 16.2 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <label class="visually-hidden" for="learn-search">Search posts</label>
+      <input id="learn-search" name="q" type="search" placeholder="Search posts, wiring, costs…" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="learn-search-close" id="learn-search-close" aria-label="Close search">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </form>
   </div>
 </section>
 
@@ -188,14 +199,18 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 
 <section class="learn-browse" aria-labelledby="all-h">
   <div class="wrap learn-layout">
-    <aside class="learn-side" aria-label="Quick index of all posts">
-      <p class="learn-side-label">Quick Index</p>
+    <aside class="learn-side" aria-label="Popular posts">
+      <p class="learn-side-label">Popular Posts</p>
+      <!--
+        Swap a Popular Posts link by editing one <li> below.
+        Keep these as static HTML <a href="..."> links.
+        What's Next for Tym stays in the main post grid, not in this curated list.
+      -->
       <ul class="learn-jump">
         <li><a href="/learn/how-to-wire-a-home-theater/">How to Wire a Home Theater</a></li>
-        <li><a href="/learn/what-to-prewire-smart-home/">What to Prewire in Your Smart Home</a></li>
-        <li><a href="/home-theater-surround-sound/dolby-atmos/">Dolby Atmos speaker placement</a></li>
-        <li><a href="/learn/awol-ust-projector-cost/">AWOL ultra short throw projector cost</a></li>
-        <li><a href="/learn/whats-next-for-tym/">What's Next for Tym</a></li>
+        <li><a href="/learn/what-to-prewire-smart-home/">What to Prewire in a Smart Home</a></li>
+        <li><a href="/home-theater-surround-sound/dolby-atmos/">Dolby Atmos for Home Theaters</a></li>
+        <li><a href="/learn/awol-ust-projector-cost/">AWOL UST Projector Cost</a></li>
       </ul>
     </aside>
 
@@ -213,7 +228,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
            Home Theater | Prewire & Wiring | Smart Home & Audio | Costs & Pricing | Studio Notes
            Separate multiple categories with |
         4. Set data-keywords to extra search terms (wiring, costs, Atmos, and so on).
-        5. Add a matching <li><a href="..."> title</a></li> in the sidebar .learn-jump list.
+        5. If the new post should appear in Popular Posts, swap one sidebar .learn-jump link.
         6. Update the JSON-LD ItemList and sitemap.xml.
         Keep every card and href in this static HTML file so Google can crawl it.
       -->
@@ -253,10 +268,38 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 </section>
 
 <section class="learn-cta" aria-labelledby="cta-h">
-  <h2 id="cta-h">Want help planning your own home?</h2>
-  <div class="acts">
-    <a class="text-link" href="/layout/">Build My Layout - $29 ›</a>
-    <a class="text-link" href="/design-service/">Book a Design Call - $150 ›</a>
+  <div class="wrap">
+    <h2 id="cta-h">Three ways to start.</h2>
+    <p class="learn-cta-sub">Start free, plan it yourself, or talk it through with us.</p>
+    <div class="learn-offers">
+      <article class="learn-offer">
+        <div class="ph contain"><img src="/images/learn/prewire-2027/prewire-guide-2027-cover.jpg" alt="Prewire Quick-Guide cover" width="935" height="1210" loading="lazy"></div>
+        <div class="body">
+          <span class="kind">Free download</span>
+          <h3>Free Guides</h3>
+          <p>Prewire and theater PDFs you can read before the walls close.</p>
+          <div class="act"><a class="btn btn-outline" href="/guides/">Download the Guides</a></div>
+        </div>
+      </article>
+      <article class="learn-offer">
+        <div class="ph"><img src="/images/DesigniPad.webp" alt="Layout Tool showing a floor plan with device locations on an iPad" width="500" height="372" loading="lazy"></div>
+        <div class="body">
+          <span class="kind">Do it yourself</span>
+          <h3>Layout Tool</h3>
+          <p>Map and price your smart home on your own floor plan. $29.</p>
+          <div class="act"><a class="btn btn-dark" href="/layout/">Build My Smart Home</a></div>
+        </div>
+      </article>
+      <article class="learn-offer">
+        <div class="ph"><img src="/images/MattandGreg.webp" alt="Matt and Greg Montgomery with boxes of outdoor speakers" width="1284" height="1274" loading="lazy" style="object-position:50% 22%"></div>
+        <div class="body">
+          <span class="kind">With our team</span>
+          <h3>Design Service</h3>
+          <p>A 30-minute Design Call with Matt or Greg. $150.</p>
+          <div class="act"><a class="btn btn-outline" href="/design-service/">Book a Design Call</a></div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 </main>
