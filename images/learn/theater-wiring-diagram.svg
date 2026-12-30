@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Home theater wiring diagram</title>
+  <desc id="desc">Home theater wiring diagram showing a receiver connected to speakers with speaker wire, a subwoofer with RG6 coax, and a projector with HDMI or Cat6A, the basic runs for a theater prewire.</desc>
+  <rect width="1600" height="900" fill="#F5F5F7"/>
+
+  <g fill="none" stroke="#1D1D1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 455 405 C 760 405, 810 165, 1125 165"/>
+    <path d="M 455 445 C 690 470, 950 470, 1190 445"/>
+    <path d="M 455 485 C 760 485, 810 710, 1135 710"/>
+  </g>
+
+  <g fill="#FFFFFF" stroke="#1D1D1F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Receiver -->
+    <g id="receiver">
+      <rect x="150" y="520" width="44" height="20" rx="6"/>
+      <rect x="366" y="520" width="44" height="20" rx="6"/>
+      <rect x="105" y="370" width="350" height="150" rx="22"/>
+      <rect x="140" y="402" width="174" height="57" rx="10"/>
+      <circle cx="380" cy="445" r="38"/>
+      <path d="M 380 445 L 380 418"/>
+      <circle cx="153" cy="487" r="5" fill="#1D1D1F" stroke="none"/>
+      <circle cx="181" cy="487" r="5" fill="#1D1D1F" stroke="none"/>
+      <path d="M 220 487 H 313"/>
+    </g>
+
+    <!-- Speakers -->
+    <g id="speakers">
+      <path d="M 1172 226 V 248 M 1143 250 H 1201"/>
+      <path d="M 1448 226 V 248 M 1419 250 H 1477"/>
+      <rect x="1125" y="65" width="94" height="161" rx="16"/>
+      <circle cx="1172" cy="96" r="10"/>
+      <circle cx="1172" cy="140" r="20"/>
+      <circle cx="1172" cy="193" r="20"/>
+
+      <rect x="1401" y="65" width="94" height="161" rx="16"/>
+      <circle cx="1448" cy="96" r="10"/>
+      <circle cx="1448" cy="140" r="20"/>
+      <circle cx="1448" cy="193" r="20"/>
+
+      <rect x="1239" y="155" width="142" height="95" rx="16"/>
+      <circle cx="1276" cy="202" r="19"/>
+      <circle cx="1344" cy="202" r="19"/>
+      <circle cx="1310" cy="202" r="6"/>
+    </g>
+
+    <!-- Subwoofer -->
+    <g id="subwoofer">
+      <rect x="1214" y="530" width="38" height="16" rx="5"/>
+      <rect x="1368" y="530" width="38" height="16" rx="5"/>
+      <rect x="1190" y="355" width="240" height="180" rx="22"/>
+      <circle cx="1310" cy="441" r="65"/>
+      <circle cx="1310" cy="441" r="38"/>
+      <circle cx="1310" cy="441" r="11"/>
+    </g>
+
+    <!-- Projector -->
+    <g id="projector">
+      <rect x="1170" y="770" width="40" height="16" rx="5"/>
+      <rect x="1410" y="770" width="40" height="16" rx="5"/>
+      <rect x="1135" y="635" width="350" height="140" rx="24"/>
+      <circle cx="1220" cy="705" r="48"/>
+      <circle cx="1220" cy="705" r="25"/>
+      <path d="M 1320 678 H 1440 M 1320 705 H 1440 M 1320 732 H 1440"/>
+    </g>
+  </g>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" fill="#1D1D1F" text-anchor="middle">
+    <g font-size="46" font-weight="600">
+      <text x="280" y="604">Receiver</text>
+      <text x="1310" y="305">Speakers</text>
+      <text x="1310" y="596">Subwoofer</text>
+      <text x="1310" y="840">Projector</text>
+    </g>
+    <g font-size="38" font-weight="500">
+      <rect x="649.1" y="243.8" width="296.0" height="68" rx="34" fill="#FFFFFF" stroke="#D2D2D7" stroke-width="2"/>
+      <text x="797.1" y="277.8" dy="13">Speaker wire</text>
+      <rect x="707.6" y="429.8" width="226.0" height="68" rx="34" fill="#FFFFFF" stroke="#D2D2D7" stroke-width="2"/>
+      <text x="820.6" y="463.8" dy="13">RG6 coax</text>
+      <rect x="626.5" y="563.5" width="322.0" height="68" rx="34" fill="#FFFFFF" stroke="#D2D2D7" stroke-width="2"/>
+      <text x="787.5" y="597.5" dy="13">HDMI or Cat6A</text>
+    </g>
+  </g>
+</svg>

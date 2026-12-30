@@ -30,7 +30,7 @@ function rel(file) {
 
 test('canonical footer includes Utah Installations and the renamed landscape link', () => {
   const footer = siteFooterHtml();
-  assert.match(footer, /Utah Installations/);
+  assert.match(footer, /<div class="footer-heading"><a href="\/utah\/">Utah Installations<\/a><\/div>/);
   assert.match(footer, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);
   assert.match(footer, /href="\/utah\/landscape-speakers\/">Utah Landscape Speakers</);
   assert.equal(footer.includes('>Landscape Speakers<'), false);

@@ -49,7 +49,7 @@ export function siteFooterHtml({ trackHp = false } = {}) {
         </ul>
       </div>
       <div class="footer-col">
-        <div class="footer-heading">Utah Installations</div>
+        <div class="footer-heading"><a href="/utah/">Utah Installations</a></div>
         <ul>
           <li><a href="/utah/home-theater-installation/">Utah Home Theater Install</a></li>
           <li><a href="/utah/landscape-speakers/">Utah Landscape Speakers</a></li>
