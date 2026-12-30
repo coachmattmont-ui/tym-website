@@ -1,11 +1,12 @@
 // Canonical public footer. Pages middleware injects this so future edits happen here.
+import { socialLinksHtml } from './site-social.js';
+
 export const SITE_FOOTER_CSS = '/assets/site-footer.css';
 
 const FOOTER_RE = /<footer class="(?:footer|tym-footer)">[\s\S]*?<\/footer>/;
 const CSS_RE = /\/assets\/site-footer\.css(?:\?v=[^"'\\\s>]*)?/;
 
-export function siteFooterHtml({ trackHp = false } = {}) {
-  const hp = trackHp ? ' data-hp="secondary"' : '';
+export function siteFooterHtml() {
   return `<footer class="footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -16,7 +17,6 @@ export function siteFooterHtml({ trackHp = false } = {}) {
           <a href="mailto:design@tymhomes.com">design@tymhomes.com</a>
           <a href="tel:+18017831958">(801) 783-1958</a>
         </div>
-        <a href="/quote-tool/" class="quote-btn"${hp}>Get My Instant Quote</a>
       </div>
       <div class="footer-col">
         <div class="footer-heading">Services</div>
@@ -35,7 +35,6 @@ export function siteFooterHtml({ trackHp = false } = {}) {
           <li><a href="/learn/">Learn</a></li>
           <li><a href="/guides/">Free Guides</a></li>
           <li><a href="/free-bundle/">Free Wiring Bundle</a></li>
-          <li><a href="https://www.youtube.com/@SmartHomeBrothers" target="_blank" rel="noopener">YouTube</a></li>
           <li><a href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Smart Home Club</a></li>
         </ul>
       </div>
@@ -48,13 +47,14 @@ export function siteFooterHtml({ trackHp = false } = {}) {
         </ul>
       </div>
       <div class="footer-col">
-        <div class="footer-heading">Utah Installations</div>
+        <div class="footer-heading"><a href="/utah/">Utah Installations</a></div>
         <ul>
           <li><a href="/utah/home-theater-installation/">Utah Home Theater Install</a></li>
           <li><a href="/utah/landscape-speakers/">Utah Landscape Speakers</a></li>
         </ul>
       </div>
     </div>
+    ${socialLinksHtml({ className: 'footer-social' })}
     <div class="footer-bottom">© 2026 Tym, LLC · SmartHome Brothers™</div>
   </div>
 </footer>`;
@@ -64,10 +64,6 @@ export function extractSiteFooter(html) {
   if (typeof html !== 'string') return '';
   const match = html.match(FOOTER_RE);
   return match ? match[0] : '';
-}
-
-function footerTracksHp(footerHtml) {
-  return /class="quote-btn"[^>]*data-hp="secondary"/.test(footerHtml);
 }
 
 function injectFooterCss(html) {
@@ -81,6 +77,6 @@ export function applySiteFooter(html) {
   if (typeof html !== 'string' || !html) return html;
   const current = extractSiteFooter(html);
   if (!current) return html;
-  const next = html.replace(FOOTER_RE, siteFooterHtml({ trackHp: footerTracksHp(current) }));
+  const next = html.replace(FOOTER_RE, siteFooterHtml());
   return injectFooterCss(next);
 }

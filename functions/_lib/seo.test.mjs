@@ -10,7 +10,11 @@ const SAME_AS = [
   'https://www.youtube.com/@SmartHomeBrothers',
   'https://www.instagram.com/smarthomebrothers/',
   'https://www.tiktok.com/@smarthomebrothers',
+  'https://www.facebook.com/smarthomebrothers/',
   'https://x.com/Smart_Home_Bros',
+  'https://www.linkedin.com/company/tym-smart-homes-home-theaters/',
+  'https://www.reddit.com/user/Turbulent_Soil189/',
+  'https://www.pinterest.com/smarthomebrothers/',
   'https://www.skool.com/smarthomeclub/about'
 ];
 const FORBIDDEN = [
@@ -206,6 +210,13 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   assert.ok(people.includes('Greg Montgomery'));
   const aboutRaw = jsonLdBlocks(read('about/index.html')).join('\n');
   FORBIDDEN.forEach((pattern) => assert.equal(pattern.test(aboutRaw), false));
+  const aboutOrg = findByType(about, 'Organization')[0];
+  SAME_AS.forEach((url) => assert.ok((aboutOrg.sameAs || []).includes(url), `about missing sameAs ${url}`));
+  const aboutHtml = read('about/index.html');
+  assert.match(aboutHtml, /<nav class="about-social" aria-label="Tym on social media">/);
+  SAME_AS.filter((url) => !url.includes('skool.com')).forEach((url) => {
+    assert.match(aboutHtml, new RegExp(`href="${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*aria-label="Tym on `));
+  });
 
   const club = parseJsonLd(read('club/index.html'), 'club');
   const clubPage = findByType(club, 'WebPage')[0];
@@ -246,9 +257,28 @@ test('Utah home theater installation page publishes LocalBusiness and FAQ schema
   const businesses = findByType(docs, 'HomeAndConstructionBusiness');
   assert.ok(businesses.length >= 1);
   assert.equal(businesses[0].telephone, '+1-801-783-1958');
+  SAME_AS.forEach((url) => assert.ok((businesses[0].sameAs || []).includes(url), `utah theater missing sameAs ${url}`));
+  const landscape = parseJsonLd(read('utah/landscape-speakers/index.html'), 'utah-landscape');
+  const landscapeBusinesses = findByType(landscape, 'HomeAndConstructionBusiness');
+  assert.ok(landscapeBusinesses.length >= 1);
+  SAME_AS.forEach((url) => assert.ok((landscapeBusinesses[0].sameAs || []).includes(url), `utah landscape missing sameAs ${url}`));
   const faqs = findByType(docs, 'FAQPage');
   assert.ok(faqs.length >= 1);
   assert.match(read('sitemap.xml'), /https:\/\/tymhomes\.com\/utah\/home-theater-installation\//);
+});
+
+test('Utah hub page publishes LocalBusiness, FAQ, and breadcrumb schema', () => {
+  const docs = parseJsonLd(read('utah/index.html'), 'utah-hub');
+  const businesses = findByType(docs, 'LocalBusiness');
+  assert.ok(businesses.length >= 1);
+  assert.equal(businesses[0].telephone, '+1-801-783-1958');
+  SAME_AS.forEach((url) => assert.ok((businesses[0].sameAs || []).includes(url), `utah hub missing sameAs ${url}`));
+  assert.equal(businesses[0].address.streetAddress, undefined);
+  const faqs = findByType(docs, 'FAQPage');
+  assert.ok(faqs.length >= 1);
+  const crumbs = findByType(docs, 'BreadcrumbList');
+  assert.equal(crumbs[0].itemListElement[1].item, 'https://tymhomes.com/utah/');
+  assert.match(read('sitemap.xml'), /https:\/\/tymhomes\.com\/utah\//);
 });
 
 test('layout tool is indexable and private dashboards stay disallowed', () => {
