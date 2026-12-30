@@ -42,6 +42,10 @@ test('landscape speakers page is indexable static HTML with the approved copy an
   assert.match(page, /href="\/theater\/">Theaters</);
   assert.match(page, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);
   assert.match(page, /href="\/utah\/landscape-speakers\/">Utah Landscape Speakers</);
+  assert.match(page, /aria-label="Breadcrumb"/);
+  assert.match(page, /<a href="\/utah\/">Utah<\/a>/);
+  assert.match(page, /"name": "Utah"/);
+  assert.match(page, /"item": "https:\/\/tymhomes.com\/utah\/"/);
   assert.equal(page.includes('class="soon"'), false);
   assert.equal(/Google rating|\d\.\d\s*(?:\/\s*5|stars?|out of 5)/i.test(page), false);
   assert.equal(page.includes('4.1'), false);

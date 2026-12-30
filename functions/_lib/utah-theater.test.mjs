@@ -39,6 +39,10 @@ test('Utah home theater page is indexable static HTML with the approved copy and
   assert.equal(/Google rating/i.test(page), false);
   assert.match(page, /href="\/theater\/">Theaters</);
   assert.match(page, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);
+  assert.match(page, /aria-label="Breadcrumb"/);
+  assert.match(page, /<a href="\/utah\/">Utah<\/a>/);
+  assert.match(page, /"name": "Utah"/);
+  assert.match(page, /"item": "https:\/\/tymhomes.com\/utah\/"/);
   assert.match(sitemap, /https:\/\/tymhomes\.com\/utah\/home-theater-installation\//);
   assert.match(theater, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);
   assert.match(home, /href="\/utah\/home-theater-installation\/">Utah Home Theater Install</);

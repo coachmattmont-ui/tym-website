@@ -251,6 +251,19 @@ test('Utah home theater installation page publishes LocalBusiness and FAQ schema
   assert.match(read('sitemap.xml'), /https:\/\/tymhomes\.com\/utah\/home-theater-installation\//);
 });
 
+test('Utah hub page publishes LocalBusiness, FAQ, and breadcrumb schema', () => {
+  const docs = parseJsonLd(read('utah/index.html'), 'utah-hub');
+  const businesses = findByType(docs, 'LocalBusiness');
+  assert.ok(businesses.length >= 1);
+  assert.equal(businesses[0].telephone, '+1-801-783-1958');
+  assert.equal(businesses[0].address.streetAddress, undefined);
+  const faqs = findByType(docs, 'FAQPage');
+  assert.ok(faqs.length >= 1);
+  const crumbs = findByType(docs, 'BreadcrumbList');
+  assert.equal(crumbs[0].itemListElement[1].item, 'https://tymhomes.com/utah/');
+  assert.match(read('sitemap.xml'), /https:\/\/tymhomes\.com\/utah\//);
+});
+
 test('layout tool is indexable and private dashboards stay disallowed', () => {
   assert.equal(read('robots.txt').includes('Disallow: /layout'), false);
   assert.equal(read('robots.txt').includes('/layout-beta'), false);
