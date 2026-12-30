@@ -578,8 +578,6 @@ test('restored Dolby Atmos page is indexable and the held Atmos URLs 301 to it',
   const sources = [
     '/dolby-atmos-for-home-theaters/',
     '/dolby-atmos-for-home-theaters',
-    '/home-theater-surround-sound/dolby-atmos/dolby-atmos-movies-on-blu-ray/',
-    '/home-theater-surround-sound/dolby-atmos/dolby-atmos-movies-on-blu-ray',
     '/project_tag/dolby-atmos/',
     '/project_tag/dolby-atmos',
     '/podcast-003-dolby-atmos/',

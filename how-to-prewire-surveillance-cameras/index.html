@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Prewire Surveillance Cameras | Tym</title>
+<meta name="description" content="How to prewire IP and analog surveillance cameras, including Cat5e, PoE, Siamese coax, and placement notes.">
+<link rel="canonical" href="https://tymhomes.com/how-to-prewire-surveillance-cameras/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tym">
+<meta property="og:title" content="How to Prewire Surveillance Cameras">
+<meta property="og:description" content="How to prewire IP and analog surveillance cameras, including Cat5e, PoE, Siamese coax, and placement notes.">
+<meta property="og:url" content="https://tymhomes.com/how-to-prewire-surveillance-cameras/">
+<meta property="og:image" content="https://tymhomes.com/images/learn/prewire-2027/camera.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Prewire Surveillance Cameras">
+<meta name="twitter:description" content="How to prewire IP and analog surveillance cameras, including Cat5e, PoE, Siamese coax, and placement notes.">
+<meta name="twitter:image" content="https://tymhomes.com/images/learn/prewire-2027/camera.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/home-apple.css?v=learnapple1">
+<link rel="stylesheet" href="/assets/blog-apple.css?v=herobalance1">
+<style>
+.art-head h1,.art-body h2,.art-body h3{text-wrap:balance}
+.art-body h2,.art-body h3{scroll-margin-top:80px}
+.art-body h3{margin:32px 0 10px;font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-0.018em;color:#1D1D1F}
+.price-note{margin:0 0 28px;padding:18px 22px;background:#F5F5F7;border:1px solid #E5E5EA;border-radius:16px;font-size:16px;line-height:1.5;color:#424245}
+.price-note a{color:#0066CC;text-decoration:none}
+.price-note a:hover{text-decoration:underline;text-underline-offset:3px}
+.yt{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:20px;margin:8px 0 32px;background:#000}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.prod{margin:4px 0 26px;padding:6px 24px;background:#F5F5F7;border:1px solid #E5E5EA;border-radius:20px;list-style:none}
+.prod li{padding:12px 0;border-bottom:1px solid #E5E5EA;font-size:18px;line-height:1.4;color:#1D1D1F;font-weight:500;display:flex;justify-content:space-between;gap:16px}
+.prod li:last-child{border-bottom:0}
+.prod li span{color:#6E6E73;font-weight:400}
+.movie-list{columns:2;column-gap:32px;margin:0 0 28px;padding:0;list-style:none}
+.movie-list li{break-inside:avoid;margin:0 0 8px;font-size:16px;line-height:1.4}
+.movie-list a{color:#1D1D1F}
+.art-hero.photo img{aspect-ratio:3/2;object-fit:cover}
+@media (max-width:759px){
+  .prod{padding:4px 18px}
+  .prod li{font-size:16px;flex-direction:column;gap:4px}
+  .movie-list{columns:1}
+  .art-body h3{font-size:19px}
+}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '522485526738484');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C44FWQVXVS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C44FWQVXVS');
+</script>
+<!-- End Google tag -->
+<!-- PostHog -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only'});
+</script>
+<!-- End PostHog -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://tymhomes.com/how-to-prewire-surveillance-cameras/#article",
+      "headline": "How to Prewire Surveillance Cameras",
+      "description": "How to prewire IP and analog surveillance cameras, including Cat5e, PoE, Siamese coax, and placement notes.",
+      "image": "https://tymhomes.com/images/learn/prewire-2027/camera.jpg",
+      "datePublished": "2016-03-15",
+      "dateModified": "2018-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Matt Montgomery",
+        "url": "https://tymhomes.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Tym",
+        "url": "https://tymhomes.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://tymhomes.com/assets/smarthome-brothers-logo.svg"
+        }
+      },
+      "mainEntityOfPage": "https://tymhomes.com/how-to-prewire-surveillance-cameras/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Learn",
+          "item": "https://tymhomes.com/learn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How to Prewire Surveillance Cameras",
+          "item": "https://tymhomes.com/how-to-prewire-surveillance-cameras/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/site-footer.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo" aria-label="SmartHome Brothers by TYM, home"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="142" height="40"></a>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="/theater/">Theaters</a></li>
+      <li><a href="/smart-home/">Smart Home</a></li>
+      <li><a href="/design-service/">Work With Us</a></li>
+      <li><a href="/learn/" aria-current="page">Learn</a></li>
+      <li><a href="/club/">Club</a></li>
+    </ul>
+    <div class="nav-end">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<article>
+  <header class="art-head">
+    <a class="art-back" href="/learn/">‹ All articles</a>
+    <p class="eyebrow">Prewire &amp; Wiring</p>
+    <h1>How to Prewire Surveillance Cameras</h1>
+    <p class="dek">IP vs analog cameras, Cat5e, PoE, and where to place them.</p>
+    <div class="art-byline">
+      <img src="/images/Matt.webp" alt="Matt Montgomery">
+      <div>
+        <div class="bn">Matt Montgomery</div>
+        <div class="bm"><time datetime="2016-03-15">Mar 15, 2016</time> · 4 min read</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="art-hero photo">
+    <figure>
+      <img src="/images/learn/prewire-2027/camera.jpg" alt="White dome security camera mounted under a soffit" width="1600" height="1067">
+    </figure>
+  </div>
+
+  <div class="art-body">
+    <p>We get asked about wireless cameras a lot. Remember, wireless Cameras still need a power cable. Since you’re already running a cable for power, why not pull the camera wire with it.</p>
+    <p>There are two types of Cameras. IP and Analog. IP cameras are ‘Network’ cameras. Meaning they plug into the home network. Analog cameras are where we’ve been for the last 20 years.</p>
+    <h2 id="ip">Prewiring for IP Cameras</h2>
+    <p>Run (1) Cat5e or Cat6 to the Camera location. Most IP camera systems are going to use something called POE (Power over Ethernet). The system sends power out to the camera over the Cat5e, so you don’t need a second cable for power.</p>
+    <h2 id="analog">Analog Cameras</h2>
+    <p>The traditional method for wiring an Analog camera is to run a Siamese Coax, which is a RG59 wire, and an 18/2 wire bundled into one cable. The Coax sends the video, and the 18/2 runs the power to the camera. You can still do this and it’s perfectly acceptable.</p>
+    <p>You can also run a (1) Cat5e cable, and use a Balun to on both ends of the Cat5e to both power the camera and send the Video Camera. The baluns are a little more money, but comparable when you consider the difference in price between the Cat5e and Siamese Coax.</p>
+    <h2 id="faqs">Some Helpful Notes and FAQ’s</h2>
+    <ul class="dots">
+      <li>We recommend placing your cameras at a height and location that is easily accessibly with an average sized ladder. You’re going to need to clean the cameras once in a while, or repoint them. You don’t want to have to rent a 30’ extension ladder. And honestly, the closer the camera is to the ground, the better the image is you’re trying to see. Keep it up high enough it’s out of reach by foot, but close enough for a regular ladder.</li>
+      <li>A lot of companies will wire both wires to every location to keep their options open. They’ll run a Cat5e, and Siamese coax.</li>
+      <li>To save cost, we almost always run (1) Cat5e. We can use it for IP cameras, which is the majority of the cameras we install these days, but if need be we can use Baluns and convert it for Analog cameras.</li>
+    </ul>
+    <p>*Some companies offer HD over Coax. It’s a little cheaper than IP as an HD camera solution. If you go this approach, you should use Siamese Coax, not Cat5e.</p>
+    <p>If you want the current whole-home list, read <a href="/learn/what-to-prewire-smart-home/">what to prewire in a smart home</a>. For theater wiring, see <a href="/learn/how-to-wire-a-home-theater/">how to wire a home theater</a>.</p>
+    <p>Need a plan for camera locations? Try the <a href="/layout/">Layout Tool</a> or book a <a href="/design-service/">Design Call</a>.</p>
+
+  </div>
+
+  <div class="author-bio">
+    <img src="/images/Matt.webp" alt="Matt Montgomery">
+    <p><b>Matt Montgomery</b>, co-founder and design lead at Tym. Designing smart homes and theaters since 2009. <a href="/about/">Our story</a></p>
+  </div>
+
+  <section class="more-learn">
+    <div class="wrap">
+      <h2>More from Learn.</h2>
+      <div class="learn-grid">
+        <a class="learn-card" href="/learn/how-to-wire-a-home-theater/">
+          <div class="th"><img src="/images/learn/hero-prewire.webp" alt="Home theater prewire with ceiling speaker wires hanging from a coffered ceiling during construction" loading="lazy"></div>
+          <p class="meta">Custom Theaters · Dec 30, 2026 · 9 min</p>
+          <h3>How to Wire a Home Theater (and What the Wire Costs)</h3>
+        </a>
+        <a class="learn-card" href="/learn/what-to-prewire-smart-home/">
+          <div class="th"><img src="/images/learn/prewire-2027/framing-prewire.jpg" alt="Open wood framing on a home under construction, before the walls and ceiling are closed" loading="lazy"></div>
+          <p class="meta">Smart Home · Dec 26, 2026 · 7 min</p>
+          <h3>What to Prewire in Your Smart Home in 2027</h3>
+        </a>
+        <a class="learn-card" href="/home-theater-surround-sound/dolby-atmos/">
+          <div class="th"><img src="/images/learn/prewire-2027/theater-star-ceiling.jpg" alt="Dedicated home theater with in-ceiling speakers and a star-lit ceiling" loading="lazy"></div>
+          <p class="meta">Home Theater · Dec 25, 2026 · 6 min</p>
+          <h3>Dolby Atmos speaker placement: 5.1.2, 5.1.4 and 5.2.4</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo"><img src="/assets/smarthome-brothers-logo.svg" alt="SmartHome Brothers by TYM" width="156" height="44"></a>
+        <p class="tagline">Smart home &amp; theater design, Utah-based, delivered nationwide.</p>
+        <div class="contact">
+          <a href="mailto:design@tymhomes.com">design@tymhomes.com</a>
+          <a href="tel:+18017831958">(801) 783-1958</a>
+        </div>
+        <a href="/quote-tool/" class="quote-btn">Get My Instant Quote</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">Services</div>
+        <ul>
+          <li><a href="/quote-tool/">Instant Quote</a></li>
+          <li><a href="/layout/">Layout Tool · $29</a></li>
+          <li><a href="/packages/aetherion-max/">Theater Package</a></li>
+          <li><a href="/theater/">Theater Design</a></li>
+          <li><a href="/design-service/">Work With Us</a></li>
+          <li><a href="/dealer/">For Dealers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">Learn</div>
+        <ul>
+          <li><a href="/learn/">Learn</a></li>
+          <li><a href="/guides/">Free Guides</a></li>
+          <li><a href="/free-bundle/">Free Wiring Bundle</a></li>
+          <li><a href="https://www.youtube.com/@SmartHomeBrothers" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Smart Home Club</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">Company</div>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/club/">Club</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-heading">Utah Installations</div>
+        <ul>
+          <li><a href="/utah/home-theater-installation/">Utah Home Theater Install</a></li>
+          <li><a href="/utah/landscape-speakers/">Utah Landscape Speakers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Tym, LLC · SmartHome Brothers™</div>
+  </div>
+</footer>
+
+<script src="/assets/chrome-apple.js?v=learnapple1"></script>
+<script src="/assets/hp.js?v=learnapple1"></script>
+<script src="/assets/funnel-track.js?v=funnel1" defer></script>
+</body>
+</html>

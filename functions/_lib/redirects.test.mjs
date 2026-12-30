@@ -3,23 +3,42 @@ import fs from 'node:fs';
 import test from 'node:test';
 
 const DEST = '/learn/what-to-prewire-smart-home/';
+const THEATER_WIRE_DEST = '/learn/how-to-wire-a-home-theater/';
 const PREWIRE_PATHS = [
-  '/how-to-prewire-surround-sound',
-  '/how-to-prewire-surround-sound/',
   '/how-to-prewire-distributed-home-audio',
   '/how-to-prewire-distributed-home-audio/',
   '/how-to-prewire-video-distribution',
   '/how-to-prewire-video-distribution/',
-  '/how-to-prewire-home-security',
-  '/how-to-prewire-home-security/',
-  '/how-to-prewire-surveillance-cameras',
-  '/how-to-prewire-surveillance-cameras/',
   '/how-to-prewire-everything-else',
   '/how-to-prewire-everything-else/',
   '/how-to-prewire-your-smart-home-ebook',
   '/how-to-prewire-your-smart-home-ebook/',
   '/want-to-prewire-your-own-home-we-can-help',
   '/want-to-prewire-your-own-home-we-can-help/'
+];
+const SURROUND_PREWIRE_PATHS = [
+  '/how-to-prewire-surround-sound',
+  '/how-to-prewire-surround-sound/'
+];
+const REVIVED_PATHS = [
+  '/how-much-does-control4-audio-cost',
+  '/how-much-does-control4-audio-cost/',
+  '/how-much-does-savant-audio-cost',
+  '/how-much-does-savant-audio-cost/',
+  '/how-much-does-a-media-rack-cost',
+  '/how-much-does-a-media-rack-cost/',
+  '/how-much-does-home-audio-cost',
+  '/how-much-does-home-audio-cost/',
+  '/how-to-wire-speakers-for-your-home-audio',
+  '/how-to-wire-speakers-for-your-home-audio/',
+  '/what-to-look-for-in-home-theater-seating',
+  '/what-to-look-for-in-home-theater-seating/',
+  '/home-theater-surround-sound/dolby-atmos/dolby-atmos-movies-on-blu-ray',
+  '/home-theater-surround-sound/dolby-atmos/dolby-atmos-movies-on-blu-ray/',
+  '/how-to-prewire-surveillance-cameras',
+  '/how-to-prewire-surveillance-cameras/',
+  '/how-to-prewire-home-security',
+  '/how-to-prewire-home-security/'
 ];
 
 function parseRedirects() {
@@ -61,6 +80,24 @@ test('old prewire URLs 301 in one hop to the 2027 Learn article', () => {
 
   const leftoverGuides = rules.filter((parts) => PREWIRE_PATHS.includes(parts[0]) && parts[1] === '/guides/');
   assert.deepEqual(leftoverGuides, []);
+
+  for (const source of SURROUND_PREWIRE_PATHS) {
+    assert.equal(counts.get(source), 1, `${source} must have exactly one redirect rule`);
+    const parts = bySource.get(source);
+    assert.ok(parts, source);
+    assert.equal(parts[1], THEATER_WIRE_DEST, source);
+    assert.equal(parts[2], '301', source);
+  }
+});
+
+test('revived old blog URLs are live pages, not redirects', () => {
+  const { rules } = parseRedirects();
+  const bySource = new Map(rules.map((parts) => [parts[0], parts]));
+  for (const source of REVIVED_PATHS) {
+    assert.equal(bySource.has(source), false, `${source} must not redirect`);
+  }
+  assert.equal(bySource.get('/home-security-systems/')[1], '/');
+  assert.equal(bySource.get('/home-security-systems/')[2], '301');
 });
 
 test('retired prewire ebook 301s in one hop to the Quick Guide PDF', () => {
