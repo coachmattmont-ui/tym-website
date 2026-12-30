@@ -27,7 +27,14 @@ test('Learn hub keeps every live guide as a static HTML link', () => {
   assert.match(html, /data-category="/);
   assert.match(html, /data-keywords="/);
   assert.match(html, /Add a new Learn card/);
-  assert.match(html, /placeholder="Search guides, wiring, costs…"/);
+  assert.match(html, /placeholder="Search posts, wiring, costs…"/);
+  assert.match(html, />All Posts</);
+  assert.match(html, />Quick Index</);
+  assert.match(html, /Showing 5 of 5 posts/);
+  assert.match(html, /No posts match that search/);
+  assert.equal(/All guides/i.test(html), false);
+  assert.equal(/Search guides/i.test(html), false);
+  assert.equal(html.includes('learn-side-topics'), false);
   ['All', 'Home Theater', 'Prewire &amp; Wiring', 'Smart Home &amp; Audio', 'Costs &amp; Pricing'].forEach((label) => {
     assert.match(html, new RegExp(`>${label}<`));
   });
