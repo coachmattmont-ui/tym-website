@@ -26,6 +26,9 @@ test('Utah hub page is indexable static HTML with the approved copy and schema',
   assert.match(page, /href="\/utah\/home-theater-installation\/"/);
   assert.match(page, /href="\/utah\/landscape-speakers\/"/);
   assert.match(page, /Call or text <a href="tel:\+18017831958">\(801\) 783-1958<\/a>/);
+  assert.match(page, /id="how-h">Prep your space, we quote it, we install it\.</);
+  assert.match(page, /Most installs completed in a single day\./);
+  assert.equal(page.includes('Tell us, we quote it, we install in a day.'), false);
   assert.match(page, /Tell us about your room or yard/);
   assert.match(page, /We quote it/);
   assert.match(page, /We install in a day/);
