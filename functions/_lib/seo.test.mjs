@@ -272,6 +272,7 @@ test('Utah hub page publishes LocalBusiness, FAQ, and breadcrumb schema', () => 
   const businesses = findByType(docs, 'LocalBusiness');
   assert.ok(businesses.length >= 1);
   assert.equal(businesses[0].telephone, '+1-801-783-1958');
+  SAME_AS.forEach((url) => assert.ok((businesses[0].sameAs || []).includes(url), `utah hub missing sameAs ${url}`));
   assert.equal(businesses[0].address.streetAddress, undefined);
   const faqs = findByType(docs, 'FAQPage');
   assert.ok(faqs.length >= 1);

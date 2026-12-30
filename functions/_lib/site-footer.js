@@ -6,8 +6,7 @@ export const SITE_FOOTER_CSS = '/assets/site-footer.css';
 const FOOTER_RE = /<footer class="(?:footer|tym-footer)">[\s\S]*?<\/footer>/;
 const CSS_RE = /\/assets\/site-footer\.css(?:\?v=[^"'\\\s>]*)?/;
 
-export function siteFooterHtml({ trackHp = false } = {}) {
-  const hp = trackHp ? ' data-hp="secondary"' : '';
+export function siteFooterHtml() {
   return `<footer class="footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -18,7 +17,6 @@ export function siteFooterHtml({ trackHp = false } = {}) {
           <a href="mailto:design@tymhomes.com">design@tymhomes.com</a>
           <a href="tel:+18017831958">(801) 783-1958</a>
         </div>
-        <a href="/quote-tool/" class="quote-btn"${hp}>Get My Instant Quote</a>
       </div>
       <div class="footer-col">
         <div class="footer-heading">Services</div>
@@ -68,10 +66,6 @@ export function extractSiteFooter(html) {
   return match ? match[0] : '';
 }
 
-function footerTracksHp(footerHtml) {
-  return /class="quote-btn"[^>]*data-hp="secondary"/.test(footerHtml);
-}
-
 function injectFooterCss(html) {
   if (CSS_RE.test(html)) return html;
   const link = `<link rel="stylesheet" href="${SITE_FOOTER_CSS}">`;
@@ -83,6 +77,6 @@ export function applySiteFooter(html) {
   if (typeof html !== 'string' || !html) return html;
   const current = extractSiteFooter(html);
   if (!current) return html;
-  const next = html.replace(FOOTER_RE, siteFooterHtml({ trackHp: footerTracksHp(current) }));
+  const next = html.replace(FOOTER_RE, siteFooterHtml());
   return injectFooterCss(next);
 }

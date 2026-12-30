@@ -46,12 +46,6 @@ footer.footer .tagline{margin-top:16px;max-width:26em;line-height:1.5}
 footer.footer .contact{margin-top:14px;display:flex;flex-direction:column;gap:6px}
 footer.footer .contact a{color:#1D1D1F;text-decoration:none}
 footer.footer .contact a:hover{text-decoration:underline}
-footer.footer .quote-btn{
-  display:inline-flex;align-items:center;justify-content:center;margin-top:22px;
-  border:1px solid #1D1D1F;border-radius:980px;color:#1D1D1F;background:transparent;
-  font-size:13px;font-weight:500;line-height:1;padding:11px 18px;text-decoration:none;transition:background .2s,color .2s;
-}
-footer.footer .quote-btn:hover{background:#1D1D1F;color:#fff}
 footer.footer .footer-heading{font-size:13px;font-weight:600;color:#1D1D1F;margin:0 0 12px}
 footer.footer .footer-col li{margin:0 0 9px}
 footer.footer .footer-col a{color:#424245;text-decoration:none}

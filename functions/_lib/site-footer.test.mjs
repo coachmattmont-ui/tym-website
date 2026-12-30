@@ -35,7 +35,9 @@ test('canonical footer includes Utah Installations and the renamed landscape lin
   assert.match(footer, /href="\/utah\/landscape-speakers\/">Utah Landscape Speakers</);
   assert.equal(footer.includes('>Landscape Speakers<'), false);
   assert.equal(footer.includes('data-hp='), false);
-  assert.match(siteFooterHtml({ trackHp: true }), /class="quote-btn" data-hp="secondary"/);
+  assert.equal(footer.includes('quote-btn'), false);
+  assert.equal(footer.includes('Get My Instant Quote'), false);
+  assert.match(footer, /href="\/quote-tool\/">Instant Quote</);
 });
 
 test('canonical footer publishes eight icon-only social links', () => {
@@ -61,7 +63,7 @@ test('applySiteFooter rewrites public footers and leaves dashboards alone', () =
 
   const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const homeOut = applySiteFooter(home);
-  assert.equal(extractSiteFooter(homeOut), siteFooterHtml({ trackHp: true }));
+  assert.equal(extractSiteFooter(homeOut), siteFooterHtml());
 
   const dealer = fs.readFileSync(path.join(ROOT, 'dealer/index.html'), 'utf8');
   const dealerOut = applySiteFooter(dealer);
@@ -74,12 +76,12 @@ test('applySiteFooter rewrites public footers and leaves dashboards alone', () =
 
 test('every public HTML page uses the canonical footer', () => {
   const canonical = siteFooterHtml();
-  const homepage = siteFooterHtml({ trackHp: true });
   const css = fs.readFileSync(path.join(ROOT, 'assets/site-footer.css'), 'utf8');
   assert.match(css, /html body footer\.footer \.footer-grid\.footer-grid/);
   assert.match(css, /grid-template-columns:1\.5fr 1fr 1fr 1fr 1\.15fr/);
   assert.match(css, /html body footer\.footer \.footer-social/);
   assert.match(css, /grid-template-columns:repeat\(4,44px\)/);
+  assert.equal(css.includes('.quote-btn'), false);
 
   for (const file of htmlFiles()) {
     const name = rel(file);
@@ -90,17 +92,10 @@ test('every public HTML page uses the canonical footer', () => {
     }
     const footer = extractSiteFooter(html);
     assert.ok(footer, name + ' is missing the public footer');
-    if (name === 'index.html' || name === 'home-a.html') {
-      assert.equal(footer, homepage, name + ' footer drifted from the homepage canonical footer');
-    } else {
-      assert.equal(footer, canonical, name + ' footer drifted from the canonical footer');
-    }
+    assert.equal(footer, canonical, name + ' footer drifted from the canonical footer');
     assert.match(html, /\/assets\/site-footer\.css/, name + ' is missing site-footer.css');
     assert.equal(html.includes('href="/utah/landscape-speakers/">Landscape Speakers<'), false);
     const served = applySiteFooter(html);
-    assert.equal(
-      extractSiteFooter(served),
-      name === 'index.html' || name === 'home-a.html' ? homepage : canonical
-    );
+    assert.equal(extractSiteFooter(served), canonical);
   }
 });
