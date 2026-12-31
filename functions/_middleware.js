@@ -3,12 +3,40 @@ import { applyContactEmail } from './_lib/contact-email.js';
 import { gateDashboardRequest } from './_lib/dashboard-gate.js';
 import { applySiteFooter } from './_lib/site-footer.js';
 
+const POST_ID_REDIRECTS = {
+  '449': '/portfolio/',
+  '2343': '/portfolio/',
+  '6803': '/portfolio/',
+  '9218': '/what-is-audio-downmixing/'
+};
+
+function canonicalHostRedirect(url) {
+  if (url.hostname === 'www.tymhomes.com' || url.hostname === 'new.tymhomes.com') {
+    const dest = new URL(url.toString());
+    dest.protocol = 'https:';
+    dest.hostname = 'tymhomes.com';
+    return Response.redirect(dest.toString(), 301);
+  }
+  return null;
+}
+
+function postIdRedirect(url) {
+  if (url.pathname !== '/' && url.pathname !== '/index.html') return null;
+  const id = url.searchParams.get('p');
+  if (!id || !POST_ID_REDIRECTS[id]) return null;
+  const dest = new URL(POST_ID_REDIRECTS[id], url.origin);
+  url.searchParams.forEach((value, key) => {
+    if (key !== 'p') dest.searchParams.append(key, value);
+  });
+  return Response.redirect(dest.toString(), 301);
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
-  if (url.hostname === 'www.tymhomes.com') {
-    url.hostname = 'tymhomes.com';
-    return Response.redirect(url.toString(), 301);
-  }
+  const hostRedirect = canonicalHostRedirect(url);
+  if (hostRedirect) return hostRedirect;
+  const idRedirect = postIdRedirect(url);
+  if (idRedirect) return idRedirect;
   const gated = await gateDashboardRequest(
     context.request,
     context.env || {},

@@ -51,6 +51,10 @@ const REVIVED_PATHS = [
   '/why-its-best-to-keep-home-audio-and-surround-systems-separate/',
   '/what-is-video-distribution',
   '/what-is-video-distribution/',
+  '/what-is-audio-downmixing',
+  '/what-is-audio-downmixing/',
+  '/portfolio',
+  '/portfolio/',
   '/home-theater/4k-ultra-hd-blu-rays',
   '/home-theater/4k-ultra-hd-blu-rays/',
   '/how-to-add-amazon-alexa-to-a-control4-system',
@@ -114,6 +118,61 @@ test('revived old blog URLs are live pages, not redirects', () => {
   }
   assert.equal(bySource.get('/home-security-systems/')[1], '/');
   assert.equal(bySource.get('/home-security-systems/')[2], '301');
+  assert.equal(bySource.get('/home-security-systems')[1], '/');
+  assert.equal(bySource.get('/home-security-systems')[2], '301');
+  assert.equal(fs.existsSync(new URL('../../what-is-audio-downmixing/index.html', import.meta.url)), true);
+  assert.equal(fs.existsSync(new URL('../../portfolio/index.html', import.meta.url)), true);
+});
+
+test('redirect sources include slash pairs, 301 once, and never chain', () => {
+  const { rules } = parseRedirects();
+  const sources = rules.map((parts) => parts[0]);
+  const bySource = new Map(rules.map((parts) => [parts[0], parts]));
+  const counts = new Map();
+  for (const source of sources) counts.set(source, (counts.get(source) || 0) + 1);
+  const firstSplat = rules.findIndex((parts) => parts[0].includes('*') || parts[0].includes(':'));
+  assert.ok(firstSplat > 0);
+
+  for (const parts of rules) {
+    assert.equal(parts[2], '301', parts[0]);
+    assert.equal(counts.get(parts[0]), 1, parts[0]);
+    assert.equal(parts[1].includes('?'), false, parts[0]);
+    if (!parts[1].startsWith('http') && parts[1] !== '/' && !parts[1].endsWith('.pdf') && !parts[1].endsWith('.js')) {
+      assert.equal(parts[1].endsWith('/'), true, `${parts[0]} dest needs trailing slash`);
+    }
+    if (!parts[1].startsWith('http')) {
+      assert.equal(bySource.has(parts[1]), false, `${parts[0]} -> ${parts[1]} is a chain`);
+    }
+    const directory = !parts[0].startsWith('http') && !parts[0].includes('*') && !/\.(pdf|jpg|js|png)$/.test(parts[0]);
+    if (directory) {
+      const twin = parts[0].endsWith('/') ? parts[0].slice(0, -1) : parts[0] + '/';
+      assert.equal(bySource.has(twin), true, `${parts[0]} is missing slash twin ${twin}`);
+      assert.equal(bySource.get(twin)[1], parts[1], twin);
+      const index = rules.findIndex((rule) => rule[0] === parts[0]);
+      assert.ok(index >= 0 && index < firstSplat, `${parts[0]} must stay in the static section`);
+    }
+  }
+
+  const required = {
+    '/contact/': '/quote-tool/',
+    '/contact': '/quote-tool/',
+    '/blog/': '/learn/',
+    '/blog': '/learn/',
+    '/smart-home-automation/media-distribution/': '/what-is-video-distribution/',
+    '/seating-matters-in-a-home-theater/': '/what-to-look-for-in-home-theater-seating/',
+    '/home-audio-systems/': '/how-much-does-home-audio-cost/',
+    '/flatscreen-tv-vs-projection-which-is-better/': '/theater/',
+    '/home-theater-surround-sound/': '/home-theater-surround-sound/dolby-atmos/',
+    '/prewire-design-service/': '/design-service/',
+    '/security-packages/': '/how-to-prewire-home-security/',
+    '/privacy-policy-2/': '/guides/',
+    '/terms-conditions/': '/guides/',
+    '/project/*': '/portfolio/',
+    '/blog/*': '/learn/'
+  };
+  for (const [source, dest] of Object.entries(required)) {
+    assert.equal(bySource.get(source)[1], dest, source);
+  }
 });
 
 test('retired prewire ebook 301s in one hop to the Quick Guide PDF', () => {
@@ -170,4 +229,5 @@ test('layout-beta URLs 301 in one hop to the canonical /layout/ tool', () => {
   const buy = fs.readFileSync(new URL('../../layout/buy/index.html', import.meta.url), 'utf8');
   assert.match(buy, /\/layout\/\?/);
   assert.equal(buy.includes('/layout-beta/'), false);
+  assert.match(buy, /rel="canonical" href="https:\/\/tymhomes\.com\/layout\/"/);
 });

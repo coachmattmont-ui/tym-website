@@ -38,6 +38,7 @@ test('canonical footer includes Utah Installations and the renamed landscape lin
   assert.equal(footer.includes('quote-btn'), false);
   assert.equal(footer.includes('Get My Instant Quote'), false);
   assert.match(footer, /href="\/quote-tool\/">Instant Quote</);
+  assert.match(footer, /href="\/portfolio\/">Portfolio</);
 });
 
 test('canonical footer publishes eight icon-only social links', () => {
