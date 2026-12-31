@@ -23,6 +23,13 @@ test('Utah home theater page is indexable static HTML with the approved copy and
   assert.equal(page.includes('noindex'), false);
   assert.match(page, /Home Theater Installation in Utah: Already Wired\? Let’s Finish It\./);
   assert.equal(page.includes('prewire select'), false);
+  assert.match(page, /utah-theater-starlight-bar\.webp/);
+  assert.match(page, /Utah home theater with star ceiling, bar and theater seating installed by TYM/);
+  assert.match(page, /Recent Utah theaters\./);
+  assert.match(page, /Midway Cinema/);
+  assert.match(page, /Holladay Cinema/);
+  assert.match(page, /Mine Shaft Theater/);
+  assert.match(page, /Bronco/);
   assert.match(page, /Your home theater, installed in one day\./);
   assert.match(page, /"@type": "HomeAndConstructionBusiness"/);
   assert.match(page, /"@type": "FAQPage"/);

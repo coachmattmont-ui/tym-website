@@ -59,9 +59,15 @@
 }
 .utah-ht .lp-hero .mk-since{letter-spacing:.02em;text-transform:none;font-size:15px}
 .utah-ht .lp-hero .mk-since a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.5)}
-.utah-ht .lp-theater .hero-photo{object-position:50% 50%}
+.utah-ht .lp-theater .hero-photo{object-position:42% 48%}
 .utah-ht .mk-steps .step{padding:36px 32px}
 .utah-ht .mk-quiet{margin-top:40px;text-align:center;font-size:16px;color:#6E6E73}
+.utah-ht .utah-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.utah-ht .utah-strip figure{margin:0}
+.utah-ht .utah-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;background:#F5F5F7}
+.utah-ht .utah-strip figcaption{margin-top:8px;font-size:14px;line-height:1.4;color:#6E6E73;text-align:center}
+.utah-ht .utah-strip-foot{margin:24px auto 0;text-align:center;font-size:16px;color:#424245}
+.utah-ht .utah-strip-foot a{color:#0066CC}
 .utah-ht .final h2{max-width:16em;margin:0 auto}
 .utah-ht .mk-actions-center{margin-top:36px}
 
@@ -206,6 +212,7 @@
   .utah-ht .oneday-grid,.utah-ht .form-grid,.utah-ht .areas{grid-template-columns:1fr;gap:40px}
   .utah-ht .areas .map{max-width:320px}
   .utah-ht .reviews-lp{grid-template-columns:1fr}
+  .utah-ht .utah-strip{grid-template-columns:1fr 1fr}
   .utah-ht .split-incl{grid-template-columns:1fr;gap:36px}
   .utah-ht .brand-row.lp-brands{grid-template-columns:repeat(5,1fr);gap:24px 10px}
   .utah-ht .footer-grid{grid-template-columns:1.4fr 1fr 1fr;row-gap:32px}
@@ -234,7 +241,8 @@
   .utah-ht .lp-hero h1{font-size:38px;max-width:12em}
   .utah-ht .lp-hero .sub{font-size:18px}
   .utah-ht .lp-eyebrow{font-size:12px;margin-bottom:14px}
-  .utah-ht .lp-theater .hero-photo{object-position:62% 50%}
+  .utah-ht .lp-theater .hero-photo{object-position:38% 42%}
+  .utah-ht .utah-strip{grid-template-columns:1fr 1fr;gap:12px}
   .utah-ht .lp-steps{grid-template-columns:1fr !important}
   .utah-ht .fit{padding:28px 24px}
   .utah-ht .oneday{padding:76px 0}
