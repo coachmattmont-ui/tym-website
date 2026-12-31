@@ -228,8 +228,9 @@ a.learn-card:hover h3{color:#0066CC}
 .art-head .eyebrow{margin-bottom:14px}
 .art-head h1{
   font-size:clamp(36px,4.4vw,60px);font-weight:600;line-height:1.08;letter-spacing:-0.03em;color:#1D1D1F;
+  max-width:16em;margin-left:auto;margin-right:auto;text-wrap:balance;
 }
-.art-head .dek{margin:18px auto 0;font-size:21px;line-height:1.4;letter-spacing:-0.012em;color:#6E6E73}
+.art-head .dek{margin:18px auto 0;font-size:21px;line-height:1.4;letter-spacing:-0.012em;color:#6E6E73;max-width:28em;margin-left:auto;margin-right:auto;text-wrap:balance}
 .art-byline{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;text-align:left}
 .art-byline img{width:44px;height:44px;border-radius:999px;object-fit:cover;background:#F5F5F7}
 .art-byline .bn{font-size:14px;font-weight:600;color:#1D1D1F}
@@ -250,6 +251,7 @@ a.learn-card:hover h3{color:#0066CC}
 .art-body p{margin:0 0 26px}
 .art-body h2{
   margin:48px 0 16px;font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-0.022em;color:#1D1D1F;
+  max-width:22em;text-wrap:balance;
 }
 .art-body a{color:#0066CC;text-decoration:none}
 .art-body a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -293,6 +295,25 @@ a.learn-card:hover h3{color:#0066CC}
 }
 .art-cta h2{font-size:clamp(26px,3vw,36px);font-weight:600;letter-spacing:-0.025em;color:#1D1D1F}
 .art-cta .acts{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 28px}
+.cta-box{
+  margin:8px 0 32px;padding:24px;background:#F5F5F7;border:1px solid #E5E5EA;border-radius:20px;
+}
+.cta-box h2,.cta-box h3{margin:0 0 8px;font-size:22px;max-width:22em;text-wrap:balance}
+.cta-box p{margin:0 0 16px;font-size:17px;line-height:1.45}
+.cta-box .acts{display:flex;flex-wrap:wrap;gap:12px 16px}
+.cta-box .btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  border-radius:980px;padding:12px 20px;font-size:16px;font-weight:500;text-decoration:none;
+}
+.cta-box .btn-dark{background:#1D1D1F;color:#fff}
+.cta-box .btn-dark:hover{background:#000;text-decoration:none}
+.cta-box .btn-outline{border:1px solid #1D1D1F;color:#1D1D1F;background:#fff}
+.cta-box .btn-outline:hover{background:#1D1D1F;color:#fff;text-decoration:none}
+.cmp,.cost-table{margin:8px 0 32px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #E5E5EA;border-radius:20px;background:#fff}
+.cmp table,.cost-table table{width:100%;border-collapse:collapse}
+.cmp th,.cmp td,.cost-table th,.cost-table td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #E5E5EA;font-size:16px;line-height:1.4}
+.cmp th,.cost-table th{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6E6E73;background:#F5F5F7}
+.cmp tr:last-child td,.cost-table tr:last-child td{border-bottom:0}
 
 .more-learn{padding:88px 0 96px}
 .more-learn h2{

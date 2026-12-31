@@ -23,12 +23,13 @@ vm.runInContext(script, sandbox);
 const lead = sandbox.TymLandscapeLead;
 
 test('landscape speakers page is indexable static HTML with the approved copy and schema', () => {
-  assert.match(page, /<title>Landscape Speaker Installation in Utah \| Tym<\/title>/);
+  assert.match(page, /<title>Landscape &amp; Outdoor Speaker Installation in Utah \| One Day<\/title>/);
   assert.match(page, /rel="canonical" href="https:\/\/tymhomes\.com\/utah\/landscape-speakers\/"/);
   assert.match(page, /name="robots" content="index, follow"/);
   assert.equal(page.includes('noindex'), false);
-  assert.match(page, /Already Wired for/);
-  assert.match(page, /Let’s Finish It/);
+  assert.match(page, /Landscape &amp; Outdoor Speaker Installation in Utah/);
+  assert.equal(page.includes('prewire select'), false);
+  assert.equal(page.includes('Where we install outdoor speakers across Utah homes'), false);
   assert.match(page, /bocaraton\.webp/);
   assert.match(page, /hero-house-dusk\.webp/);
   assert.match(page, /"name": "Landscape & Outdoor Speaker Installation in Utah"/);

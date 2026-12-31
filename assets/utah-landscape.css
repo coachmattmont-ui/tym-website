@@ -108,7 +108,7 @@
 /* Utah local install pages v2. Builds on home-apple.css + homepage-apple.css + mockup.css (new homepage look). */
 
 .mk .lp-hero .hero-copy{max-width:1040px}
-.mk .lp-hero h1{max-width:13em}
+.mk .lp-hero h1{max-width:16em}
 .mk .lp-hero .sub{max-width:34em}
 .mk .lp-eyebrow{
   margin:0 0 18px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
@@ -258,7 +258,7 @@ p,li,blockquote{text-wrap:pretty}
 }
 @media (max-width:759px){
   .mk .lp-hero{min-height:760px !important}
-  .mk .lp-hero h1{font-size:38px;max-width:9.5em}
+  .mk .lp-hero h1{font-size:38px;max-width:12em}
   .mk .lp-hero .sub{font-size:18px}
   .mk .lp-eyebrow{font-size:12px;margin-bottom:14px}
   .mk .lp-theater .hero-photo{object-position:62% 50%}

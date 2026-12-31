@@ -267,10 +267,10 @@ test('both homepage files keep the approved homepage', () => {
   assert.equal(theater.includes('href="/club/">Community'), false);
   assert.equal(theater.includes('Design Help'), false);
   assert.equal(theater.includes('/design-service/#pricing'), false);
-  assert.match(theater, /<title>Home Theater Design, Equipment, and Packages \| Tym<\/title>/);
+  assert.match(theater, /<title>Home Theater Design &amp; Equipment, Shipped Nationwide<\/title>/);
   assert.match(theater, /rel="canonical" href="https:\/\/tymhomes.com\/theater\/"/);
   assert.match(theater, /Pick the path that fits you\./);
-  assert.match(theater, /Build a Great Home Theater Without Wasting Money on the Wrong Gear\./);
+  assert.match(theater, /Home Theater Design: Build a Great Theater Without Wasting Money on the Wrong Gear\./);
   assert.match(theater, /mailto:design@tymhomes\.com\?subject=Home%20Theater%20Equipment%20Pricing&amp;body=Here%27s%20the%20gear%20I%27m%20looking%20at%3A%0A%0ARoom%20size%3A%0AShip-to%20city%20and%20state%3A%0A/);
   assert.match(theater, /href="\/learn\/how-to-wire-a-home-theater\/"/);
   assert.match(theater, /href="\/utah\/home-theater-installation\/"/);

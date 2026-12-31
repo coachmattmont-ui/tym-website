@@ -51,7 +51,7 @@
 
 /* Local page overrides, matching the approved mockup cascade. */
 .utah-ht .lp-hero .hero-copy{max-width:1040px}
-.utah-ht .lp-hero h1{max-width:13em}
+.utah-ht .lp-hero h1{max-width:16em}
 .utah-ht .lp-hero .sub{max-width:34em}
 .utah-ht .lp-eyebrow{
   margin:0 0 18px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
@@ -231,7 +231,7 @@
   .utah-ht .sec-head p{font-size:17px}
   .utah-ht .final{padding:84px 0}
   .utah-ht .lp-hero{min-height:760px !important}
-  .utah-ht .lp-hero h1{font-size:38px;max-width:9.5em}
+  .utah-ht .lp-hero h1{font-size:38px;max-width:12em}
   .utah-ht .lp-hero .sub{font-size:18px}
   .utah-ht .lp-eyebrow{font-size:12px;margin-bottom:14px}
   .utah-ht .lp-theater .hero-photo{object-position:62% 50%}

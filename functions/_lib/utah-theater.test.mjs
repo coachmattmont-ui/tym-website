@@ -17,11 +17,12 @@ vm.runInContext(script, sandbox);
 const utah = sandbox.TymUtahTheater;
 
 test('Utah home theater page is indexable static HTML with the approved copy and schema', () => {
-  assert.match(page, /<title>Home Theater Installation in Utah \| Tym<\/title>/);
+  assert.match(page, /<title>Home Theater Installation in Utah \| One-Day Install<\/title>/);
   assert.match(page, /rel="canonical" href="https:\/\/tymhomes\.com\/utah\/home-theater-installation\/"/);
   assert.match(page, /name="robots" content="index, follow"/);
   assert.equal(page.includes('noindex'), false);
-  assert.match(page, /Already Wired for a Home Theater\? Let’s Finish It\./);
+  assert.match(page, /Home Theater Installation in Utah: Already Wired\? Let’s Finish It\./);
+  assert.equal(page.includes('prewire select'), false);
   assert.match(page, /Your home theater, installed in one day\./);
   assert.match(page, /"@type": "HomeAndConstructionBusiness"/);
   assert.match(page, /"@type": "FAQPage"/);
