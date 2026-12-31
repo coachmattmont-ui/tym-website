@@ -113,6 +113,7 @@ test('llms.txt is present and states the current brand, offers, and channels', (
   assert.match(text, /https:\/\/tymhomes\.com\/theater\//);
   assert.match(text, /https:\/\/tymhomes\.com\/smart-home\//);
   assert.match(text, /https:\/\/tymhomes\.com\/about\//);
+  assert.match(text, /https:\/\/tymhomes\.com\/portfolio\//);
   assert.match(text, /https:\/\/tymhomes\.com\/faq\//);
   SAME_AS.forEach((url) => assert.match(text, new RegExp(url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))));
   FORBIDDEN.forEach((pattern) => assert.equal(pattern.test(text), false, `llms.txt matched ${pattern}`));
@@ -233,6 +234,7 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   assert.match(learnRaw, /https:\/\/tymhomes\.com\/learn\/awol-ust-projector-cost\//);
   assert.match(learnRaw, /https:\/\/tymhomes\.com\/learn\/how-to-wire-a-home-theater\//);
   assert.match(learnRaw, /https:\/\/tymhomes\.com\/learn\/what-to-prewire-smart-home\//);
+  assert.match(learnRaw, /https:\/\/tymhomes\.com\/what-is-audio-downmixing\//);
   assert.match(learnRaw, /https:\/\/tymhomes\.com\/home-theater-surround-sound\/dolby-atmos\//);
   assert.equal(/Coming soon/i.test(learnRaw), false);
   assert.equal(/microled-vs-projector/i.test(learnRaw), false);

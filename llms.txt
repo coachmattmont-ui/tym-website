@@ -53,6 +53,7 @@ Tym is the company name. SmartHome Brothers is the public brand used on YouTube 
 - Club: https://tymhomes.com/club/
 - Instant Quote: https://tymhomes.com/quote-tool/
 - About: https://tymhomes.com/about/
+- Portfolio: https://tymhomes.com/portfolio/
 - FAQ: https://tymhomes.com/faq/
 - Utah installations: https://tymhomes.com/utah/
 - Utah home theater installation: https://tymhomes.com/utah/home-theater-installation/

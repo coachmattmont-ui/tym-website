@@ -33,6 +33,7 @@ const LIVE_GUIDES = [
   '/how-to-prewire-video-distribution/',
   '/why-its-best-to-keep-home-audio-and-surround-systems-separate/',
   '/what-is-video-distribution/',
+  '/what-is-audio-downmixing/',
   '/home-theater/4k-ultra-hd-blu-rays/',
   '/how-to-add-amazon-alexa-to-a-control4-system/'
 ];
@@ -67,7 +68,7 @@ test('Learn hub keeps every live guide as a static HTML link', () => {
   assert.match(html, />Layout Tool</);
   assert.match(html, />Design Service</);
   assert.equal(html.includes('Build My Layout - $29'), false);
-  assert.match(html, /Showing 24 of 24 posts/);
+  assert.match(html, /Showing 25 of 25 posts/);
   assert.match(html, /No posts match that search/);
   assert.equal(/All guides/i.test(html), false);
   assert.equal(/Search guides/i.test(html), false);
@@ -86,7 +87,7 @@ test('Learn hub cards stay in the raw HTML instead of a JS-only render', () => {
   const grid = html.match(/<div class="learn-grid" id="learn-grid"[\s\S]*?<\/div>\s*<div class="learn-empty"/);
   assert.ok(grid, 'learn grid is missing from static HTML');
   const cards = [...grid[0].matchAll(/<a class="learn-card"[^>]*>/g)];
-  assert.equal(cards.length, 23);
+  assert.equal(cards.length, 24);
   cards.forEach((match) => {
     assert.match(match[0], /href="/);
     assert.match(match[0], /data-category="/);

@@ -42,6 +42,7 @@ export function siteFooterHtml() {
         <div class="footer-heading">Company</div>
         <ul>
           <li><a href="/about/">About</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
           <li><a href="/club/">Club</a></li>
           <li><a href="/faq/">FAQ</a></li>
         </ul>
