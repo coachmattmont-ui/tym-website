@@ -4,6 +4,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 
 const page = fs.readFileSync(new URL('../../utah/landscape-speakers/index.html', import.meta.url), 'utf8');
+const css = fs.readFileSync(new URL('../../assets/utah-landscape.css', import.meta.url), 'utf8');
 const sitemap = fs.readFileSync(new URL('../../sitemap.xml', import.meta.url), 'utf8');
 const script = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map((match) => match[1])
@@ -35,6 +36,7 @@ test('landscape speakers page is indexable static HTML with the approved copy an
   assert.match(page, /utah-landscape-firepit-speaker\.webp/);
   assert.match(page, /Utah backyard fire pit with a landscape speaker/);
   assert.match(page, /Recent Utah outdoor audio projects\./);
+  assert.match(css, /\.mk \.utah-strip img\{width:100%;height:auto;aspect-ratio:4\/3/);
   assert.match(page, /utah-landscape-pool-sunset\.webp/);
   assert.match(page, /utah-landscape-sport-court\.webp/);
   assert.match(page, /utah-landscape-putting-green\.webp/);

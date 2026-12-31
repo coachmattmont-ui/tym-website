@@ -120,7 +120,7 @@
 .mk .lp-land .hero-photo{object-position:50% 72%}
 .mk .utah-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .mk .utah-strip figure{margin:0}
-.mk .utah-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;background:#F5F5F7}
+.mk .utah-strip img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;background:#F5F5F7}
 .mk .utah-strip figcaption{margin-top:8px;font-size:14px;line-height:1.4;color:#6E6E73;text-align:center}
 
 h1,h2,h3{text-wrap:balance}
