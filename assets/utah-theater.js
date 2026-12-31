@@ -1,6 +1,6 @@
-/* Utah home theater room form. Posts to the same Kit warm-up form as /theater-quote/. */
+/* Utah home theater room form. Posts to the same-origin lead function. */
 (function () {
-  var KIT_FORM_WARMUP = '9802227';
+  var LEAD_URL = '/api/site-lead';
   var SOURCE = 'Utah Home Theater Installation';
   var WIRED = { yes: 'Yes', partly: 'Partly', no: 'Not yet', unsure: 'Not sure' };
   var READY = { yes: 'Yes', building: 'Still being built', planning: 'Just planning' };
@@ -40,24 +40,28 @@
   }
 
   function buildSubmission(answers) {
-    var body = new URLSearchParams({
-      email_address: answers.email,
-      'fields[first_name]': answers.name,
-      'fields[phone]': answers.phone,
-      'fields[zip]': answers.city,
-      'fields[quote_details]': detailsFrom(answers),
-      'fields[note]': answers.notes || '',
-      'fields[source]': SOURCE
-    }).toString();
     return {
-      kitFormId: KIT_FORM_WARMUP,
-      url: 'https://app.kit.com/forms/' + KIT_FORM_WARMUP + '/subscriptions',
-      body: body
+      url: LEAD_URL,
+      body: {
+        form: 'utah-theater',
+        name: answers.name,
+        email: answers.email,
+        phone: answers.phone,
+        city: answers.city,
+        notes: answers.notes || '',
+        photos: answers.photos || '',
+        wired: answers.wired || '',
+        ready: answers.ready || '',
+        gear: answers.gear || '',
+        when: answers.when || '',
+        website: answers.website || ''
+      },
+      details: detailsFrom(answers)
     };
   }
 
   window.TymUtahTheater = {
-    kitFormId: KIT_FORM_WARMUP,
+    leadUrl: LEAD_URL,
     source: SOURCE,
     isPlausiblePhone: isPlausiblePhone,
     buildSubmission: buildSubmission,
@@ -85,6 +89,7 @@
     var email = form.querySelector('input[name="email"]').value.trim();
     var city = form.querySelector('input[name="city"]').value.trim();
     var notes = form.querySelector('textarea[name="notes"]').value.trim();
+    var website = form.querySelector('input[name="website"]');
 
     function showError(message) {
       if (error) {
@@ -123,16 +128,17 @@
       ready: checked(form, 'ready'),
       gear: checked(form, 'gear'),
       when: checked(form, 'when'),
-      photos: photoNames(form)
+      photos: photoNames(form),
+      website: website ? website.value : ''
     });
 
     try {
-      await fetch(submission.url, {
+      var res = await fetch(submission.url, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: submission.body
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(submission.body)
       });
+      if (!res.ok) throw new Error('lead failed');
     } catch (err) {
       btn.disabled = false;
       btn.textContent = 'Tell us about your room';

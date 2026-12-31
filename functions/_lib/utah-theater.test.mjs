@@ -60,14 +60,15 @@ test('Utah home theater page is indexable static HTML with the approved copy and
   assert.equal(home.includes('class="soon"'), false);
 });
 
-test('the room form posts to the same Kit warm-up form as the theater quote path', () => {
+test('the room form posts to the same-origin lead function', () => {
   assert.match(page, /id="utah-theater-form"/);
   assert.match(page, /name="phone"/);
   assert.match(page, /name="email"/);
   assert.match(page, /name="city"/);
   assert.match(page, /name="notes"/);
+  assert.match(page, /name="website"/);
   assert.match(page, /Thanks\. We got your note\./);
-  assert.equal(utah.kitFormId, '9802227');
+  assert.equal(utah.leadUrl, '/api/site-lead');
   const submission = utah.buildSubmission({
     name: 'Ada Lovelace',
     email: 'ada@example.com',
@@ -80,19 +81,20 @@ test('the room form posts to the same Kit warm-up form as the theater quote path
     when: 'asap',
     photos: ''
   });
-  const fields = Object.fromEntries(new URLSearchParams(submission.body));
-  assert.equal(submission.url, 'https://app.kit.com/forms/9802227/subscriptions');
-  assert.equal(fields.email_address, 'ada@example.com');
-  assert.equal(fields['fields[first_name]'], 'Ada Lovelace');
-  assert.equal(fields['fields[phone]'], '(801) 555-0100');
-  assert.equal(fields['fields[zip]'], 'Draper');
-  assert.equal(fields['fields[source]'], 'Utah Home Theater Installation');
-  assert.match(fields['fields[quote_details]'], /Utah home theater installation/);
-  assert.match(fields['fields[quote_details]'], /City\/ZIP: Draper/);
+  assert.equal(submission.url, '/api/site-lead');
+  assert.equal(submission.body.form, 'utah-theater');
+  assert.equal(submission.body.email, 'ada@example.com');
+  assert.equal(submission.body.name, 'Ada Lovelace');
+  assert.equal(submission.body.phone, '(801) 555-0100');
+  assert.equal(submission.body.city, 'Draper');
+  assert.match(submission.details, /Utah home theater installation/);
+  assert.match(submission.details, /City\/ZIP: Draper/);
   assert.equal(utah.isPlausiblePhone('(801) 555-0100'), true);
   assert.equal(utah.isPlausiblePhone('555-0100'), false);
+  assert.equal(page.includes('app.kit.com/forms/'), false);
 
   const quote = fs.readFileSync(new URL('../../theater-quote/index.html', import.meta.url), 'utf8');
   assert.match(quote, /KIT_FORM_WARMUP\s+= '9802227'/);
-  assert.match(quote, /https:\/\/app\.kit\.com\/forms\/' \+ submission\.kitFormId \+ '\/subscriptions'/);
+  assert.match(quote, /url: '\/api\/site-lead'/);
+  assert.equal(quote.includes('app.kit.com/forms/'), false);
 });

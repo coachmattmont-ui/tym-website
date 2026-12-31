@@ -414,7 +414,7 @@ test('form ids match the pages that post to Kit', () => {
   const landscape = read('../../utah/landscape-speakers/index.html');
   assert.match(theater, /KIT_FORM_QUALIFIED = '9802203'/);
   assert.match(theater, /KIT_FORM_WARMUP\s+= '9802227'/);
-  assert.match(landscape, /KIT_FORM_ID = '9802227'/);
+  assert.match(landscape, /LEAD_URL = '\/api\/site-lead'/);
   assert.match(landscape, /Utah landscape speakers/);
   assert.match(quote, /KIT_FORM_ID = '10094626'/);
   assert.equal(guides.includes('KIT_FORM_ID'), false);

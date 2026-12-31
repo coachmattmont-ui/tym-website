@@ -487,6 +487,17 @@ export function leadPayload(formatted) {
   };
 }
 
+// Site forms call this directly so a lead can alert before Kit confirms anyone.
+export async function deliverLeadAlert(env, formatted, fetchImpl = fetch) {
+  const dest = leadDestination(env);
+  if (!dest) {
+    console.warn('No Quo or Slack destination configured; site lead was not posted');
+    return { ok: false, reason: 'destination_not_configured' };
+  }
+  const ok = await postLead(dest, formatted, fetchImpl);
+  return { ok, kind: dest.kind, reason: ok ? '' : 'alert_failed' };
+}
+
 async function postLead(dest, formatted, fetchImpl) {
   if (dest.kind === 'quo') {
     try {

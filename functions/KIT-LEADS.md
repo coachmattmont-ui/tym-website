@@ -1,6 +1,8 @@
 # Kit form leads
 
-`POST /api/kit-lead-webhook` replaces the Zapier zap that posted every new Kit subscriber as `NEW $10k THEATER LEADS FORM SUBMISSION`.
+`POST /api/site-lead` is the browser path for `/utah/home-theater-installation/`, `/utah/landscape-speakers/`, and `/theater-quote/`. Those pages used to POST Kit forms from the browser. Form `9802227` uses double opt-in, so a signup stayed unconfirmed and `subscriber.form_subscribe` did not fire. The site function alerts Quo or Slack first, then upserts an active Kit subscriber with `KIT_API_KEY`. It does not add the person to the Kit form, so Kit sends no confirmation email. A Kit failure does not block the alert or the on-page success state. Kit form double opt-in can only be changed in the Kit form builder, under Confirmation Email. The v4 API has no form-settings update.
+
+`POST /api/kit-lead-webhook` replaces the Zapier zap that posted every new Kit subscriber as `NEW $10k THEATER LEADS FORM SUBMISSION`. Quote Tool, guides, the wiring bundle, Aetherion Max, and `/not-a-fit/` still use Kit forms and this webhook.
 
 When `QUO_FOLLOWUP_WEBHOOK_URL` and `QUO_FOLLOWUP_WEBHOOK_SECRET` are both set, follow-up leads POST JSON to that Quo SMS webhook with `Authorization: Bearer <QUO_FOLLOWUP_WEBHOOK_SECRET>`. If either Quo setting is missing, the function falls back to the Slack incoming webhook `SLACK_LEADS_WEBHOOK_URL` (#tym_leads).
 

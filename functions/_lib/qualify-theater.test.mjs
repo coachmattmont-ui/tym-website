@@ -32,7 +32,7 @@ const sample = {
 
 function submission(overrides) {
   const result = qualify.buildSubmission({ ...sample, ready: 'yes', budget: '25-50k', stage: 'planning', ...overrides });
-  return { ...result, fields: Object.fromEntries(new URLSearchParams(result.body)) };
+  return { ...result, fields: result.body };
 }
 
 test('budget options and phone field are on the qualifier', () => {
@@ -63,8 +63,8 @@ test('$25k+ with a near-term planning or ready project qualifies for the free ca
       const result = submission({ budget, stage });
       assert.equal(result.qualified, true);
       assert.equal(result.kitFormId, '9802203');
-      assert.equal(result.fields['fields[budget]'], budget);
-      assert.equal(result.fields['fields[source]'], 'Theater Qualified');
+      assert.equal(result.fields.budget, budget);
+      assert.equal(result.url, '/api/site-lead');
       assert.equal(new URL(result.redirectUrl).pathname, '/smartdesigns/design-service-call');
       assert.equal(result.redirectUrl.includes('quick-call'), false);
     }
@@ -83,8 +83,8 @@ test('under $25k, not ready, or still researching goes to the warm-up form', () 
     const result = submission(answers);
     assert.equal(result.qualified, false, JSON.stringify(answers));
     assert.equal(result.kitFormId, '9802227');
-    assert.equal(result.fields['fields[budget]'], answers.budget);
-    assert.equal(result.fields['fields[source]'], 'Theater Warm-Up');
+    assert.equal(result.fields.budget, answers.budget);
+    assert.equal(result.fields.form, 'theater-quote');
     const redirect = new URL(result.redirectUrl, 'https://tymhomes.com');
     assert.equal(redirect.pathname, '/not-a-fit/');
     assert.equal(redirect.searchParams.get('budget'), answers.budget);
@@ -93,22 +93,17 @@ test('under $25k, not ready, or still researching goes to the warm-up form', () 
   }
 });
 
-test('Kit payload sends phone on the same field key the Aetherion form uses', () => {
+test('qualifier payload posts name, email, phone, and answers to the site lead function', () => {
   const result = submission({ budget: '50k-plus', stage: 'ready' });
-  assert.equal(result.fields.email_address, 'ada@example.com');
-  assert.equal(result.fields['fields[first_name]'], 'Ada');
-  assert.equal(result.fields['fields[phone]'], '(801) 555-0100');
-  assert.equal(result.fields['fields[budget]'], '50k-plus');
-  assert.equal(result.fields['fields[stage]'], 'Ready to buy');
-  assert.equal(result.fields['fields[source]'], 'Theater Qualified');
-  assert.deepEqual(Object.keys(result.fields), [
-    'email_address',
-    'fields[first_name]',
-    'fields[phone]',
-    'fields[budget]',
-    'fields[stage]',
-    'fields[source]'
-  ]);
+  assert.equal(result.url, '/api/site-lead');
+  assert.equal(result.fields.form, 'theater-quote');
+  assert.equal(result.fields.email, 'ada@example.com');
+  assert.equal(result.fields.name, 'Ada');
+  assert.equal(result.fields.phone, '(801) 555-0100');
+  assert.equal(result.fields.budget, '50k-plus');
+  assert.equal(result.fields.stage, 'ready');
+  assert.equal(result.fields.ready, 'yes');
+  assert.equal(page.includes('app.kit.com/forms/'), false);
 
   const aetherion = fs.readFileSync(new URL('../../packages/aetherion-max/index.html', import.meta.url), 'utf8');
   assert.match(aetherion, /const KIT_FORM_ORDER = '9860945'/);

@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/home-apple.css?v=landscape1">
 <link rel="stylesheet" href="/assets/utah-landscape-home.css?v=landscape1">
-<link rel="stylesheet" href="/assets/utah-landscape.css?v=landscape1">
+<link rel="stylesheet" href="/assets/utah-landscape.css?v=sitelead1">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -720,7 +720,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <p class="contact-line">Prefer to talk? Call or text <a href="tel:+18017831958">(801) 783-1958</a> or email <a href="mailto:design@tymhomes.com">design@tymhomes.com</a>.</p>
       <p class="contact-line">Want to talk it through first? <a href="/design-service/">Book a Design Call</a>.</p>
     </div>
-    <form class="form" id="yard-form" action="https://app.kit.com/forms/9802227/subscriptions" method="post" aria-label="Tell us about your yard">
+    <form class="form" id="yard-form" action="/api/site-lead" method="post" aria-label="Tell us about your yard">
       <h3>Tell us about your yard</h3>
       <p class="fh">Takes about a minute.</p>
       <fieldset>
@@ -756,6 +756,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
           <label class="choice"><input type="radio" name="when" value="later"><span>Later</span></label>
         </div>
       </fieldset>
+      <div class="hp-field" aria-hidden="true"><label for="l-website">Website</label><input id="l-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="fields">
         <div class="field"><label for="l-name">Name</label><input id="l-name" name="name" autocomplete="name" placeholder="Your name" required></div>
         <div class="field"><label for="l-phone">Phone</label><input id="l-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(801) 555-0123" required></div>
@@ -926,8 +927,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
   var READY = { yes: 'Yes', building: 'Landscaping in progress', planning: 'Just planning' };
   var GEAR = { none: 'Need help picking', some: 'Some of it', all: 'All of it' };
   var WHEN = { asap: 'As soon as we can', '30': 'Within 30 days', later: 'Later' };
-  var KIT_FORM_ID = '9802227';
-  var KIT_URL = 'https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions';
+  var LEAD_URL = '/api/site-lead';
 
   function checked(name) {
     var el = form.querySelector('input[name="' + name + '"]:checked');
@@ -964,22 +964,28 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       answers.photos ? 'Photos selected: ' + answers.photos : '',
       answers.notes ? 'Notes: ' + answers.notes : ''
     ].filter(Boolean).join(' · ');
-    var body = new URLSearchParams({
-      'email_address': answers.email,
-      'fields[first_name]': answers.name,
-      'fields[phone]': answers.phone,
-      'fields[source]': 'Utah landscape speakers',
-      'fields[zip]': answers.city,
-      'fields[stage]': WHEN[answers.when] || '',
-      'fields[note]': answers.notes,
-      'fields[quote_details]': details
-    }).toString();
-    return { kitFormId: KIT_FORM_ID, url: KIT_URL, body: body, details: details };
+    return {
+      url: LEAD_URL,
+      body: {
+        form: 'utah-landscape',
+        name: answers.name,
+        email: answers.email,
+        phone: answers.phone,
+        city: answers.city,
+        notes: answers.notes || '',
+        photos: answers.photos || '',
+        wired: answers.wired || '',
+        ready: answers.ready || '',
+        gear: answers.gear || '',
+        when: answers.when || '',
+        website: answers.website || ''
+      },
+      details: details
+    };
   }
 
   window.TymLandscapeLead = {
-    kitFormId: KIT_FORM_ID,
-    kitUrl: KIT_URL,
+    leadUrl: LEAD_URL,
     isPlausiblePhone: isPlausiblePhone,
     buildSubmission: buildSubmission
   };
@@ -994,6 +1000,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     var email = form.querySelector('#l-email').value.trim();
     var city = form.querySelector('#l-city').value.trim();
     var notes = form.querySelector('#l-notes').value.trim();
+    var website = form.querySelector('#l-website');
     if (!name || !phone || !email) {
       showStatus('Please add your name, phone, and email.');
       return;
@@ -1020,18 +1027,19 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       wired: checked('wired'),
       ready: checked('ready'),
       gear: checked('gear'),
-      when: checked('when')
+      when: checked('when'),
+      website: website ? website.value : ''
     });
     if (typeof fbq === 'function') {
       fbq('track', 'Lead', { content_name: 'Utah landscape speakers' });
     }
     try {
-      await fetch(submission.url, {
+      var res = await fetch(submission.url, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: submission.body
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(submission.body)
       });
+      if (!res.ok) throw new Error('lead failed');
     } catch (err) {
       btn.disabled = false;
       btn.textContent = 'Tell us about your yard';
