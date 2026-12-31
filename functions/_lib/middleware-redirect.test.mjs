@@ -27,6 +27,10 @@ test('known WordPress post IDs 301 from the homepage query string', async () => 
   assert.equal(portfolio.status, 301);
   assert.equal(portfolio.headers.get('location'), 'https://tymhomes.com/portfolio/?utm_source=wp');
 
+  const preview = await onRequest(ctx('https://68a78994.tym-website.pages.dev/?p=6803'));
+  assert.equal(preview.status, 301);
+  assert.equal(preview.headers.get('location'), 'https://68a78994.tym-website.pages.dev/portfolio/');
+
   const article = await onRequest(ctx('https://tymhomes.com/?p=9218'));
   assert.equal(article.status, 301);
   assert.equal(article.headers.get('location'), 'https://tymhomes.com/what-is-audio-downmixing/');

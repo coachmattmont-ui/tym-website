@@ -24,7 +24,7 @@ function postIdRedirect(url) {
   if (url.pathname !== '/' && url.pathname !== '/index.html') return null;
   const id = url.searchParams.get('p');
   if (!id || !POST_ID_REDIRECTS[id]) return null;
-  const dest = new URL(POST_ID_REDIRECTS[id], 'https://tymhomes.com');
+  const dest = new URL(POST_ID_REDIRECTS[id], url.origin);
   url.searchParams.forEach((value, key) => {
     if (key !== 'p') dest.searchParams.append(key, value);
   });
