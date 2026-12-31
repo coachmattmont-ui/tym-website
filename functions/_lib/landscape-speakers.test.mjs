@@ -32,6 +32,12 @@ test('landscape speakers page is indexable static HTML with the approved copy an
   assert.equal(page.includes('Where we install outdoor speakers across Utah homes'), false);
   assert.match(page, /bocaraton\.webp/);
   assert.match(page, /hero-house-dusk\.webp/);
+  assert.match(page, /utah-landscape-firepit-speaker\.webp/);
+  assert.match(page, /Utah backyard fire pit with a landscape speaker/);
+  assert.match(page, /Recent Utah outdoor audio projects\./);
+  assert.match(page, /utah-landscape-pool-sunset\.webp/);
+  assert.match(page, /utah-landscape-sport-court\.webp/);
+  assert.match(page, /utah-landscape-putting-green\.webp/);
   assert.match(page, /"name": "Landscape & Outdoor Speaker Installation in Utah"/);
   assert.match(page, /"@type": "FAQPage"/);
   assert.match(page, /G-C44FWQVXVS/);

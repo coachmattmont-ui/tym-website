@@ -117,7 +117,11 @@
 .mk .lp-hero .mk-since{letter-spacing:.02em;text-transform:none;font-size:15px}
 .mk .lp-hero .mk-since a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.5)}
 .mk .lp-theater .hero-photo{object-position:50% 50%}
-.mk .lp-land .hero-photo{object-position:50% 58%}
+.mk .lp-land .hero-photo{object-position:50% 72%}
+.mk .utah-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mk .utah-strip figure{margin:0}
+.mk .utah-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;background:#F5F5F7}
+.mk .utah-strip figcaption{margin-top:8px;font-size:14px;line-height:1.4;color:#6E6E73;text-align:center}
 
 h1,h2,h3{text-wrap:balance}
 p,li,blockquote{text-wrap:pretty}
@@ -255,6 +259,7 @@ p,li,blockquote{text-wrap:pretty}
   .mk .oneday-grid,.mk .form-grid,.mk .areas{grid-template-columns:1fr;gap:40px}
   .mk .areas .map{max-width:320px}
   .mk .reviews-lp{grid-template-columns:1fr}
+  .mk .utah-strip{grid-template-columns:1fr}
 }
 @media (max-width:759px){
   .mk .lp-hero{min-height:760px !important}
