@@ -119,7 +119,7 @@ html{scroll-behavior:smooth}
 /* Hub layout */
 .mk .hub-hero .hero-photo{object-position:50% 46%}
 .mk .hub-hero .hero-copy{max-width:1060px}
-.mk .hub-hero h1{max-width:14em}
+.mk .hub-hero h1{max-width:18em}
 .mk .hub-hero .sub{max-width:32em}
 .mk .hub-eyebrow{
   margin:0 0 18px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
@@ -229,7 +229,7 @@ html{scroll-behavior:smooth}
   .hp-home.mk .sec-head h2{font-size:clamp(32px,3.8vw,52px);max-width:16em}
   .hp-home.mk .faq-wrap .sec-head h2{font-size:28px;max-width:14em}
   .mk .hub-hero .hero-photo{object-position:50% 40%}
-  .mk .hub-hero h1{font-size:38px;max-width:9.5em}
+  .mk .hub-hero h1{font-size:38px;max-width:14em}
   .mk .hub-hero .sub{max-width:19em}
   .mk .paths4,.mk .guides4{grid-template-columns:1fr;max-width:440px;margin:0 auto}
   .mk .pcard{flex-direction:row;align-items:stretch}

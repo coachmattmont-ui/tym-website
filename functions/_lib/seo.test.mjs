@@ -166,7 +166,7 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   assert.equal(theaterService.provider['@id'], 'https://tymhomes.com/#organization');
   const theaterFaq = findByType(theater, 'FAQPage')[0];
   assert.ok(theaterFaq, 'theater page is missing FAQPage JSON-LD');
-  assert.equal(theaterFaq.mainEntity.length, 5);
+  assert.equal(theaterFaq.mainEntity.length, 6);
   assert.equal(theaterFaq.mainEntity[0].name, 'Do I need a Design Call if I already know what gear I want?');
   assert.equal(findByType(theater, 'AggregateRating').length, 0);
 

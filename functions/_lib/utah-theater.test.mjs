@@ -4,6 +4,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 
 const page = fs.readFileSync(new URL('../../utah/home-theater-installation/index.html', import.meta.url), 'utf8');
+const css = fs.readFileSync(new URL('../../assets/utah-theater-apple.css', import.meta.url), 'utf8');
 const script = fs.readFileSync(new URL('../../assets/utah-theater.js', import.meta.url), 'utf8');
 const sitemap = fs.readFileSync(new URL('../../sitemap.xml', import.meta.url), 'utf8');
 const theater = fs.readFileSync(new URL('../../theater/index.html', import.meta.url), 'utf8');
@@ -17,11 +18,20 @@ vm.runInContext(script, sandbox);
 const utah = sandbox.TymUtahTheater;
 
 test('Utah home theater page is indexable static HTML with the approved copy and schema', () => {
-  assert.match(page, /<title>Home Theater Installation in Utah \| Tym<\/title>/);
+  assert.match(page, /<title>Home Theater Installation in Utah \| One-Day Install<\/title>/);
   assert.match(page, /rel="canonical" href="https:\/\/tymhomes\.com\/utah\/home-theater-installation\/"/);
   assert.match(page, /name="robots" content="index, follow"/);
   assert.equal(page.includes('noindex'), false);
-  assert.match(page, /Already Wired for a Home Theater\? Let’s Finish It\./);
+  assert.match(page, /Home Theater Installation in Utah: Already Wired\? Let’s Finish It\./);
+  assert.equal(page.includes('prewire select'), false);
+  assert.match(page, /utah-theater-starlight-bar\.webp/);
+  assert.match(page, /Utah home theater with star ceiling, bar and theater seating installed by TYM/);
+  assert.match(page, /Recent Utah theaters\./);
+  assert.match(css, /\.utah-ht \.utah-strip img\{width:100%;height:auto;aspect-ratio:4\/3/);
+  assert.match(page, /Midway Cinema/);
+  assert.match(page, /Holladay Cinema/);
+  assert.match(page, /Mine Shaft Theater/);
+  assert.match(page, /Bronco/);
   assert.match(page, /Your home theater, installed in one day\./);
   assert.match(page, /"@type": "HomeAndConstructionBusiness"/);
   assert.match(page, /"@type": "FAQPage"/);

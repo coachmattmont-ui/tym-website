@@ -4,6 +4,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 
 const page = fs.readFileSync(new URL('../../utah/landscape-speakers/index.html', import.meta.url), 'utf8');
+const css = fs.readFileSync(new URL('../../assets/utah-landscape.css', import.meta.url), 'utf8');
 const sitemap = fs.readFileSync(new URL('../../sitemap.xml', import.meta.url), 'utf8');
 const script = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map((match) => match[1])
@@ -23,14 +24,22 @@ vm.runInContext(script, sandbox);
 const lead = sandbox.TymLandscapeLead;
 
 test('landscape speakers page is indexable static HTML with the approved copy and schema', () => {
-  assert.match(page, /<title>Landscape Speaker Installation in Utah \| Tym<\/title>/);
+  assert.match(page, /<title>Landscape &amp; Outdoor Speaker Installation in Utah \| One Day<\/title>/);
   assert.match(page, /rel="canonical" href="https:\/\/tymhomes\.com\/utah\/landscape-speakers\/"/);
   assert.match(page, /name="robots" content="index, follow"/);
   assert.equal(page.includes('noindex'), false);
-  assert.match(page, /Already Wired for/);
-  assert.match(page, /Let’s Finish It/);
+  assert.match(page, /Landscape &amp; Outdoor Speaker Installation in Utah/);
+  assert.equal(page.includes('prewire select'), false);
+  assert.equal(page.includes('Where we install outdoor speakers across Utah homes'), false);
   assert.match(page, /bocaraton\.webp/);
   assert.match(page, /hero-house-dusk\.webp/);
+  assert.match(page, /utah-landscape-firepit-speaker\.webp/);
+  assert.match(page, /Utah backyard fire pit with a landscape speaker/);
+  assert.match(page, /Recent Utah outdoor audio projects\./);
+  assert.match(css, /\.mk \.utah-strip img\{width:100%;height:auto;aspect-ratio:4\/3/);
+  assert.match(page, /utah-landscape-pool-sunset\.webp/);
+  assert.match(page, /utah-landscape-sport-court\.webp/);
+  assert.match(page, /utah-landscape-putting-green\.webp/);
   assert.match(page, /"name": "Landscape & Outdoor Speaker Installation in Utah"/);
   assert.match(page, /"@type": "FAQPage"/);
   assert.match(page, /G-C44FWQVXVS/);
