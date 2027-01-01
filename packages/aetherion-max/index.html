@@ -326,16 +326,21 @@ document.getElementById('order-form').addEventListener('submit', async function(
     'fields[package]': 'AWOL Aetherion Max — $9,997',
     'fields[source]': 'Package Order — Aetherion Max'
   }).toString();
+  let kitSent = false;
   try {
     await fetch('https://app.kit.com/forms/' + KIT_FORM_ORDER + '/subscriptions', {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: body
     });
+    kitSent = true;
   } catch (err) { console.error('Kit submission error:', err); }
   document.getElementById('order-form').hidden = true;
   const ok = document.getElementById('order-success');
   ok.hidden = false;
+  if (kitSent) {
+    try { if (typeof window.tymTrackLead === 'function') window.tymTrackLead('aetherion_max_package'); } catch (trackingError) {}
+  }
   if (typeof fbq === 'function') { try { fbq('track', 'InitiateCheckout'); } catch (e) {} }
   if (typeof gtag === 'function') { try { gtag('event', 'package_order', { package: 'Aetherion Max', value: 9997 }); } catch (e) {} }
   document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });

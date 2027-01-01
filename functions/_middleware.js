@@ -2,6 +2,7 @@ import { stampAssetVersion } from './_lib/asset-version.js';
 import { applyContactEmail } from './_lib/contact-email.js';
 import { gateDashboardRequest } from './_lib/dashboard-gate.js';
 import { applySiteFooter } from './_lib/site-footer.js';
+import { applyAnalytics } from './_lib/analytics.js';
 
 const POST_ID_REDIRECTS = {
   '449': '/portfolio/',
@@ -47,6 +48,7 @@ export async function onRequest(context) {
   const sha = context.env && context.env.CF_PAGES_COMMIT_SHA;
   let html = applyContactEmail(await gated.text());
   html = applySiteFooter(html);
+  html = applyAnalytics(html, url.pathname);
   if (sha) html = stampAssetVersion(html, sha);
   const headers = new Headers(gated.headers);
   headers.delete('content-length');

@@ -1046,6 +1046,9 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       showStatus('The request did not go through. Try again in a moment.');
       return;
     }
+    if (!submission.body.website) {
+      try { if (typeof window.tymTrackLead === 'function') window.tymTrackLead('utah_landscape_speakers'); } catch (trackingError) {}
+    }
     form.hidden = true;
     success.hidden = false;
     success.focus && success.setAttribute('tabindex', '-1');

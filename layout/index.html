@@ -4719,6 +4719,9 @@ async function submitCall(ev){
     return;
   }
   if(!res.ok){ msg.textContent=body&&body.message?body.message:'The request did not go through.'; return; }
+  if(body && body.leadSent){
+    try { if (typeof window.tymTrackLead === 'function') window.tymTrackLead('layout_call_request'); } catch (trackingError) {}
+  }
   if(body.schedulingUrl){
     const opened=window.open(body.schedulingUrl, '_blank', 'noopener');
     msg.textContent=opened?(body.leadSent?'Sent. The scheduling page is open in a new tab.':'The scheduling page is open in a new tab.'):'Allow pop-ups to open the scheduling page.';
