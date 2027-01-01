@@ -3,6 +3,7 @@ import { applyContactEmail } from './_lib/contact-email.js';
 import { gateDashboardRequest } from './_lib/dashboard-gate.js';
 import { applySiteFooter } from './_lib/site-footer.js';
 import { applyAnalytics } from './_lib/analytics.js';
+import { applyClarity } from './_lib/clarity.js';
 
 const POST_ID_REDIRECTS = {
   '449': '/portfolio/',
@@ -49,6 +50,7 @@ export async function onRequest(context) {
   let html = applyContactEmail(await gated.text());
   html = applySiteFooter(html);
   html = applyAnalytics(html, url.pathname);
+  html = applyClarity(html, url);
   if (sha) html = stampAssetVersion(html, sha);
   const headers = new Headers(gated.headers);
   headers.delete('content-length');
