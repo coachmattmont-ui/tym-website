@@ -149,8 +149,8 @@
     if (typeof fbq === 'function') {
       try { fbq('track', 'Lead', { content_name: SOURCE }); } catch (e) {}
     }
-    if (typeof gtag === 'function') {
-      try { gtag('event', 'generate_lead', { event_category: 'utah_home_theater' }); } catch (e) {}
+    if (!submission.body.website) {
+      try { if (typeof window.tymTrackLead === 'function') window.tymTrackLead('utah_home_theater'); } catch (trackingError) {}
     }
 
     form.querySelector('.form-fields').hidden = true;

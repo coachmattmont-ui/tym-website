@@ -1817,7 +1817,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   }
   function postSupabase(lead, res) {
     if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.indexOf('__') === 0 || !res) return;
-    try { const q = supabaseRequest(leadRow(lead, res)); fetch(q.url, q.init).catch(() => {}); } catch (e) {}
+    try { const q = supabaseRequest(leadRow(lead, res)); return fetch(q.url, q.init).then((r) => !!(r && r.ok), () => false); } catch (e) {}
   }
   const KIT_FORM_ID = '10094626';
   const LIGHTING_NAME = { caseta: 'Lutron Caseta', select: 'Lutron Select', ra3: 'Lutron RA3' };
@@ -1877,7 +1877,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
   function postKit(lead, res) {
     lead = kitLead(lead);
     if (!KIT_FORM_ID || !lead || !res) return;
-    try { const q = kitRequest(lead, res); fetch(q.url, q.init).catch(() => {}); } catch (e) {}
+    try { const q = kitRequest(lead, res); return fetch(q.url, q.init).then((r) => !!(r && (r.ok || r.type === 'opaque')), () => false); } catch (e) {}
   }
   function storeAndPost(lead, setCurrent, res) {
     try {
@@ -1885,18 +1885,29 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
       const all = JSON.parse(localStorage.getItem(LS_LEADS) || '[]'); all.push(lead); localStorage.setItem(LS_LEADS, JSON.stringify(all));
     } catch (e) {}
     const r0 = res || calc();
-    postSupabase(lead, r0);
-    postKit(lead, r0);
+    const sent = [postSupabase(lead, r0), postKit(lead, r0)];
     if (LEAD_WEBHOOK_URL) {
-      try { fetch(LEAD_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(lead) }).catch(() => {}); } catch (e) {}
+      try { sent.push(fetch(LEAD_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(lead) }).then((r) => !!(r && (r.ok || r.type === 'opaque')), () => false)); } catch (e) {}
     }
+    return sent;
+  }
+  function trackQuoteLead(formName, sent) {
+    let recorded = false;
+    (sent || []).forEach((request) => {
+      if (!request) return;
+      request.then((ok) => {
+        if (!ok || recorded) return;
+        recorded = true;
+        try { if (typeof window.tymTrackLead === 'function') window.tymTrackLead(formName); } catch (trackingError) {}
+      }).catch(() => {});
+    });
   }
   function submitLead(name, email, phone, res, route) {
     const extra = { name: name, email: email };
     if (phone) extra.phone = phone;
     const lead = leadPayload(route, res, extra);
     state.lead = lead;
-    storeAndPost(lead, true, res);
+    trackQuoteLead('quote_tool_estimate', storeAndPost(lead, true, res));
   }
   function bindCall(res, where) {
     $$('.js-call').forEach((a) => a.addEventListener('click', () => {
@@ -1925,7 +1936,7 @@ src="https://www.facebook.com/tr?id=522485526738484&ev=PageView&noscript=1"
       state.callContact = phone ? { name: name, email: email, phone: phone } : { name: name, email: email };
       const extra = { where: where, name: name, email: email };
       if (phone) extra.phone = phone;
-      storeAndPost(leadPayload('ds_call_clicked', res, extra), false, res);
+      trackQuoteLead('quote_tool_call', storeAndPost(leadPayload('ds_call_clicked', res, extra), false, res));
       openScheduler(res, where, state.callContact);
     };
     setTimeout(() => { const n = $('#cname'); if (n) n.focus(); }, 50);

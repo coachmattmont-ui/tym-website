@@ -578,6 +578,9 @@ document.getElementById('qualify-form').addEventListener('submit', async functio
     return;
   }
 
+  if (!submission.body.website) {
+    try { if (typeof window.tymTrackLead === 'function') window.tymTrackLead('theater_quote'); } catch (trackingError) {}
+  }
   window.location.href = submission.redirectUrl;
 });
 </script>
