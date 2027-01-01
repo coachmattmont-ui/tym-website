@@ -355,6 +355,24 @@
 /author/  /about/  301
 /author  /about/  301
 
+# Remaining retired WordPress posts.
+# The DTS:X and Dolby Atmos URLs temporarily go to /theater/. After #103 merges,
+# retarget both pairs to /learn/dolby-atmos-5-1-2-vs-5-1-4-vs-7-2-4/.
+/home-theater-welcomes-sounds-of-dtsx/  /theater/  301
+/home-theater-welcomes-sounds-of-dtsx  /theater/  301
+/home-theater/surround-sound/dolby-atmos/  /theater/  301
+/home-theater/surround-sound/dolby-atmos  /theater/  301
+/controllers-hubs/  /smart-home/  301
+/controllers-hubs  /smart-home/  301
+/be-as-smart-as-your-home/  /smart-home/  301
+/be-as-smart-as-your-home  /smart-home/  301
+/the-smart-home-basics-series/  /learn/  301
+/the-smart-home-basics-series  /learn/  301
+/ces-2016-photo-album-no-1-ces2016/  /learn/  301
+/ces-2016-photo-album-no-1-ces2016  /learn/  301
+/amazon-prime-day-best-smart-home-deals/  /learn/  301
+/amazon-prime-day-best-smart-home-deals  /learn/  301
+
 # Splats stay last. Cloudflare counts every rule after the first splat as dynamic
 # and drops the rest of the file after 100 of those, so static rules stay above.
 # Category and author archives go to the closest live hub. /project/* goes to /portfolio/.
