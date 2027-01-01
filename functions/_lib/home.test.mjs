@@ -436,7 +436,7 @@ test('both homepage files keep the approved homepage', () => {
   assert.match(layoutPage, /href="\/club\/">Club</);
   assert.match(layoutPage, /Utah Installations/);
   const about = fs.readFileSync(new URL('../../about/index.html', import.meta.url), 'utf8');
-  assert.match(about, /<title>About Tym: Smart Home Design Since 2009 \| Tym<\/title>/);
+  assert.match(about, /<title>About Tym: Award-Winning Home Theaters and Smart Homes \| Tym<\/title>/);
   assert.match(about, /rel="canonical" href="https:\/\/tymhomes.com\/about\/"/);
   assert.match(about, /rel="icon" href="\/favicon\.ico"/);
   assert.match(about, /property="og:url" content="https:\/\/tymhomes.com\/about\/"/);
@@ -448,13 +448,13 @@ test('both homepage files keep the approved homepage', () => {
   assert.equal(about.includes('/assets/site.css'), false);
   assert.equal(about.includes('/assets/redesign.css'), false);
   assert.match(about, /About Tym · Since 2009/);
-  assert.match(about, /Smart homes and theaters, designed the right way\./);
+  assert.match(about, /Award-winning home theaters and smart homes since 2009\./);
   assert.match(about, /images\/MattandGreg\.webp/);
   assert.match(about, /alt="Matt and Greg Montgomery with boxes of outdoor speakers"/);
   assert.match(about, /Honest advice first/);
   assert.match(about, /Design before the walls go up/);
   assert.match(about, /Built for how you actually live/);
-  assert.match(about, /Who you’ll work with\./);
+  assert.match(about, /Meet the Tym team\./);
   assert.match(about, /src="\/images\/Matt\.webp"/);
   assert.match(about, /src="\/images\/Greg\.webp"/);
   assert.equal(/src="\/images\/Matt\.webp"[^>]*loading="lazy"/.test(about), false);
@@ -483,6 +483,12 @@ test('both homepage files keep the approved homepage', () => {
   assert.equal(about.includes('From trucks and ladders'), false);
   assert.equal(about.includes('Since 2009, in seven chapters'), false);
   assert.equal(about.includes('By the numbers'), false);
+  assert.match(about, /200\+/);
+  assert.match(about, /Brad Montgomery/);
+  assert.match(about, /Certified Paradigm Dealer/);
+  assert.doesNotMatch(about, /CEDIA/);
+  const aboutMain = about.slice(about.indexOf('<main>'), about.indexOf('</main>'));
+  assert.doesNotMatch(aboutMain, /<br\b|HikVision|AggregateRating/i);
   assert.equal(about.includes('Start with your floor plan'), false);
   assert.equal(/\bCAD\b/.test(about), false);
   assert.equal(/15\+ years/i.test(about), false);
