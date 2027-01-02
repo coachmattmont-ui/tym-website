@@ -40,21 +40,46 @@
 .movie-list{columns:2;column-gap:32px;margin:0 0 28px;padding:0;list-style:none}
 .movie-list li{break-inside:avoid;margin:0 0 8px;font-size:16px;line-height:1.4}
 .movie-list a{color:#1D1D1F}
-.art-hero.photo img{aspect-ratio:3/2;object-fit:cover}
-.movie-work{margin:0 0 32px;padding:24px;background:#F5F5F7;border-radius:20px}
-.movie-work h2{margin:0 0 8px;font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-0.018em;color:#1D1D1F;max-width:22em;text-wrap:balance}
-.movie-work p{margin:0 0 16px;font-size:17px;line-height:1.45;color:#424245}
-.movie-work p:last-child{margin:0}
-.movie-work a{color:#0066CC;text-decoration:none}
+.art-head{padding-top:72px}
+.art-back{margin-bottom:12px}
+.art-head .eyebrow{margin-bottom:8px}
+.art-head .dek{margin-top:10px}
+.art-byline{margin-top:12px}
+.art-hero{margin-top:16px}
+.art-hero.photo img{width:100%;height:136px;aspect-ratio:2/1;object-fit:cover;object-position:50% 42%}
+.art-body{padding-top:16px}
+.art-body > p{margin-bottom:12px}
+.movie-work + h2{margin-top:16px}
+.movie-work{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  margin:0 0 24px;padding:8px 0;
+  border-top:1px solid #E8E8ED;border-bottom:1px solid #E8E8ED;
+  background:transparent;
+}
+.movie-work-label{margin:0;font-size:14px;line-height:1.35;font-weight:500;color:#6E6E73;text-wrap:balance}
+.movie-work-links{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:4px 8px}
+.movie-work a{color:#0066CC;text-decoration:none;font-size:14px;line-height:1.35}
 .movie-work a:hover{text-decoration:underline;text-underline-offset:3px}
+.movie-work-sep{color:#C7C7CC;font-size:14px;line-height:1}
+.movie-work-more{color:#6E6E73;font-size:13px}
 #work-with-us{scroll-margin-top:80px}
 @media (max-width:759px){
   .prod{padding:4px 18px}
   .prod li{font-size:16px;flex-direction:column;gap:4px}
   .movie-list{columns:1}
   .art-body h3{font-size:19px}
-  .movie-work{padding:20px}
-  .movie-work h2{font-size:20px}
+  .art-head{padding-top:56px}
+  .art-head h1{font-size:30px;line-height:1.08}
+  .art-head .dek{font-size:16px}
+  .art-hero.photo img{height:64px}
+  .art-body{padding-top:12px}
+  .art-body > p{font-size:16px;line-height:1.45;margin-bottom:10px}
+  .movie-work{gap:4px 6px;margin-bottom:8px;padding:6px 0}
+  .movie-work-label{flex:1 0 100%;font-size:13px}
+  .movie-work-links{flex:1 0 100%;flex-wrap:nowrap;gap:4px 6px}
+  .movie-work a,.movie-work-sep{font-size:12px}
+  .movie-work-more{color:#6E6E73}
+  .movie-work + h2{margin-top:12px}
 }
 </style>
 <!-- Meta Pixel Code -->
@@ -176,7 +201,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 
   <div class="art-hero photo">
     <figure>
-      <img src="/images/learn/prewire-2027/theater-star-ceiling.jpg" alt="Dedicated home theater with in-ceiling speakers and a star-lit ceiling" width="1600" height="1067">
+      <img src="/images/learn/prewire-2027/theater-star-ceiling.jpg" alt="Dedicated home theater with in-ceiling speakers and a star-lit ceiling" width="1600" height="800">
     </figure>
   </div>
 
@@ -184,9 +209,16 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     <p>Includes titles currently available via Amazon, as well as announced titles. Tym is an Amazon affiliate, and we appreciate your business.</p>
     <p>For speaker placement, see our <a href="/home-theater-surround-sound/dolby-atmos/">Dolby Atmos guide</a>. For wiring, see <a href="/learn/how-to-wire-a-home-theater/">how to wire a home theater</a>. Want the general 4K Blu-ray movie list? See our <a href="/home-theater/4k-ultra-hd-blu-rays/">4K Ultra HD Blu-ray list</a>.</p>
     <aside class="movie-work" aria-labelledby="movie-work-h">
-      <h2 id="movie-work-h">Building a theater for these movies?</h2>
-      <p>We design and install home theaters so these Atmos discs sound the way they were mixed.</p>
-      <p><a href="#work-with-us">See three ways to work with us</a></p>
+      <p class="movie-work-label" id="movie-work-h">Building a theater for these movies?</p>
+      <span class="movie-work-links">
+        <a href="/guides/" data-hp="secondary">Free Guides</a>
+        <span class="movie-work-sep" aria-hidden="true">·</span>
+        <a href="/layout/" data-hp="hero">Layout Tool</a>
+        <span class="movie-work-sep" aria-hidden="true">·</span>
+        <a href="/design-service/" data-hp="secondary">Design Call</a>
+        <span class="movie-work-sep" aria-hidden="true">·</span>
+        <a class="movie-work-more" href="#work-with-us">See all options ↓</a>
+      </span>
     </aside>
     <h2 id="num">0–9</h2>
     <ul class="movie-list">
