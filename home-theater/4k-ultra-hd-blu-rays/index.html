@@ -23,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/home-apple.css?v=learnapple1">
 <link rel="stylesheet" href="/assets/blog-apple.css?v=herobalance1">
+<link rel="stylesheet" href="/assets/homepage-apple.css?v=newhome7">
 <style>
 .art-head h1,.art-body h2,.art-body h3{text-wrap:balance}
 .art-body h2,.art-body h3{scroll-margin-top:80px}
@@ -39,14 +40,48 @@
 .movie-list{columns:2;column-gap:32px;margin:0 0 28px;padding:0;list-style:none}
 .movie-list li{break-inside:avoid;margin:0 0 8px;font-size:16px;line-height:1.4}
 .movie-list a{color:#1D1D1F}
-.art-hero.photo img{aspect-ratio:3/2;object-fit:cover}
+.art-head{padding-top:72px}
+.art-back{margin-bottom:12px}
+.art-head .eyebrow{margin-bottom:8px}
+.art-head .dek{margin-top:10px}
+.art-byline{margin-top:12px}
+.art-hero{margin-top:16px}
+.art-hero.photo img{width:100%;height:136px;aspect-ratio:2/1;object-fit:cover;object-position:50% 42%}
+.art-body{padding-top:16px}
+.art-body > p{margin-bottom:12px}
+.movie-work + h2{margin-top:16px}
 .art-video{margin:8px 0 32px}
 .art-video video{width:100%;border-radius:20px;background:#000}
+.movie-work{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  margin:0 0 24px;padding:8px 0;
+  border-top:1px solid #E8E8ED;border-bottom:1px solid #E8E8ED;
+  background:transparent;
+}
+.movie-work-label{margin:0;font-size:14px;line-height:1.35;font-weight:500;color:#6E6E73;text-wrap:balance}
+.movie-work-links{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:4px 8px}
+.movie-work a{color:#0066CC;text-decoration:none;font-size:14px;line-height:1.35}
+.movie-work a:hover{text-decoration:underline;text-underline-offset:3px}
+.movie-work-sep{color:#C7C7CC;font-size:14px;line-height:1}
+.movie-work-more{color:#6E6E73;font-size:13px}
+#work-with-us{scroll-margin-top:80px}
 @media (max-width:759px){
   .prod{padding:4px 18px}
   .prod li{font-size:16px;flex-direction:column;gap:4px}
   .movie-list{columns:1}
   .art-body h3{font-size:19px}
+  .art-head{padding-top:56px}
+  .art-head h1{font-size:30px;line-height:1.08}
+  .art-head .dek{font-size:16px}
+  .art-hero.photo img{height:64px}
+  .art-body{padding-top:12px}
+  .art-body > p{font-size:16px;line-height:1.45;margin-bottom:10px}
+  .movie-work{gap:4px 6px;margin-bottom:8px;padding:6px 0}
+  .movie-work-label{flex:1 0 100%;font-size:13px}
+  .movie-work-links{flex:1 0 100%;flex-wrap:nowrap;gap:4px 6px}
+  .movie-work a,.movie-work-sep{font-size:12px}
+  .movie-work-more{color:#6E6E73}
+  .movie-work + h2{margin-top:12px}
 }
 </style>
 <!-- Meta Pixel Code -->
@@ -169,13 +204,25 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 
   <div class="art-hero photo">
     <figure>
-      <img src="/images/HolladayTheater.webp" alt="Dedicated home theater with rows of seating facing the screen" width="1600" height="1067">
+      <img src="/images/HolladayTheater.webp" alt="Dedicated home theater with rows of seating facing the screen" width="1600" height="800">
     </figure>
   </div>
 
   <div class="art-body">
     <p>Includes titles currently available via Amazon, as well as announced titles. Tym is an Amazon affiliate, and we appreciate your business.</p>
     <p>For Atmos speaker placement, see our <a href="/home-theater-surround-sound/dolby-atmos/">Dolby Atmos guide</a>. Want the Dolby Atmos titles specifically? See our <a href="/home-theater-surround-sound/dolby-atmos/dolby-atmos-movies-on-blu-ray/">Dolby Atmos Blu-ray list</a>.</p>
+    <aside class="movie-work" aria-labelledby="movie-work-h">
+      <p class="movie-work-label" id="movie-work-h">Building a theater for these movies?</p>
+      <span class="movie-work-links">
+        <a href="/guides/" data-hp="secondary">Free Guides</a>
+        <span class="movie-work-sep" aria-hidden="true">·</span>
+        <a href="/layout/" data-hp="hero">Layout Tool</a>
+        <span class="movie-work-sep" aria-hidden="true">·</span>
+        <a href="/design-service/" data-hp="secondary">Design Call</a>
+        <span class="movie-work-sep" aria-hidden="true">·</span>
+        <a class="movie-work-more" href="#work-with-us">See all options ↓</a>
+      </span>
+    </aside>
     <h2 id="players">4K Blu-ray Players and Projectors</h2>
     <ul class="movie-list">
     <li><a href="https://www.amazon.com/dp/B07N3PQM5N?tag=bradslc0e-20" target="_blank" rel="noopener">4K Blu-ray player (B07N3PQM5N)</a></li>
@@ -1058,6 +1105,59 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     </div>
   </section>
 </article>
+
+<div class="hp-home">
+<section class="sec" id="work-with-us" aria-labelledby="offers-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Work With Us</p>
+      <h2 id="offers-h">Three ways to start.</h2>
+      <p>Start free, plan it yourself, or talk it through with us.</p>
+    </div>
+    <div class="offers">
+      <article class="offer">
+        <div class="ph contain"><img src="/images/learn/prewire-2027/prewire-guide-2027-cover.jpg" alt="Prewire Quick-Guide cover" width="935" height="1210" loading="lazy"></div>
+        <div class="body">
+          <span class="kind">Free download</span>
+          <h3>Guides</h3>
+          <ul>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2.3 2.3 4.7-5" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>What to run for TVs, speakers, network, and cameras</li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2.3 2.3 4.7-5" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Home theater pro tips</li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2.3 2.3 4.7-5" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Easy to read before the walls close</li>
+          </ul>
+          <div class="act"><a class="btn btn-outline" href="/guides/" data-hp="secondary">Download the Guides</a></div>
+        </div>
+      </article>
+      <article class="offer">
+        <div class="ph"><img src="/images/DesigniPad.webp" alt="Layout Tool showing a floor plan with device locations on an iPad" width="500" height="372" loading="lazy"></div>
+        <div class="body">
+          <span class="kind">Do it yourself</span>
+          <h3>Layout Tool</h3>
+          <ul>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2.3 2.3 4.7-5" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>For smart home planning</li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2.3 2.3 4.7-5" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Place lighting, audio, Wi-Fi, cameras, and control on your own floor plan</li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2.3 2.3 4.7-5" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>See real pricing as you go</li>
+          </ul>
+          <div class="act"><a class="btn btn-dark" href="/layout/" data-hp="hero">Build My Smart Home</a></div>
+        </div>
+      </article>
+      <article class="offer">
+        <div class="ph"><img src="/images/MattandGreg.webp" alt="Matt and Greg Montgomery with boxes of outdoor speakers" width="1284" height="1274" loading="lazy" style="object-position:50% 22%"></div>
+        <div class="body">
+          <span class="kind">With our team</span>
+          <h3>30-Minute Design Call</h3>
+          <ul>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2.3 2.3 4.7-5" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>30 minutes with Matt or Greg</li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2.3 2.3 4.7-5" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Clear next steps for your project</li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2.3 2.3 4.7-5" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gear List, Design &amp; Prewire Checklist</li>
+          </ul>
+          <div class="act"><a class="btn btn-outline" href="/design-service/" data-hp="secondary">Book a Design Call</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</div>
 </main>
 
 <footer class="footer">
