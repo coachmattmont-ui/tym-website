@@ -209,6 +209,10 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   const people = findByType(about, 'Person').map((person) => person.name);
   assert.ok(people.includes('Matt Montgomery'));
   assert.ok(people.includes('Greg Montgomery'));
+  assert.ok(people.includes('Brad Montgomery'));
+  const brad = findByType(about, 'Person').find((person) => person.name === 'Brad Montgomery');
+  assert.equal(brad.image, 'https://tymhomes.com/images/Brad.webp');
+  assert.equal(/part of the Tym team/i.test(JSON.stringify(brad)), false);
   const aboutRaw = jsonLdBlocks(read('about/index.html')).join('\n');
   FORBIDDEN.forEach((pattern) => assert.equal(pattern.test(aboutRaw), false));
   const aboutOrg = findByType(about, 'Organization')[0];
