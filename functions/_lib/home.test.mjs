@@ -576,12 +576,13 @@ test('retired deep pages redirect permanently to their parent service pages', ()
 
 test('restored Dolby Atmos page is indexable and the held Atmos URLs 301 to it', () => {
   const page = fs.readFileSync(new URL('../../home-theater-surround-sound/dolby-atmos/index.html', import.meta.url), 'utf8');
-  assert.match(page, /<title>5\.1\.2, 5\.1\.4 and 5\.2\.4 Dolby Atmos Speaker Placement \| Tym<\/title>/);
-  assert.match(page, /What 5\.1\.2, 5\.1\.4 and 5\.2\.4 mean, where each speaker goes, and how to plan Atmos in your room\. Plain answers from Tym, designing theaters since 2009\./);
+  assert.match(page, /<title>Dolby Atmos Speaker Placement: 5\.1\.2, 5\.1\.4 &amp; 5\.2\.4 \| Tym<\/title>/);
+  assert.match(page, /Where to put every speaker for 5\.1\.2, 5\.1\.4 and 5\.2\.4 Dolby Atmos, with placement diagrams for small media rooms and dedicated theaters\./);
   assert.match(page, /rel="canonical" href="https:\/\/tymhomes\.com\/home-theater-surround-sound\/dolby-atmos\/"/);
   assert.match(page, /name="robots" content="index, follow"/);
   assert.equal(page.includes('noindex'), false);
-  assert.match(page, /Dolby Atmos speaker placement: 5\.1\.2, 5\.1\.4 and 5\.2\.4 explained/);
+  assert.match(page, /Dolby Atmos speaker placement: 5\.1\.2, 5\.1\.4 and 5\.2\.4/);
+  assert.match(page, /For 5\.1\.2, put two overhead speakers above the seats/);
   assert.match(page, /Book a Design Call - \$150/);
   assert.match(page, /href="\/design-service\/">Book a Design Call - \$150</);
   assert.equal(page.includes('https://calendly.com/smartdesigns/design-service-call'), false);

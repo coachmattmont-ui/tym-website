@@ -18,7 +18,7 @@ vm.runInContext(script, sandbox);
 const utah = sandbox.TymUtahTheater;
 
 test('Utah home theater page is indexable static HTML with the approved copy and schema', () => {
-  assert.match(page, /<title>Home Theater Installation in Utah \| One-Day Install<\/title>/);
+  assert.match(page, /<title>Home Theater Installation in Utah &amp; Salt Lake City \| Tym<\/title>/);
   assert.match(page, /rel="canonical" href="https:\/\/tymhomes\.com\/utah\/home-theater-installation\/"/);
   assert.match(page, /name="robots" content="index, follow"/);
   assert.equal(page.includes('noindex'), false);
