@@ -90,6 +90,7 @@
 .atmos-faq details p{
   padding:0;margin:0;font-size:17px;line-height:1.5;color:#6E6E73;
 }
+.atmos-faq details p + p{margin-top:12px}
 
 .closing{background:#fff;padding:112px 24px 120px;text-align:center}
 .closing h2{
