@@ -71,7 +71,7 @@
   function isPrewirePdf(href) {
     var url = absUrl(href);
     var path = url ? url.pathname : href;
-    return /\/downloads\/prewire-quick-guide[^/]*\.pdf$/i.test(path);
+    return /\/downloads\/(?:prewire-quick-guide[^/]*|smart-home-prewire-checklist)\.pdf$/i.test(path);
   }
 
   window.tymFunnelTrack = send;

@@ -402,9 +402,10 @@ test('both homepage files keep the approved homepage', () => {
   assert.equal(guides.includes('How To Prewire Your Smart Home'), false);
   assert.equal(guides.includes('wire-your-smart-home'), false);
   assert.match(guides, /Home Theater Pro Tips/);
-  assert.match(guides, /Prewire Quick Guide/);
+  assert.match(guides, /Smart Home Prewire Checklist/);
   assert.match(guides, /href="\/downloads\/home-theater-guide\.pdf" download/);
-  assert.match(guides, /href="\/downloads\/prewire-quick-guide\.pdf" download/);
+  assert.match(guides, /href="\/downloads\/smart-home-prewire-checklist\.pdf" download/);
+  assert.equal(guides.includes('prewire-quick-guide.pdf'), false);
   assert.equal((guides.match(/class="guide-card"/g) || []).length, 2);
   assert.match(guides, /Join the Free Club ›/);
   assert.match(guides, /Try the Free Quote Tool ›/);

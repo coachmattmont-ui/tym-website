@@ -22,6 +22,23 @@ function canonicalHostRedirect(url) {
   return null;
 }
 
+const RETIRED_CHECKLIST_PATHS = {
+  '/downloads/prewire-quick-guide.pdf': '/downloads/smart-home-prewire-checklist.pdf',
+  '/downloads/prewire-quick-guide-2027.pdf': '/downloads/smart-home-prewire-checklist.pdf',
+  '/downloads/wire-your-smart-home.pdf': '/downloads/smart-home-prewire-checklist.pdf',
+  '/wp-content/uploads/2018/01/TYM-Prewire-Quick-Guide-3-D.pdf': '/downloads/smart-home-prewire-checklist.pdf',
+  '/free-bundle': '/learn/what-to-prewire-smart-home/',
+  '/free-bundle/': '/learn/what-to-prewire-smart-home/'
+};
+
+function retiredChecklistRedirect(url) {
+  const dest = RETIRED_CHECKLIST_PATHS[url.pathname];
+  if (!dest) return null;
+  const next = new URL(dest, url.origin);
+  url.searchParams.forEach((value, key) => next.searchParams.append(key, value));
+  return Response.redirect(next.toString(), 301);
+}
+
 function postIdRedirect(url) {
   if (url.pathname !== '/' && url.pathname !== '/index.html') return null;
   const id = url.searchParams.get('p');
@@ -39,6 +56,21 @@ export async function onRequest(context) {
   if (hostRedirect) return hostRedirect;
   const idRedirect = postIdRedirect(url);
   if (idRedirect) return idRedirect;
+  const retired = retiredChecklistRedirect(url);
+  if (retired) return retired;
+  if (url.pathname === '/downloads/smart-home-prewire-checklist.pdf') {
+    const assetHeaders = new Headers(context.request.headers);
+    assetHeaders.delete('if-none-match');
+    assetHeaders.delete('if-modified-since');
+    const asset = await context.next(new Request(context.request, { headers: assetHeaders }));
+    const headers = new Headers(asset.headers);
+    headers.set('Link', '<https://tymhomes.com/learn/what-to-prewire-smart-home/>; rel="canonical"');
+    return new Response(asset.body, {
+      status: asset.status,
+      statusText: asset.statusText,
+      headers
+    });
+  }
   const gated = await gateDashboardRequest(
     context.request,
     context.env || {},
