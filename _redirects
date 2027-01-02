@@ -48,8 +48,12 @@
 /thank-you/purchasing-ebook  /guides/  301
 /blog/  /learn/  301
 /blog  /learn/  301
-/wp-content/uploads/2018/01/TYM-Prewire-Quick-Guide-3-D.pdf  /downloads/prewire-quick-guide.pdf  301
-/downloads/wire-your-smart-home.pdf  /downloads/prewire-quick-guide.pdf  301
+/wp-content/uploads/2018/01/TYM-Prewire-Quick-Guide-3-D.pdf  /downloads/smart-home-prewire-checklist.pdf  301
+/downloads/wire-your-smart-home.pdf  /downloads/smart-home-prewire-checklist.pdf  301
+/downloads/prewire-quick-guide.pdf  /downloads/smart-home-prewire-checklist.pdf  301
+/downloads/prewire-quick-guide-2027.pdf  /downloads/smart-home-prewire-checklist.pdf  301
+/free-bundle/  /learn/what-to-prewire-smart-home/  301
+/free-bundle  /learn/what-to-prewire-smart-home/  301
 /project/home-theater-of-the-year-consumer-technology-association-ces-2018/  /portfolio/  301
 /project/home-theater-of-the-year-consumer-technology-association-ces-2018  /portfolio/  301
 /tym-receives-award-for-home-theater-design-from-the-consumer-technology-association-at-ces-2018/  /portfolio/  301
@@ -70,8 +74,8 @@
 /builders  /design-service/  301
 /buildyoursmarthome/  /layout/  301
 /buildyoursmarthome  /layout/  301
-/home-security-systems/  /  301
-/home-security-systems  /  301
+/home-security-systems/  /how-to-prewire-home-security/  301
+/home-security-systems  /how-to-prewire-home-security/  301
 /smart-home-automation/media-distribution/  /what-is-video-distribution/  301
 /smart-home-automation/media-distribution  /what-is-video-distribution/  301
 /divi_bars/tym-u/  /learn/  301
@@ -84,10 +88,10 @@
 /home-theater-projector-screens  /theater/  301
 /home-theater-projectors/epson-projectors/  /theater/  301
 /home-theater-projectors/epson-projectors  /theater/  301
-/home-theater-projectors/jvc-projectors/  /theater/  301
-/home-theater-projectors/jvc-projectors  /theater/  301
-/home-theater-projectors/wolf-cinema-projectors/  /theater/  301
-/home-theater-projectors/wolf-cinema-projectors  /theater/  301
+/home-theater-projectors/jvc-projectors/  /learn/awol-ust-projector-cost/  301
+/home-theater-projectors/jvc-projectors  /learn/awol-ust-projector-cost/  301
+/home-theater-projectors/wolf-cinema-projectors/  /learn/awol-ust-projector-cost/  301
+/home-theater-projectors/wolf-cinema-projectors  /learn/awol-ust-projector-cost/  301
 /home-theater-seating/  /what-to-look-for-in-home-theater-seating/  301
 /home-theater-seating  /what-to-look-for-in-home-theater-seating/  301
 /home-theater-specials/  /theater/  301
@@ -258,10 +262,10 @@
 /project_tag/home-automation  /smart-home/  301
 /project_tag/savant/  /smart-home/  301
 /project_tag/savant  /smart-home/  301
-/smart-home-automation/control4-systems/  /smart-home/  301
-/smart-home-automation/control4-systems  /smart-home/  301
-/smart-home-automation/savant/  /smart-home/  301
-/smart-home-automation/savant  /smart-home/  301
+/smart-home-automation/control4-systems/  /control4-vs-savant-which-is-better/  301
+/smart-home-automation/control4-systems  /control4-vs-savant-which-is-better/  301
+/smart-home-automation/savant/  /control4-vs-savant-which-is-better/  301
+/smart-home-automation/savant  /control4-vs-savant-which-is-better/  301
 /about-us/awards/  /about/  301
 /about-us/awards  /about/  301
 /brad-montgomery-joins-judges-panel-for-consumer-technology-association-cta-mark-of-excellence-awards-ces-2023/  /about/  301
@@ -354,6 +358,24 @@
 /category  /learn/  301
 /author/  /about/  301
 /author  /about/  301
+
+# Remaining retired WordPress posts.
+# The DTS:X and Dolby Atmos URLs temporarily go to /theater/. After #103 merges,
+# retarget both pairs to /learn/dolby-atmos-5-1-2-vs-5-1-4-vs-7-2-4/.
+/home-theater-welcomes-sounds-of-dtsx/  /theater/  301
+/home-theater-welcomes-sounds-of-dtsx  /theater/  301
+/home-theater/surround-sound/dolby-atmos/  /theater/  301
+/home-theater/surround-sound/dolby-atmos  /theater/  301
+/controllers-hubs/  /smart-home/  301
+/controllers-hubs  /smart-home/  301
+/be-as-smart-as-your-home/  /smart-home/  301
+/be-as-smart-as-your-home  /smart-home/  301
+/the-smart-home-basics-series/  /learn/  301
+/the-smart-home-basics-series  /learn/  301
+/ces-2016-photo-album-no-1-ces2016/  /learn/  301
+/ces-2016-photo-album-no-1-ces2016  /learn/  301
+/amazon-prime-day-best-smart-home-deals/  /learn/  301
+/amazon-prime-day-best-smart-home-deals  /learn/  301
 
 # Splats stay last. Cloudflare counts every rule after the first splat as dynamic
 # and drops the rest of the file after 100 of those, so static rules stay above.

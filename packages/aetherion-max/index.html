@@ -154,7 +154,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
       <figure><img src="/images/theater-open.webp" alt="Open-concept home theater with star ceiling and stone details" width="1400" height="1028"><figcaption>Open theaters</figcaption></figure>
       <figure><img src="/images/theater-dedicated.webp" alt="Dedicated home theater with star ceiling and sectional seating" width="1400" height="1374"><figcaption>Dedicated theaters</figcaption></figure>
     </div>
-    <p class="gal-note">Want something custom or luxury? <a href="/theater/">Theater Design</a></p>
+    <p class="gal-note">Want something custom or luxury? <a href="/theater/">Theater Design</a>. In Utah with a wired room, see <a href="/utah/home-theater-installation/">home theater installation in Utah</a>.</p>
   </div>
 </section>
 
@@ -275,7 +275,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <ul>
           <li><a href="/learn/">Learn</a></li>
           <li><a href="/guides/">Free Guides</a></li>
-          <li><a href="/free-bundle/">Free Wiring Bundle</a></li>
+          <li><a href="/learn/what-to-prewire-smart-home/#checklist">Prewire Checklist</a></li>
           <li><a href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Smart Home Club</a></li>
         </ul>
       </div>
@@ -326,16 +326,21 @@ document.getElementById('order-form').addEventListener('submit', async function(
     'fields[package]': 'AWOL Aetherion Max — $9,997',
     'fields[source]': 'Package Order — Aetherion Max'
   }).toString();
+  let kitSent = false;
   try {
     await fetch('https://app.kit.com/forms/' + KIT_FORM_ORDER + '/subscriptions', {
       method: 'POST', mode: 'no-cors',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: body
     });
+    kitSent = true;
   } catch (err) { console.error('Kit submission error:', err); }
   document.getElementById('order-form').hidden = true;
   const ok = document.getElementById('order-success');
   ok.hidden = false;
+  if (kitSent) {
+    try { if (typeof window.tymTrackLead === 'function') window.tymTrackLead('aetherion_max_package'); } catch (trackingError) {}
+  }
   if (typeof fbq === 'function') { try { fbq('track', 'InitiateCheckout'); } catch (e) {} }
   if (typeof gtag === 'function') { try { gtag('event', 'package_order', { package: 'Aetherion Max', value: 9997 }); } catch (e) {} }
   document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });

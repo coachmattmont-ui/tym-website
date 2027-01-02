@@ -94,7 +94,8 @@ test('llms.txt is present and states the current brand, offers, and channels', (
   assert.match(text, /Matt Montgomery and Greg Montgomery/);
   assert.match(text, /https:\/\/tymhomes\.com\/quote-tool\//);
   assert.match(text, /https:\/\/tymhomes\.com\/guides\//);
-  assert.match(text, /https:\/\/tymhomes\.com\/free-bundle\//);
+  assert.match(text, /https:\/\/tymhomes\.com\/learn\/what-to-prewire-smart-home\/#checklist/);
+  assert.equal(text.includes('https://tymhomes.com/free-bundle/'), false);
   assert.match(text, /https:\/\/tymhomes\.com\/learn\//);
   assert.match(text, /https:\/\/tymhomes\.com\/club\//);
   assert.match(text, /https:\/\/www\.skool\.com\/smarthomeclub\/about/);
@@ -209,6 +210,10 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   const people = findByType(about, 'Person').map((person) => person.name);
   assert.ok(people.includes('Matt Montgomery'));
   assert.ok(people.includes('Greg Montgomery'));
+  assert.ok(people.includes('Brad Montgomery'));
+  const brad = findByType(about, 'Person').find((person) => person.name === 'Brad Montgomery');
+  assert.equal(brad.image, 'https://tymhomes.com/images/Brad.webp');
+  assert.equal(/part of the Tym team/i.test(JSON.stringify(brad)), false);
   const aboutRaw = jsonLdBlocks(read('about/index.html')).join('\n');
   FORBIDDEN.forEach((pattern) => assert.equal(pattern.test(aboutRaw), false));
   const aboutOrg = findByType(about, 'Organization')[0];
@@ -244,14 +249,12 @@ test('service, about, club, and learn pages publish the requested JSON-LD', () =
   const guidesRaw = JSON.stringify(guides);
   assert.equal(guidesRaw.includes('wire-your-smart-home'), false);
   assert.match(guidesRaw, /https:\/\/tymhomes\.com\/downloads\/home-theater-guide\.pdf/);
-  assert.match(guidesRaw, /https:\/\/tymhomes\.com\/downloads\/prewire-quick-guide\.pdf/);
+  assert.match(guidesRaw, /https:\/\/tymhomes\.com\/downloads\/smart-home-prewire-checklist\.pdf/);
+  assert.equal(guidesRaw.includes('prewire-quick-guide.pdf'), false);
   const collection = findByType(guides, 'CollectionPage')[0];
   assert.equal(collection.mainEntity.numberOfItems, 2);
 
-  const bundle = parseJsonLd(read('free-bundle/index.html'), 'free-bundle');
-  const bundleRaw = JSON.stringify(bundle);
-  assert.equal(bundleRaw.includes('wire-your-smart-home'), false);
-  assert.match(bundleRaw, /https:\/\/tymhomes\.com\/downloads\/prewire-quick-guide\.pdf/);
+  assert.equal(read('sitemap.xml').includes('/free-bundle/'), false);
 });
 
 test('Utah home theater installation page publishes LocalBusiness and FAQ schema', () => {

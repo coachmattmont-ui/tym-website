@@ -55,6 +55,12 @@
 .atmos-table tbody tr + tr th,
 .atmos-table tbody tr + tr td{border-top:1px solid #D2D2D7}
 
+.atmos-diagram{margin:8px 0 28px}
+.atmos-diagram svg{display:block;width:100%;height:auto;border-radius:20px;background:#F5F5F7}
+.atmos-diagram figcaption{margin-top:10px;font-size:13px;line-height:1.4;color:#6E6E73}
+.atmos-faq .faq-body a{color:#0066CC;text-decoration:none}
+.atmos-faq .faq-body a:hover{text-decoration:underline;text-underline-offset:3px}
+
 .atmos-faq{
   background:#F5F5F7;padding:72px 0 96px;margin-top:56px;
 }
@@ -84,6 +90,7 @@
 .atmos-faq details p{
   padding:0;margin:0;font-size:17px;line-height:1.5;color:#6E6E73;
 }
+.atmos-faq details p + p{margin-top:12px}
 
 .closing{background:#fff;padding:112px 24px 120px;text-align:center}
 .closing h2{
