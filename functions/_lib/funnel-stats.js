@@ -109,7 +109,7 @@ export function aggregateFunnels(rows) {
   const prewirePdfs = countWhere(list, (row) => {
     if (row.name !== 'pdf_download') return false;
     const path = String(row.path || '');
-    return pathIs(path, PREWIRE_PATHS) || path.includes('prewire-quick-guide');
+    return pathIs(path, PREWIRE_PATHS) || path.includes('prewire-quick-guide') || path.includes('smart-home-prewire-checklist');
   });
   const prewireOffers = countWhere(list, (row) => {
     if (!pathIs(row.path, PREWIRE_PATHS)) return false;

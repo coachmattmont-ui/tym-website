@@ -34,7 +34,7 @@ export function siteFooterHtml() {
         <ul>
           <li><a href="/learn/">Learn</a></li>
           <li><a href="/guides/">Free Guides</a></li>
-          <li><a href="/free-bundle/">Free Wiring Bundle</a></li>
+          <li><a href="/learn/what-to-prewire-smart-home/#checklist">Prewire Checklist</a></li>
           <li><a href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Smart Home Club</a></li>
         </ul>
       </div>

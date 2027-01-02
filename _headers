@@ -1,5 +1,6 @@
-/downloads/prewire-quick-guide.pdf
+/downloads/smart-home-prewire-checklist.pdf
   Link: <https://tymhomes.com/learn/what-to-prewire-smart-home/>; rel="canonical"
+  Cache-Control: public, max-age=0, must-revalidate
 
 /assets/*.css
   Cache-Control: public, max-age=60, must-revalidate

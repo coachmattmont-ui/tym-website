@@ -33,6 +33,9 @@
 .prewire-table tr:last-child td{border-bottom:0}
 .prewire-table a{color:#0066CC;text-decoration:none}
 .prewire-table a:hover{text-decoration:underline;text-underline-offset:3px}
+.checklist-dl{margin:0 0 18px}
+.checklist-dl .btn{display:inline-flex;align-items:center;justify-content:center;background:#1D1D1F;color:#fff;border-radius:980px;padding:12px 22px;font-size:16px;font-weight:500;text-decoration:none;line-height:1.2}
+.checklist-dl .btn:hover{background:#000;text-decoration:none;color:#fff}
 .art-body h3.faq-q{margin-top:36px}
 .toc{margin:0 0 36px;padding:24px 28px;background:#F5F5F7;border-radius:20px;border:1px solid #E5E5EA}
 .toc p{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6E6E73}
@@ -218,7 +221,8 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
 
     <h2 id="checklist">Smart home prewire checklist</h2>
     <p>Use this table as the printable list. Each row names the category, the cable, and how many to run.</p>
-    <p>Jump to a category for the notes and photos. The free <a href="/downloads/prewire-quick-guide.pdf">Prewire Quick-Guide</a> is the same idea in a 12-page PDF you can hand your builder.</p>
+    <p>Jump to a category for the notes and photos. The free printable checklist is the same table in a PDF you can hand your builder.</p>
+    <p class="checklist-dl"><a class="btn" href="/downloads/smart-home-prewire-checklist.pdf" download>Download printable checklist (PDF)</a></p>
     <div class="prewire-table">
       <table>
         <thead>
@@ -251,8 +255,8 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
           </tr>
           <tr>
             <td><a href="#microled">MicroLED</a></td>
-            <td>Cat6A and dedicated outlets</td>
-            <td>(10) Cat6A and 2–3 dedicated outlets</td>
+            <td>Custom — verify with manufacturer</td>
+            <td>Custom — verify with manufacturer</td>
           </tr>
           <tr>
             <td><a href="#audio">Home audio and speakers</a></td>
@@ -357,7 +361,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     </div>
 
     <h2 id="video">TVs, projectors, and MicroLED</h2>
-    <p>Each screen has its own cable list. TVs get Cat6A. A projector also needs conduit and fiber. MicroLED needs more Cat6A as the screen gets bigger.</p>
+    <p>Each screen has its own cable list. TVs get Cat6A. A projector also needs conduit and fiber. MicroLED is a custom install: cable and power needs depend on the brand and screen size, so confirm the wiring and dedicated power with the manufacturer and your integrator before prewire.</p>
 
     <h3 id="tvs">TV Wiring</h3>
     <ul class="spec">
@@ -388,11 +392,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     </figure>
 
     <h3 id="microled">MicroLED</h3>
-    <ul class="spec">
-      <li>A simple budget is (10) Cat6A and 2–3 dedicated outlets</li>
-    </ul>
-    <p>MicroLED wiring depends on the size of the screen. The bigger the screen, the more Cat6A you need, and the more power your electrician needs to bring.</p>
-    <p>I'm noting it here so if you're looking at MicroLED, you know to plan ahead before you prewire your home.</p>
+    <p>MicroLED is a custom install. Cable and power needs depend on the brand and screen size, so confirm the wiring and dedicated power with the manufacturer and your integrator before prewire.</p>
 
     <h2 id="audio-speakers">Speakers and home audio</h2>
     <p>Most music and surround speakers get 16/2. Hi-fi speakers, dedicated theaters, and landscape zones use heavier cable.</p>
@@ -562,11 +562,11 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
     <h2 id="free-next-title">Two free ways to keep going</h2>
     <div class="dl-grid">
       <div class="dl-card">
-        <img class="cover" src="/images/learn/prewire-2027/prewire-guide-2027-cover.jpg" alt="Cover of the 2027 Prewire Quick-Guide, with a photo of open wood framing on a home under construction" width="935" height="1210">
-        <p class="kicker">Free PDF · 12 pages</p>
-        <h3>2027 Prewire Quick-Guide</h3>
-        <p>A fast, printable list of what to run for TVs, speakers, network, cameras, and more. Easy to hand your builder or electrician.</p>
-        <a class="btn" href="/downloads/prewire-quick-guide.pdf" download>Download the Prewire Guide</a>
+        <img class="cover" src="/images/learn/prewire-2027/prewire-guide-2027-cover.jpg" alt="Open wood framing on a home under construction, before the walls go up" width="935" height="1210">
+        <p class="kicker">Free PDF · 1 page</p>
+        <h3>Smart Home Prewire Checklist</h3>
+        <p>A printable table of what to run for TVs, speakers, network, cameras, and more. Easy to hand your builder or electrician.</p>
+        <a class="btn" href="/downloads/smart-home-prewire-checklist.pdf" download>Download printable checklist (PDF)</a>
       </div>
       <div class="dl-card">
         <img class="thumb" src="/images/learn/prewire-2027/skool-course-video.jpg" alt="How To Wire Your Smart Home video series in the Smart Home Club" width="1325" height="749">
@@ -631,7 +631,7 @@ posthog.init('phc_w45yKU5rbde8jBYEEWEVSGPVE7FvDPGHprpaikmesaAr',{api_host:'https
         <ul>
           <li><a href="/learn/">Learn</a></li>
           <li><a href="/guides/">Free Guides</a></li>
-          <li><a href="/free-bundle/">Free Wiring Bundle</a></li>
+          <li><a href="/learn/what-to-prewire-smart-home/#checklist">Prewire Checklist</a></li>
           <li><a href="https://www.skool.com/smarthomeclub/about" target="_blank" rel="noopener">Smart Home Club</a></li>
         </ul>
       </div>

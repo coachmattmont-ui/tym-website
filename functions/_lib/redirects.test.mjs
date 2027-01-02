@@ -175,10 +175,10 @@ test('redirect sources include slash pairs, 301 once, and never chain', () => {
   }
 });
 
-test('retired prewire ebook 301s in one hop to the Quick Guide PDF', () => {
+test('retired prewire ebook 301s in one hop to the checklist PDF', () => {
   const { rules } = parseRedirects();
   const source = '/downloads/wire-your-smart-home.pdf';
-  const dest = '/downloads/prewire-quick-guide.pdf';
+  const dest = '/downloads/smart-home-prewire-checklist.pdf';
   const matches = rules.filter((parts) => parts[0] === source);
   assert.equal(matches.length, 1, `${source} must have exactly one redirect rule`);
   assert.equal(matches[0][1], dest);
@@ -190,9 +190,12 @@ test('retired prewire ebook 301s in one hop to the Quick Guide PDF', () => {
   assert.ok(index >= 0 && index < firstSplat, `${source} must stay in the static section`);
 
   const bySource = new Map(rules.map((parts) => [parts[0], parts]));
-  assert.equal(bySource.has(dest), false, 'Quick Guide PDF must not itself be a redirect source');
+  assert.equal(bySource.has(dest), false, 'checklist PDF must not itself be a redirect source');
+  assert.equal(bySource.get('/downloads/prewire-quick-guide.pdf')[1], dest);
+  assert.equal(bySource.get('/downloads/prewire-quick-guide-2027.pdf')[1], dest);
+  assert.equal(bySource.get('/free-bundle/')[1], '/learn/what-to-prewire-smart-home/');
   assert.equal(fs.existsSync(new URL('../../downloads/wire-your-smart-home.pdf', import.meta.url)), false);
-  assert.equal(fs.existsSync(new URL('../../downloads/prewire-quick-guide.pdf', import.meta.url)), true);
+  assert.equal(fs.existsSync(new URL('../../downloads/smart-home-prewire-checklist.pdf', import.meta.url)), true);
 
   const htmlFiles = [
     '../../guides/index.html',
