@@ -116,9 +116,9 @@ test('revived old blog URLs are live pages, not redirects', () => {
   for (const source of REVIVED_PATHS) {
     assert.equal(bySource.has(source), false, `${source} must not redirect`);
   }
-  assert.equal(bySource.get('/home-security-systems/')[1], '/');
+  assert.equal(bySource.get('/home-security-systems/')[1], '/how-to-prewire-home-security/');
   assert.equal(bySource.get('/home-security-systems/')[2], '301');
-  assert.equal(bySource.get('/home-security-systems')[1], '/');
+  assert.equal(bySource.get('/home-security-systems')[1], '/how-to-prewire-home-security/');
   assert.equal(bySource.get('/home-security-systems')[2], '301');
   assert.equal(fs.existsSync(new URL('../../what-is-audio-downmixing/index.html', import.meta.url)), true);
   assert.equal(fs.existsSync(new URL('../../portfolio/index.html', import.meta.url)), true);
