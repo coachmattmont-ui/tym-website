@@ -231,3 +231,96 @@ main .about-subhead{margin-top:var(--about-18);margin-bottom:var(--about-10)}
   .team .team-photo{width:120px;height:120px;aspect-ratio:1/1;border-radius:16px}
 }
 .about-projects figcaption span{text-wrap:balance}
+
+/* v4 About page: YouTube, awards, brand strip, centered start section */
+/* v3 mockup additions only */
+main .about-copy p.balanced{text-wrap:balance;max-width:38em;margin-left:auto;margin-right:auto}
+.social-story .about-social{margin-top:32px}
+.start-cta-wrap{display:flex;justify-content:center;margin:-16px 0 48px}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;background:#0071E3;color:#fff;border-radius:980px;font-size:17px;font-weight:500;letter-spacing:-0.01em;line-height:1;padding:16px 30px;text-decoration:none;transition:background .2s}
+.btn-primary:hover{background:#0077ED}
+.btn-primary:focus-visible{outline:2px solid #0066CC;outline-offset:3px}
+@media (max-width:759px){.start-cta-wrap{margin:-8px 0 36px}}
+.about-lines .trust{background:#fff;border-top:1px solid #E8E8ED;border-bottom:1px solid #E8E8ED;padding:40px 0}
+.about-lines .trust-label{text-align:center;font-size:13px;font-weight:500;color:#6E6E73}
+.about-lines .brand-row{
+  margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.about-lines .brand-row a{text-decoration:none;color:#515154;opacity:.86;line-height:1;white-space:nowrap}
+.about-lines .brand-row a:hover{opacity:1;color:#1D1D1F}
+.about-lines .wm{font-weight:600;letter-spacing:-0.02em;font-size:22px}
+.about-lines .wm.control4{font-weight:500;letter-spacing:.02em}
+.about-lines .wm.control4 sup{font-size:11px;font-weight:500}
+.about-lines .wm.josh{font-weight:700;letter-spacing:-0.04em}
+.about-lines .wm.josh i{font-style:normal;font-weight:400}
+.about-lines .wm.lutron{font-weight:500;letter-spacing:.16em;font-size:19px}
+.about-lines .wm.sonos{font-weight:700;letter-spacing:.12em;font-size:20px}
+.about-lines .wm.sony{font-weight:600;letter-spacing:.06em;font-size:22px;font-family:Georgia,"Times New Roman",serif}
+.about-lines .wm.jvc{font-weight:800;font-style:italic;letter-spacing:-0.03em;font-size:24px}
+.about-lines .wm.draper{font-weight:600;letter-spacing:.08em;font-size:19px}
+.about-lines .wm.unifi{font-weight:500;letter-spacing:.02em}
+.about-lines .wm.unifi b{font-weight:700}
+
+
+@media (max-width:759px){
+  .about-lines .trust{padding:32px 0}
+  .about-lines .brand-row{justify-content:center;gap:16px 24px;margin-top:16px}
+  .about-lines .wm{font-size:19px}
+  .about-lines .wm.lutron,.about-lines .wm.draper{font-size:16px}
+  .about-lines .wm.sonos{font-size:17px}
+  .about-lines .wm.sony{font-size:19px}
+  .about-lines .wm.jvc{font-size:21px}
+}
+
+.about-lines{margin-top:64px}
+.lines-h{font-size:28px;font-weight:600;letter-spacing:-.02em;text-align:center;margin:0 auto 24px;color:#1D1D1F}
+.about-lines .about-lines{margin:0}
+.about-lines .trust{border-top:1px solid #E8E8ED;border-bottom:1px solid #E8E8ED;padding:32px 0;background:#fff}
+.about-lines .brand-row{margin-top:0;justify-content:center}
+.control-cert{max-width:640px;margin:0 auto;background:#F5F5F7;border-radius:24px;padding:36px 32px;text-align:center}
+.control-cert h3{font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.018em;color:#1D1D1F;margin:0 auto}
+.control-cert p{margin:12px auto 0;font-size:17px;line-height:1.47;color:#515154;text-wrap:balance}
+
+main .believe .sec-head,main .team .sec-head,main .start .sec-head{margin-left:auto;margin-right:auto;text-align:center}
+main .start,main .start .sec-head,main .start .eyebrow,main .start h2,main .start .sec-h{text-align:center}
+main .start .sec-head{width:100%;max-width:880px;margin:0 auto 48px}
+main .start .eyebrow,main .start h2{display:block;margin-left:auto;margin-right:auto;max-width:100%;text-wrap:balance}
+main .start .eyebrow{margin-bottom:14px}
+main .start .start-cta-wrap{display:flex;justify-content:center;margin:0 auto 48px}
+main .start .start-grid{justify-content:center;align-items:stretch}
+main .start .start-card{align-items:center;justify-content:flex-start;text-align:center}
+main .start .start-card h3{margin-left:auto;margin-right:auto;text-align:center}
+main .start .start-card p{margin-left:auto;margin-right:auto;text-align:center;text-wrap:balance}
+main .start .start-card .text-link{align-self:center;justify-content:center;text-align:center;margin:auto 0 0}
+main .start .contact-line{text-align:center;text-wrap:balance}
+@media (max-width:759px){
+ main .start .sec-head{margin-bottom:32px}
+ main .start .start-cta-wrap{margin-bottom:36px}
+ .about-lines{margin-top:48px}
+ .control-cert{padding:28px 24px}
+}
+[aria-labelledby="aw-h"] .about-projects{margin-top:40px}
+@media (max-width:759px){
+ [aria-labelledby="aw-h"] .about-projects{margin-top:28px}
+ .about-lines .brand-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;justify-items:center}
+ .about-lines .brand-row a{justify-content:center}
+ .about-lines .wm{font-size:16px}
+ .about-lines .wm.lutron,.about-lines .wm.draper{font-size:13px;letter-spacing:.08em}
+ .about-lines .wm.sonos{font-size:14px;letter-spacing:.06em}
+ .about-lines .wm.sony{font-size:16px}
+ .about-lines .wm.jvc{font-size:18px}
+}
+main .about-press .about-press-detail{margin-top:8px;font-size:15px;text-wrap:balance}
+main .about-press .about-press-detail a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+main .about-press .about-press-detail a:hover{color:#1D1D1F}
+@media (min-width:760px){
+ .about-lines .brand-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;justify-items:center}
+}
+@media (max-width:759px){
+ .about-lines .brand-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 8px;justify-items:center}
+ .about-lines .brand-row a{grid-column:span 3;display:flex;justify-content:center;align-items:center;min-height:32px}
+ .about-lines .brand-row a:nth-child(n+5){grid-column:span 4}
+ .about-lines .wm.control4{font-size:14px;letter-spacing:0}
+}
+.about-lines .wm.paradigm{font-weight:600;letter-spacing:-.03em}
+.about-lines .wm.truaudio{font-weight:600;letter-spacing:-.03em}
